@@ -252,6 +252,8 @@ body.loja .so-wpp{display:none !important;}
 .lp-card .nm{font-weight:800;font-size:15px;color:var(--text)}.lp-card .ds{font-size:13.5px;color:var(--muted);flex:1}
 .lp-card .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap}
 .lp-card .demo{font-size:13px;font-weight:700;color:var(--navy);text-decoration:none}
+.lp-card.pdf img{object-fit:contain;padding:10px;box-sizing:border-box}
+.lp-card .lp-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.4px;color:#fff;background:#16a34a;border-radius:999px;padding:3px 10px}
 .lp-empty{text-align:center;padding:30px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
 .lp-empty b{display:block;color:var(--text);font-size:18px;margin:10px 0 6px}
 .lp-soon{display:inline-block;background:#F2B705;color:#1B1400;font-weight:900;letter-spacing:.08em;font-size:14px;padding:7px 16px;border-radius:99px}
@@ -989,6 +991,7 @@ function carregarCatalogoPdf(){
     window.PDF_ATIVOS = new Set((j && j.pdfs) || []);
     renderKits((document.getElementById('searchBox') || {}).value || '');
     renderAvulsas((document.getElementById('avulsaSearch') || {}).value || '');
+    if (typeof renderLoja === 'function') renderLoja();
     if (window.renderOutrosConcursos) window.renderOutrosConcursos();
   }).catch(() => {});
 }
@@ -1169,7 +1172,15 @@ renderOutros();
    Para adicionar um produto, coloque um item na categoria:
    { nome:"Nome do produto", desc:"O que é", preco:"19,90", img:"(imagem opcional)", demo:"(link de demonstração opcional)" } */
 const LOJA = [
-  { key:"alfa", ico:"🔤", nome:"Alfabetização", sub:"Apostilas e atividades", itens:[] },
+  { key:"alfa", ico:"🔤", nome:"Alfabetização", sub:"Apostilas e atividades", itens:[
+    { produtoId:"kit-trilha-suave", pdf:true, kit:true, nome:"Kit Trilha Suave — Coleção completa", desc:"Coleção completa de aprendizagem infantil: as 6 apostilas da Trilha Suave em PDF (Alfabetização, Caligrafia, Cantigas de Roda, Histórias Bíblicas, Matemática e Inglês), 618 páginas coloridas e prontas para imprimir. Para crianças de 5 a 7 anos. Comprando o kit, você economiza em relação às 6 apostilas separadas.", preco:"9,90", img:"img/5a57073519.webp" },
+    { produtoId:"pdf-trilha-alfabetizacao", pdf:true, nome:"Alfabetização — Trilha Suave (Vol. 01)", desc:"Apostila de Alfabetização: alfabeto completo de A a Z, letras, sílabas, leitura e escrita. 118 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/d4f5c08887.webp" },
+    { produtoId:"pdf-trilha-caligrafia", pdf:true, nome:"Caderno de Caligrafia — Trilha Suave (Vol. 02)", desc:"Cada traço, uma descoberta: letra de forma, cursiva minúscula e traçados. 100 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/963d6cb094.webp" },
+    { produtoId:"pdf-trilha-cantigas", pdf:true, nome:"Gibi das Cantigas de Roda — Trilha Suave (Vol. 03)", desc:"Cante, leia e brinque! 16 cantigas, quadrinhos e atividades. 100 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/e9a65b2c00.webp" },
+    { produtoId:"pdf-trilha-historias-biblicas", pdf:true, nome:"Gibi das Histórias Bíblicas — Trilha Suave (Vol. 04)", desc:"Pequenas histórias, grandes ensinamentos: 16 histórias, leitura e desafios. 100 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/6ffaabe5bc.webp" },
+    { produtoId:"pdf-trilha-matematica", pdf:true, nome:"Gibi da Matemática — Trilha Suave (Vol. 05)", desc:"Aprender brincando! Adição, subtração, multiplicação e divisão. 100 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/bb7cece3ce.webp" },
+    { produtoId:"pdf-trilha-ingles", pdf:true, nome:"Gibi de Inglês — Trilha Suave (Vol. 06)", desc:"Let's learn English! Vocabulário, diálogos e exercícios. 100 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/9daaca1244.webp" }
+  ] },
   { key:"imprimir", ico:"🖨️", nome:"Para imprimir", sub:"Painéis, moldes de letras e decoração", itens:[] },
   { key:"apps", ico:"📱", nome:"Aplicativos", sub:"Apps para a rotina do professor", itens:[
     { produtoId:"painel", app:"https://painel-em-folhas.web.app/", nome:"Painel em Folhas", desc:"Transforme qualquer imagem em um painel gigante dividido em folhas A4. Já vem com 17 modelos prontos (datas comemorativas e histórias bíblicas, como Dia das Mães, Páscoa, Natal, Arca de Noé e Davi e Golias) e aceita as suas imagens. Baixe o PDF, imprima e monte. 3 downloads grátis para testar.", preco:"9,90", img:"img/painel-em-folhas.webp" },
@@ -1185,10 +1196,15 @@ function renderLoja(){
   cats.querySelectorAll('.lp-cat').forEach(b=>b.onclick=()=>{ lojaCat=b.dataset.k; renderLoja(); });
   const c = LOJA.find(x=>x.key===lojaCat);
   wrap.innerHTML = c.itens.length ? '<div class="lp-grid">' + c.itens.map((p,i)=>`
-    <div class="lp-card">${p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<div class="ph">${c.ico}</div>`}
-      <div class="bd"><div class="nm">${p.nome}</div><div class="ds">${p.desc||''}</div>
+    <div class="lp-card${p.pdf ? ' pdf' : ''}">${p.img ? `<img src="${p.img}" alt="${p.nome}" loading="lazy">` : `<div class="ph">${c.ico}</div>`}
+      <div class="bd">${p.kit ? '<span class="lp-tag">MELHOR PREÇO · 6 APOSTILAS</span>' : ''}<div class="nm">${p.nome}</div><div class="ds">${p.desc||''}</div>
         ${p.demo ? `<a class="demo" href="${p.demo}" target="_blank" rel="noopener">Ver demonstração ›</a>` : ''}
-        ${p.produtoId ? `<div class="ft"><div class="kitprice">R$ <b>${p.preco}</b> <small style="font-weight:500;color:var(--muted)">pagamento único</small></div></div>
+        ${p.pdf ? `<div class="ft"><div class="kitprice">R$ <b>${p.preco}</b> <small style="font-weight:500;color:var(--muted)">pagamento único</small></div></div>
+        <div class="buybox" style="margin-top:6px">
+          ${pdfAtivo(p.produtoId) ? `<button class="order buy-now loja-on" onclick="lojaComprar('${p.produtoId}')">Comprar agora — Pix ou cartão</button>
+          <small class="loja-on loja-nota">Pagamento seguro pelo PagBank • Entrega por e-mail após a confirmação</small>` : ''}
+          <button class="order ${pdfAtivo(p.produtoId) ? 'so-wpp' : ''}" onclick="pedirLoja('${c.key}',${i})">Pedir pelo WhatsApp</button>
+        </div>` : p.produtoId ? `<div class="ft"><div class="kitprice">R$ <b>${p.preco}</b> <small style="font-weight:500;color:var(--muted)">pagamento único</small></div></div>
         <div class="buybox" style="margin-top:6px">
           <a class="coach-free" href="${p.app}" target="_blank" rel="noopener">Testar grátis agora</a>
           <button class="order buy-now loja-on" onclick="lojaComprar('${p.produtoId}')">Comprar agora — Pix ou cartão</button>
@@ -2561,7 +2577,12 @@ body.edu-solo .edu-cat{display:inline-block}
     await bot('E olha, tenho uma novidade que eu tô <b>muito animado</b> pra te contar: os nossos <b>aplicativos para professores</b>! 📱🚀');
     await bot(`<div class="edu-list"><div>⏱️ <b>Ganhe tempo</b> nas tarefas do dia a dia da escola</div><div>📱 Tudo <b>no celular</b>, sem papelada e sem planilha complicada</div><div>👩‍🏫 Pensados <b>por professor, para professor</b>, para a rotina real da sala de aula</div><div>✨ Simples de usar, mesmo pra quem não é “da tecnologia”</div></div>`);
     await bot('Eles estão em desenvolvimento, e quem entra na lista agora fica sabendo <b>em primeira mão</b> do lançamento. 😉');
-    chips(['🚀 Quero conhecer os aplicativos!', '🔤 Prefiro materiais de alfabetização', '🖨️ Prefiro materiais para imprimir', 'Ver outras opções'], (v, i) => [apps, () => lead('Alfabetização'), () => lead('Para imprimir (painéis, moldes de letras)'), otherMenu][i]());
+    chips(['🚀 Quero conhecer os aplicativos!', '🔤 Prefiro materiais de alfabetização', '🖨️ Prefiro materiais para imprimir', 'Ver outras opções'], (v, i) => [apps, alfaLoja, () => lead('Para imprimir (painéis, moldes de letras)'), otherMenu][i]());
+  }
+  async function alfaLoja(){
+    await bot('Boa! 🔤 Já temos a <b>Coleção Trilha Suave</b>: 6 apostilas em PDF para crianças de 5 a 7 anos (alfabetização, caligrafia, cantigas de roda, histórias bíblicas, matemática e inglês), coloridas e prontas para imprimir.');
+    await bot('Cada apostila sai por <b>R$ 1,90</b>, ou leve o <b>kit completo</b> com as 6 por <b>R$ 9,90</b>. Compra pelo site, com Pix ou cartão, e o PDF chega no seu e-mail. 👉 <a href="#" data-tab="outros">Abrir a Loja do Professor</a>');
+    chipsP(['💬 Tenho uma dúvida', 'Ver outras opções'], (x, i) => [faq, otherMenu][i]());
   }
   async function apps(){
     await bot('Boa! 🙌 Pra eu passar pra equipe o que mais vai te ajudar: o que mais toma o seu tempo hoje?');
