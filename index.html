@@ -237,26 +237,87 @@ body.loja .so-wpp{display:none !important;}
 .inst-card h3{margin:0 0 8px;font-size:18px;}
 .inst-card ol{margin:8px 0 14px;padding-left:20px;}
 .inst-card button{width:100%;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:15px;background:#0A1220;color:#fff;cursor:pointer;}
-.lp-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 18px}
-@media(min-width:720px){.lp-cats{grid-template-columns:repeat(4,1fr)}}
-.lp-cat{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg-alt);color:var(--text);cursor:pointer;font:inherit}
-.lp-cat .ico{font-size:24px;line-height:1}.lp-cat b{font-size:15px}.lp-cat small{font-size:12px;color:var(--muted)}
-.lp-cat.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset;background:var(--bg-alt-2)}
-.lp-grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:620px){.lp-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:960px){.lp-grid{grid-template-columns:repeat(3,1fr)}}
-.lp-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg-alt)}
-.lp-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bg-alt-2)}
+/* ===== Aba "Loja do Professor": coruja no lugar da maçã e pisca para chamar a atenção ===== */
+.tab-loja{display:inline-flex;align-items:center;gap:7px}
+.tab-owl{width:20px;height:auto;display:block}
+@keyframes lpPisca{0%,100%{background-color:transparent;border-color:var(--line)}50%{background-color:rgba(61,90,254,.30);border-color:#3D5AFE}}
+.tab-loja:not(.active){animation:lpPisca 1.5s ease-in-out infinite;color:var(--text);font-weight:700}
+@media (prefers-reduced-motion:reduce){.tab-loja:not(.active){animation:none;border-color:#2256B5}}
+/* ===== Loja do Professor (vitrine própria; só vale dentro de #tab-outros) ===== */
+#tab-outros{--text:#142C50;--muted:#5B6B86;--line:#DCE3F0;--bg-alt:#FFFFFF;--bg-alt-2:#EEF2F9;--navy:#2256B5;--navy-2:#173F87;background:#F5F7FB;color:var(--text);border-radius:22px;padding:14px;margin:18px 0}
+@media(min-width:720px){#tab-outros{padding:22px}}
+#tab-outros h2,#tab-outros h3{color:#142C50;margin:0}
+body.aba-lojaprof header.hero > .wrap:last-child{display:none}
+body.aba-lojaprof header.hero{padding-bottom:6px}
+.lp-back{background:none;border:0;color:#2256B5;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:6px 2px;margin-bottom:6px}
+.lp-back:hover{text-decoration:underline}
+.lp-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#FFF0D2;border-radius:18px;padding:18px 20px;overflow:hidden}
+.lp-id{display:flex;align-items:flex-end;gap:14px;flex:1;min-width:0}
+.lp-mascot{width:100px;height:auto;flex:none;display:block;margin-bottom:-6px}
+.lp-hero .tx{flex:1;min-width:0}
+.lp-hero small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#9A6414}
+.lp-hero h2{font-size:28px;line-height:1.1;margin:6px 0 4px}
+.lp-hero strong{display:block;font-size:17px;color:#9A6414;margin-bottom:6px}
+.lp-hero p{margin:0;font-size:14px;color:#4B5B77;max-width:34ch}
+.lp-hero > img{width:42%;max-width:330px;border-radius:14px;display:block;aspect-ratio:560/299;object-fit:cover}
+@media(max-width:560px){.lp-mascot{width:78px}.lp-hero{flex-direction:column-reverse;align-items:stretch;text-align:left}.lp-hero > img{width:100%;max-width:none}.lp-hero h2{font-size:25px}}
+.lp-sec{font-size:20px;margin:22px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.lp-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 6px}
+@media(min-width:720px){.lp-cats{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:980px){.lp-cats{grid-template-columns:repeat(6,1fr)}}
+.lp-cat{--c:#2256B5;--bg:#E4EEFF;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;border-radius:14px;border:2px solid transparent;background:var(--bg);color:#142C50;cursor:pointer;font:inherit;min-height:96px}
+.lp-cat .lp-tag{font-size:12px;font-weight:900;color:var(--c);background:#fff;border-radius:8px;padding:3px 9px;letter-spacing:.02em}
+.lp-cat b{font-size:14.5px;line-height:1.2}.lp-cat small{font-size:12.5px;color:#5B6B86}
+.lp-cat.on{border-color:var(--c);box-shadow:0 4px 14px rgba(20,44,80,.12)}
+.lp-cat:focus-visible,.lp-btn:focus-visible,.lp-back:focus-visible{outline:3px solid #F8C95B;outline-offset:2px}
+.cor-azul{--c:#2256B5;--bg:#E4EEFF}.cor-rosa{--c:#B03A6B;--bg:#FFE6EF}.cor-roxo{--c:#6B3FB0;--bg:#EEE6FF}
+.cor-verde{--c:#1F7A4A;--bg:#E1F4E8}.cor-laranja{--c:#B3641F;--bg:#FFEBDD}.cor-turquesa{--c:#167A80;--bg:#DDF3F4}
+.lp-feat{display:flex;align-items:center;gap:18px;background:#142C50;color:#fff;border-radius:18px;padding:16px 18px;margin:16px 0 0;flex-wrap:wrap}
+.lp-feat img{width:118px;border-radius:8px;display:block;flex:none;background:#fff}
+.lp-feat .tx{flex:1;min-width:210px}
+.lp-feat small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#F8C95B}
+.lp-feat h3{color:#fff !important;font-size:26px;margin:4px 0 !important}
+.lp-feat .meta{color:#F8C95B;font-weight:800;font-size:15px;margin:2px 0 6px}
+.lp-feat p{margin:0;font-size:14px;color:#D6DEEE}
+.lp-feat .act{display:flex;flex-direction:column;gap:8px;min-width:200px;flex:none}
+.lp-feat .pr{font-size:14px;color:#D6DEEE}.lp-feat .pr b{font-size:26px;color:#fff}
+@media(max-width:560px){.lp-feat{padding:14px}.lp-feat img{width:96px}.lp-feat .act{width:100%}.lp-feat h3{font-size:22px}}
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;width:100%}
+.lp-btn.buy{background:#2256B5;color:#fff}.lp-btn.buy:hover{background:#173F87}
+.lp-btn.gold{background:#F8C95B;color:#142C50}.lp-btn.gold:hover{background:#F2BA3A}
+.lp-btn.sec{background:#EAF0FF;color:#2256B5}.lp-btn.sec:hover{background:#DCE7FF}
+.lp-btn.wpp{background:#168A47;color:#fff}.lp-btn.wpp:hover{background:#12733A}
+.lp-feat .lp-btn.sec{background:rgba(255,255,255,.14);color:#fff}
+.lp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
+.lp-card{display:flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.lp-card.pdf{flex-direction:row;gap:12px;padding:12px;align-items:stretch}
+.lp-card.pdf img{width:104px;flex:none;align-self:flex-start;aspect-ratio:707/1000;object-fit:cover;border-radius:8px;background:var(--bg-alt-2)}
+.lp-card.pdf .bd{padding:0;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.lp-card .nm{font-weight:800;font-size:16px;color:#142C50;line-height:1.2}
+.lp-card .meta{font-size:13px;color:#5B6B86}
+.lp-card .ds{font-size:13px;color:#5B6B86;margin-top:2px;flex:1}
+.lp-card .kitprice{font-size:13px;color:#5B6B86;margin:6px 0 4px;white-space:normal}.lp-card .kitprice b{font-size:20px;color:#142C50}
+.lp-card .acts{display:flex;flex-direction:column;gap:7px}
+.lp-card.app{flex-direction:column}
+.lp-card.app img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bg-alt-2)}
+.lp-card.app .bd{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lp-card.app .ds{font-size:13.5px;color:#5B6B86;flex:1}
+.lp-card.app .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap}
 .lp-card .ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:44px;background:var(--bg-alt-2)}
-.lp-card .bd{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.lp-card .nm{font-weight:800;font-size:15px;color:var(--text)}.lp-card .ds{font-size:13.5px;color:var(--muted);flex:1}
-.lp-card .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap}
-.lp-card .demo{font-size:13px;font-weight:700;color:var(--navy);text-decoration:none}
-.lp-card.pdf img{object-fit:contain;padding:10px;box-sizing:border-box}
-.lp-card .lp-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.4px;color:#fff;background:#16a34a;border-radius:999px;padding:3px 10px}
-.lp-empty{text-align:center;padding:30px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
-.lp-empty b{display:block;color:var(--text);font-size:18px;margin:10px 0 6px}
-.lp-soon{display:inline-block;background:#F2B705;color:#1B1400;font-weight:900;letter-spacing:.08em;font-size:14px;padding:7px 16px;border-radius:99px}
+.lp-trust{text-align:center;color:#5B6B86;font-weight:700;font-size:13.5px;margin:16px 0 2px}
+.lp-empty{text-align:center;padding:30px 16px;border:1px dashed #C5D0E4;border-radius:16px;color:#5B6B86;background:#fff;margin-top:14px}
+.lp-empty b{display:block;color:#142C50;font-size:18px;margin:10px 0 6px}
+.lp-soon{display:inline-block;background:#F8C95B;color:#142C50;font-weight:900;letter-spacing:.08em;font-size:13px;padding:6px 14px;border-radius:99px}
+.lp-modal{position:fixed;inset:0;background:rgba(10,18,32,.72);z-index:200;display:none;align-items:center;justify-content:center;padding:14px}
+.lp-modal.show{display:flex}
+.lp-modal .box{background:#fff;color:#142C50;border-radius:18px;width:100%;max-width:640px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.lp-modal .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid #DCE3F0}
+.lp-modal .hd b{font-size:16px}
+.lp-modal .x{background:#EEF2F9;border:0;border-radius:10px;width:38px;height:38px;font-size:20px;cursor:pointer;color:#142C50}
+.lp-modal .pgs{overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:12px;background:#F5F7FB}
+.lp-modal .pgs img{width:100%;border-radius:8px;box-shadow:0 2px 10px rgba(20,44,80,.15);background:#fff}
+.lp-modal .ft{padding:12px 16px;border-top:1px solid #DCE3F0;display:flex;flex-direction:column;gap:8px}
+.lp-modal .ft small{color:#5B6B86;text-align:center}
 
 /* ===== Loja automática (PagBank) — só aparece com a loja ligada ===== */
 .loja-on{display:none !important;}
@@ -535,7 +596,7 @@ document.getElementById('themeBtn').addEventListener('click', function(){
     <span class="tab coach" data-tab="coach">🎯 Coach Virtual</span>
     <span class="tab" data-tab="questoes">Treinar grátis</span>
     <span class="tab" data-tab="assinatura">Aulas em Vídeo</span>
-    <span class="tab" data-tab="outros">🍎 Loja do Professor</span>
+    <span class="tab tab-loja" data-tab="outros"><img class="tab-owl" src="img/55e2efa0b2.webp" alt="" width="20" height="27">Loja do Professor</span>
     <span class="tab" data-tab="concursos">Concursos da Educação</span>
   </div>
 </div>
@@ -802,8 +863,12 @@ document.getElementById('themeBtn').addEventListener('click', function(){
   </section>
 
   <section id="tab-outros" class="hidden">
-    <h2>Loja do Professor</h2>
-    <p class="lede">Materiais prontos para a sala de aula e ferramentas para facilitar a rotina de quem já dá aula. Escolha uma categoria.</p>
+    <button type="button" class="lp-back" onclick="lojaVoltar()">‹ Voltar à loja de concursos</button>
+    <div class="lp-hero">
+      <div class="lp-id"><img class="lp-mascot" src="img/e000218db1.webp" alt="Coruja professora, mascote da Loja do Professor" width="100" height="133"><div class="tx"><small>UMA MARCA CONCURSOS E PSS BRASIL</small><h2>Loja do Professor</h2><strong>Quem ensina merece o melhor!</strong><p>Recursos pedagógicos criativos para transformar suas aulas.</p></div></div>
+      <img src="img/70c248cee0.webp" alt="Crianças lendo um livro, com a coruja da Coleção Trilha Suave" loading="lazy">
+    </div>
+    <h3 class="lp-sec">Explore as categorias</h3>
     <div class="lp-cats" id="lpCats"></div>
     <div id="lpWrap"></div>
     <div id="outrosWrap" hidden></div>
@@ -1169,52 +1234,89 @@ function renderOutros(){
 renderOutros();
 
 /* ---- Loja do Professor ----
-   Para adicionar um produto, coloque um item na categoria:
-   { nome:"Nome do produto", desc:"O que é", preco:"19,90", img:"(imagem opcional)", demo:"(link de demonstração opcional)" } */
+   Para adicionar um produto, coloque um item na categoria. PDF: { produtoId, pdf:true, titulo, nome, vol, pags, faixa, curta, preco, img, amostra:["img/p1.webp",...] }
+   "Ver amostra" só aparece quando o item tem a lista "amostra". */
 const LOJA = [
-  { key:"alfa", ico:"🔤", nome:"Alfabetização", sub:"Apostilas e atividades", itens:[
-    { produtoId:"kit-trilha-suave", pdf:true, kit:true, nome:"Kit Trilha Suave — Coleção completa", desc:"Coleção completa de aprendizagem infantil: as 6 apostilas da Trilha Suave em PDF (Alfabetização, Caligrafia, Cantigas de Roda, Histórias Bíblicas, Matemática e Inglês), 618 páginas coloridas e prontas para imprimir. Para crianças de 5 a 7 anos. Comprando o kit, você economiza em relação às 6 apostilas separadas.", preco:"9,90", img:"img/5a57073519.webp" },
-    { produtoId:"pdf-trilha-alfabetizacao", pdf:true, nome:"Alfabetização — Trilha Suave (Vol. 01)", desc:"Apostila de Alfabetização: alfabeto completo de A a Z, letras, sílabas, leitura e escrita. 118 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/d4f5c08887.webp" },
-    { produtoId:"pdf-trilha-caligrafia", pdf:true, nome:"Caderno de Caligrafia — Trilha Suave (Vol. 02)", desc:"Cada traço, uma descoberta: letra de forma, cursiva minúscula e traçados. 100 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/963d6cb094.webp" },
-    { produtoId:"pdf-trilha-cantigas", pdf:true, nome:"Gibi das Cantigas de Roda — Trilha Suave (Vol. 03)", desc:"Cante, leia e brinque! 16 cantigas, quadrinhos e atividades. 100 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/e9a65b2c00.webp" },
-    { produtoId:"pdf-trilha-historias-biblicas", pdf:true, nome:"Gibi das Histórias Bíblicas — Trilha Suave (Vol. 04)", desc:"Pequenas histórias, grandes ensinamentos: 16 histórias, leitura e desafios. 100 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/6ffaabe5bc.webp" },
-    { produtoId:"pdf-trilha-matematica", pdf:true, nome:"Gibi da Matemática — Trilha Suave (Vol. 05)", desc:"Aprender brincando! Adição, subtração, multiplicação e divisão. 100 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/bb7cece3ce.webp" },
-    { produtoId:"pdf-trilha-ingles", pdf:true, nome:"Gibi de Inglês — Trilha Suave (Vol. 06)", desc:"Let's learn English! Vocabulário, diálogos e exercícios. 100 páginas · 5 a 7 anos · A4 · PDF pronto para imprimir.", preco:"1,90", img:"img/9daaca1244.webp" }
+  { key:"alfa", tag:"Aa", cor:"azul", nome:"Alfabetização", sub:"Apostilas e atividades", titulo:"Materiais pedagógicos", confianca:true, itens:[
+    { produtoId:"kit-trilha-suave", pdf:true, kit:true, titulo:"Kit Trilha Suave", nome:"Kit Trilha Suave — Coleção completa", pags:"618 páginas", faixa:"5 a 7 anos", curta:"PDFs coloridos, ilustrados e prontos para imprimir.", preco:"9,90", img:"img/5a57073519.webp" },
+    { produtoId:"pdf-trilha-alfabetizacao", pdf:true, titulo:"Alfabetização", nome:"Alfabetização — Trilha Suave (Vol. 01)", vol:"Vol. 01", pags:"118 páginas", faixa:"5 a 7 anos · A4", curta:"Letras, sílabas, leitura e escrita. Alfabeto completo de A a Z.", preco:"1,90", img:"img/d4f5c08887.webp" },
+    { produtoId:"pdf-trilha-caligrafia", pdf:true, titulo:"Caderno de Caligrafia", nome:"Caderno de Caligrafia — Trilha Suave (Vol. 02)", vol:"Vol. 02", pags:"100 páginas", faixa:"5 a 7 anos · A4", curta:"Letra de forma, cursiva minúscula e traçados. Cada traço, uma descoberta.", preco:"1,90", img:"img/963d6cb094.webp" },
+    { produtoId:"pdf-trilha-cantigas", pdf:true, titulo:"Gibi das Cantigas de Roda", nome:"Gibi das Cantigas de Roda — Trilha Suave (Vol. 03)", vol:"Vol. 03", pags:"100 páginas", faixa:"5 a 7 anos · A4", curta:"16 cantigas, quadrinhos e atividades. Cante, leia e brinque!", preco:"1,90", img:"img/e9a65b2c00.webp" },
+    { produtoId:"pdf-trilha-historias-biblicas", pdf:true, titulo:"Gibi das Histórias Bíblicas", nome:"Gibi das Histórias Bíblicas — Trilha Suave (Vol. 04)", vol:"Vol. 04", pags:"100 páginas", faixa:"5 a 7 anos · A4", curta:"16 histórias, leitura e desafios. Pequenas histórias, grandes ensinamentos.", preco:"1,90", img:"img/6ffaabe5bc.webp" },
+    { produtoId:"pdf-trilha-matematica", pdf:true, titulo:"Gibi da Matemática", nome:"Gibi da Matemática — Trilha Suave (Vol. 05)", vol:"Vol. 05", pags:"100 páginas", faixa:"5 a 7 anos · A4", curta:"Adição, subtração, multiplicação e divisão. Aprender brincando!", preco:"1,90", img:"img/bb7cece3ce.webp" },
+    { produtoId:"pdf-trilha-ingles", pdf:true, titulo:"Gibi de Inglês", nome:"Gibi de Inglês — Trilha Suave (Vol. 06)", vol:"Vol. 06", pags:"100 páginas", faixa:"5 a 7 anos · A4", curta:"Vocabulário, diálogos e exercícios. Let\'s learn English!", preco:"1,90", img:"img/9daaca1244.webp" }
   ] },
-  { key:"imprimir", ico:"🖨️", nome:"Para imprimir", sub:"Painéis, moldes de letras e decoração", itens:[] },
-  { key:"apps", ico:"📱", nome:"Aplicativos", sub:"Apps para a rotina do professor", itens:[
+  { key:"infantil", tag:"ABC", cor:"rosa", nome:"Educação Infantil", sub:"Atividades e materiais", itens:[] },
+  { key:"imprimir", tag:"PDF", cor:"roxo", nome:"Para imprimir", sub:"Painéis e moldes de letras", itens:[] },
+  { key:"apps", tag:"APP", cor:"verde", nome:"Aplicativos", sub:"Apps para a rotina do professor", titulo:"Aplicativos para professores", itens:[
     { produtoId:"painel", app:"https://painel-em-folhas.web.app/", nome:"Painel em Folhas", desc:"Transforme qualquer imagem em um painel gigante dividido em folhas A4. Já vem com 17 modelos prontos (datas comemorativas e histórias bíblicas, como Dia das Mães, Páscoa, Natal, Arca de Noé e Davi e Golias) e aceita as suas imagens. Baixe o PDF, imprima e monte. 3 downloads grátis para testar.", preco:"9,90", img:"img/painel-em-folhas.webp" },
     { produtoId:"painel3d", app:"https://painel-3d.web.app/", nome:"Painel 3D em Camadas", desc:"O app recorta o personagem do fundo e gera as folhas de cada camada para você colar em relevo, com fita banana ou EVA. Com 17 modelos prontos, já com as camadas separadas, e suas próprias imagens. Imprime cada camada separada. 3 downloads grátis para testar.", preco:"9,90", img:"img/painel-3d.webp" },
     { produtoId:"rotina", app:"https://rotina-visual.web.app/", nome:"Rotina Visual", desc:"Monte rotinas visuais, \"primeiro e depois\", pranchas de comunicação e cartões de emoções para estudantes autistas. Para professoras e famílias: escolha entre 55 cartões ilustrados, crie cartões com fotos e imprima. 3 downloads grátis para testar.", preco:"9,90", img:"img/rotina-visual.webp" }
   ] },
-  { key:"outros", ico:"➕", nome:"Outros", sub:"Mais materiais", itens:[] }
+  { key:"gestao", tag:"DOC", cor:"laranja", nome:"Gestão escolar", sub:"Planejamento e organização", itens:[] },
+  { key:"decoracao", tag:"ART", cor:"turquesa", nome:"Decoração escolar", sub:"Murais e ambientação", itens:[] }
 ];
 let lojaCat = 'alfa';
+function lojaVoltar(){ const t = document.querySelector('.tab[data-tab="kits"]'); if (t) t.click(); try { window.scrollTo({ top:0, behavior:'smooth' }); } catch(e) { window.scrollTo(0,0); } }
+function lojaBotoes(c, p, i, longo){
+  const ativo = pdfAtivo(p.produtoId);
+  return (p.amostra && p.amostra.length ? `<button type="button" class="lp-btn sec" onclick="lojaAmostra('${c.key}',${i})">Ver amostra grátis</button>` : '')
+    + (ativo ? `<button type="button" class="lp-btn buy loja-on" onclick="lojaComprar('${p.produtoId}')">${longo ? 'Comprar agora — Pix ou cartão' : 'Comprar agora'}</button>` : '')
+    + `<button type="button" class="lp-btn wpp ${ativo ? 'so-wpp' : ''}" onclick="pedirLoja('${c.key}',${i})">Pedir pelo WhatsApp</button>`;
+}
 function renderLoja(){
   const cats = document.getElementById('lpCats'), wrap = document.getElementById('lpWrap'); if(!cats || !wrap) return;
-  cats.innerHTML = LOJA.map(c=>`<button type="button" class="lp-cat${c.key===lojaCat?' on':''}" data-k="${c.key}"><span class="ico">${c.ico}</span><b>${c.nome}</b><small>${c.itens.length ? c.itens.length + (c.itens.length>1?' produtos':' produto') : c.sub + ' · <b style="color:#C99700">Em breve</b>'}</small></button>`).join('');
+  cats.innerHTML = LOJA.map(c=>`<button type="button" class="lp-cat cor-${c.cor}${c.key===lojaCat?' on':''}" data-k="${c.key}" aria-pressed="${c.key===lojaCat}"><span class="lp-tag">${c.tag}</span><b>${c.nome}</b><small>${c.itens.length ? c.itens.length + (c.itens.length>1?' produtos':' produto') : 'Em breve'}</small></button>`).join('');
   cats.querySelectorAll('.lp-cat').forEach(b=>b.onclick=()=>{ lojaCat=b.dataset.k; renderLoja(); });
   const c = LOJA.find(x=>x.key===lojaCat);
-  wrap.innerHTML = c.itens.length ? '<div class="lp-grid">' + c.itens.map((p,i)=>`
-    <div class="lp-card${p.pdf ? ' pdf' : ''}">${p.img ? `<img src="${p.img}" alt="${p.nome}" loading="lazy">` : `<div class="ph">${c.ico}</div>`}
-      <div class="bd">${p.kit ? '<span class="lp-tag">MELHOR PREÇO · 6 APOSTILAS</span>' : ''}<div class="nm">${p.nome}</div><div class="ds">${p.desc||''}</div>
+  if(!c.itens.length){
+    wrap.innerHTML = `<div class="lp-empty"><span class="lp-soon">EM BREVE</span><b>${c.nome}</b>Estamos desenvolvendo esses materiais e logo eles estarão aqui. Quer ser avisado(a) quando chegarem?<div style="margin-top:14px"><button type="button" class="lp-btn wpp" style="width:auto" onclick="avisarLoja('${c.key}')">Quero ser avisado(a)</button></div></div>`;
+    return;
+  }
+  const kitI = c.itens.findIndex(p=>p.kit), kit = kitI >= 0 ? c.itens[kitI] : null;
+  let h = '';
+  if(kit) h += `<section class="lp-feat" id="lp-kit" aria-label="Coleção em destaque"><img src="${kit.img}" alt="Capa do ${kit.titulo}" loading="lazy"><div class="tx"><small>COLEÇÃO EM DESTAQUE</small><h3>${kit.titulo}</h3><div class="meta">6 apostilas • ${kit.pags} • ${kit.faixa}</div><p>${kit.curta}</p></div><div class="act"><div class="pr">R$ <b>${kit.preco}</b> pagamento único</div>${lojaBotoes(c, kit, kitI, true).replace(/lp-btn buy/,'lp-btn gold buy')}</div></section>`;
+  h += `<h3 class="lp-sec">${c.titulo || c.nome}</h3><div class="lp-grid">` + c.itens.map((p,i)=> p.kit ? '' : p.pdf ? `
+    <article class="lp-card pdf" id="lp-${p.produtoId}"><img src="${p.img}" alt="Capa: ${p.nome}" loading="lazy">
+      <div class="bd"><div class="nm">${p.titulo}</div><div class="meta">${p.vol} · ${p.pags} · PDF colorido</div><div class="meta">${p.faixa}</div><div class="ds">${p.curta}</div>
+        <div class="kitprice">R$ <b>${p.preco}</b> · Pix ou cartão</div>
+        <div class="acts">${lojaBotoes(c, p, i)}</div></div></article>` : `
+    <div class="lp-card app">${p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<div class="ph">${c.tag}</div>`}
+      <div class="bd"><div class="nm">${p.nome}</div><div class="ds">${p.desc||''}</div>
         ${p.demo ? `<a class="demo" href="${p.demo}" target="_blank" rel="noopener">Ver demonstração ›</a>` : ''}
-        ${p.pdf ? `<div class="ft"><div class="kitprice">R$ <b>${p.preco}</b> <small style="font-weight:500;color:var(--muted)">pagamento único</small></div></div>
-        <div class="buybox" style="margin-top:6px">
-          ${pdfAtivo(p.produtoId) ? `<button class="order buy-now loja-on" onclick="lojaComprar('${p.produtoId}')">Comprar agora — Pix ou cartão</button>
-          <small class="loja-on loja-nota">Pagamento seguro pelo PagBank • Entrega por e-mail após a confirmação</small>` : ''}
-          <button class="order ${pdfAtivo(p.produtoId) ? 'so-wpp' : ''}" onclick="pedirLoja('${c.key}',${i})">Pedir pelo WhatsApp</button>
-        </div>` : p.produtoId ? `<div class="ft"><div class="kitprice">R$ <b>${p.preco}</b> <small style="font-weight:500;color:var(--muted)">pagamento único</small></div></div>
-        <div class="buybox" style="margin-top:6px">
-          <a class="coach-free" href="${p.app}" target="_blank" rel="noopener">Testar grátis agora</a>
-          <button class="order buy-now loja-on" onclick="lojaComprar('${p.produtoId}')">Comprar agora — Pix ou cartão</button>
+        ${p.produtoId ? `<div class="ft"><div class="kitprice">R$ <b>${p.preco}</b> <small style="font-weight:500">pagamento único</small></div></div>
+        <div class="acts" style="display:flex;flex-direction:column;gap:7px">
+          <a class="lp-btn sec" href="${p.app}" target="_blank" rel="noopener">Testar grátis agora</a>
+          <button type="button" class="lp-btn buy loja-on" onclick="lojaComprar('${p.produtoId}')">Comprar agora — Pix ou cartão</button>
           <small class="loja-on loja-nota">Pagamento seguro pelo PagBank • Liberação automática após confirmação</small>
-          <button class="order so-wpp" onclick="pedirLoja('${c.key}',${i})">Pedir pelo WhatsApp</button>
-          <a class="access-btn" href="${p.app}" target="_blank" rel="noopener">Já comprei — abrir o app</a>
-        </div>` : `<div class="ft"><div class="kitprice">R$ <b>${p.preco}</b></div><button class="order" onclick="pedirLoja('${c.key}',${i})">Pedir pelo WhatsApp</button></div>`}</div>
-    </div>`).join('') + '</div>'
-    : `<div class="lp-empty"><span class="lp-soon">EM BREVE</span><b>${c.ico} ${c.nome}</b>Estamos desenvolvendo esses materiais e logo eles estarão aqui. Quer ser avisado(a) quando chegarem?<div style="margin-top:14px"><button class="order" onclick="avisarLoja('${c.key}')">Quero ser avisado(a)</button></div></div>`;
+          <button type="button" class="lp-btn wpp so-wpp" onclick="pedirLoja('${c.key}',${i})">Pedir pelo WhatsApp</button>
+          <a class="lp-btn sec" href="${p.app}" target="_blank" rel="noopener" style="font-size:12.5px">Já comprei — abrir o app</a>
+        </div>` : `<div class="ft"><div class="kitprice">R$ <b>${p.preco}</b></div><button type="button" class="lp-btn wpp" style="width:auto" onclick="pedirLoja('${c.key}',${i})">Pedir pelo WhatsApp</button></div>`}</div>
+    </div>`).join('') + '</div>';
+  if(c.confianca) h += '<p class="lp-trust">Entrega digital &nbsp;•&nbsp; Pagamento seguro pelo PagBank &nbsp;•&nbsp; PDF pronto para imprimir</p>';
+  wrap.innerHTML = h;
 }
+function lojaAmostra(k,i){
+  const p = LOJA.find(x=>x.key===k).itens[i]; if(!p || !p.amostra) return;
+  let m = document.getElementById('lpModal');
+  if(!m){
+    m = document.createElement('div'); m.id = 'lpModal'; m.className = 'lp-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+    m.innerHTML = '<div class="box"><div class="hd"><b></b><button type="button" class="x" aria-label="Fechar">×</button></div><div class="pgs"></div><div class="ft"></div></div>';
+    document.body.appendChild(m);
+    const fecha = () => { m.classList.remove('show'); document.body.style.overflow = ''; };
+    m.addEventListener('click', e => { if(e.target === m || e.target.closest('.x')) fecha(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && m.classList.contains('show')) fecha(); });
+    m.fecha = fecha;
+  }
+  m.querySelector('.hd b').textContent = 'Amostra grátis — ' + p.titulo;
+  m.querySelector('.pgs').innerHTML = p.amostra.map((s,n)=>`<img src="${s}" alt="Página ${n+1} da amostra de ${p.titulo}" loading="lazy">`).join('');
+  const ativo = pdfAtivo(p.produtoId);
+  m.querySelector('.ft').innerHTML = (ativo ? `<button type="button" class="lp-btn buy loja-on" onclick="lpModalFecha();lojaComprar('${p.produtoId}')">Comprar agora — R$ ${p.preco}</button>` : '')
+    + `<button type="button" class="lp-btn wpp ${ativo ? 'so-wpp' : ''}" onclick="lpModalFecha();pedirLoja('${k}',${i})">Pedir pelo WhatsApp</button><small>Estas são as primeiras páginas do material.</small>`;
+  m.classList.add('show'); document.body.style.overflow = 'hidden';
+  m.querySelector('.pgs').scrollTop = 0; m.querySelector('.x').focus();
+}
+function lpModalFecha(){ const m = document.getElementById('lpModal'); if(m && m.fecha) m.fecha(); }
 function pedirLoja(k,i){
   const p = LOJA.find(x=>x.key===k).itens[i];
   currentItem = {title:p.nome, price:p.preco};
@@ -3169,6 +3271,7 @@ if (isSignInWithEmailLink(auth, location.href)) concluirLink();
     if (bd) bd.textContent = d.badge;
     var c = area === 'educacao' ? (ABAS[aba] || ABAS.kits) : { t:d.titulo, d:d.texto };
     if (tt) tt.textContent = c.t; if (tx) tx.textContent = c.d;
+    document.body.classList.toggle('aba-lojaprof', area === 'educacao' && aba === 'outros');
   }
   window.atualizaHeroAba = function(t){ aba = t; hero(); };
   function setArea(a){
