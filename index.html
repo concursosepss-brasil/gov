@@ -251,16 +251,10 @@ body.aba-lojaprof header.hero > .wrap:last-child{display:none}
 body.aba-lojaprof header.hero{padding-bottom:6px}
 .lp-back{background:none;border:0;color:#2256B5;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:6px 2px;margin-bottom:6px}
 .lp-back:hover{text-decoration:underline}
-.lp-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#FFF0D2;border-radius:18px;padding:18px 20px;overflow:hidden}
-.lp-id{display:flex;align-items:flex-end;gap:14px;flex:1;min-width:0}
-.lp-mascot{width:100px;height:auto;flex:none;display:block;margin-bottom:-6px}
-.lp-hero .tx{flex:1;min-width:0}
-.lp-hero small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#9A6414}
-.lp-hero h2{font-size:28px;line-height:1.1;margin:6px 0 4px}
-.lp-hero strong{display:block;font-size:17px;color:#9A6414;margin-bottom:6px}
-.lp-hero p{margin:0;font-size:14px;color:#4B5B77;max-width:34ch}
-.lp-hero > img{width:42%;max-width:330px;border-radius:14px;display:block;aspect-ratio:560/299;object-fit:cover}
-@media(max-width:560px){.lp-mascot{width:78px}.lp-hero{flex-direction:column-reverse;align-items:stretch;text-align:left}.lp-hero > img{width:100%;max-width:none}.lp-hero h2{font-size:25px}}
+.lp-sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lp-banner{display:block;border-radius:18px;overflow:hidden;background:#fff}
+.lp-banner img{display:block;width:100%;height:auto}
+.lp-assina{margin:8px 2px 0;font-size:12px;font-weight:800;letter-spacing:.06em;color:#9A6414;text-transform:uppercase;text-align:center}
 .lp-sec{font-size:20px;margin:22px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .lp-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 6px}
 @media(min-width:720px){.lp-cats{grid-template-columns:repeat(3,1fr)}}
@@ -864,10 +858,9 @@ document.getElementById('themeBtn').addEventListener('click', function(){
 
   <section id="tab-outros" class="hidden">
     <button type="button" class="lp-back" onclick="lojaVoltar()">‹ Voltar à loja de concursos</button>
-    <div class="lp-hero">
-      <div class="lp-id"><img class="lp-mascot" src="img/e000218db1.webp" alt="Coruja professora, mascote da Loja do Professor" width="100" height="133"><div class="tx"><small>UMA MARCA CONCURSOS E PSS BRASIL</small><h2>Loja do Professor</h2><strong>Quem ensina merece o melhor!</strong><p>Recursos pedagógicos criativos para transformar suas aulas.</p></div></div>
-      <img src="img/70c248cee0.webp" alt="Crianças lendo um livro, com a coruja da Coleção Trilha Suave" loading="lazy">
-    </div>
+    <h2 class="lp-sr">Loja do Professor</h2>
+    <picture class="lp-banner"><source media="(max-width:640px)" srcset="img/00fe5c1c9f.webp" width="780" height="505"><img src="img/2711e5272e.webp" width="1400" height="467" alt="Loja do Professor. Quem ensina merece o melhor! Recursos pedagógicos criativos para transformar suas aulas."></picture>
+    <p class="lp-assina">Uma marca do Concursos e PSS Brasil</p>
     <h3 class="lp-sec">Explore as categorias</h3>
     <div class="lp-cats" id="lpCats"></div>
     <div id="lpWrap"></div>
