@@ -254,6 +254,8 @@ body.aba-lojaprof header.hero{padding-bottom:6px}
 .lp-sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lp-banner{display:block;border-radius:18px;overflow:hidden;background:#fff}
 .lp-banner img{display:block;width:100%;height:auto}
+.lp-app{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px auto 2px;max-width:440px;padding:11px 18px;border-radius:999px;background:#142C50;color:#fff !important;font-weight:800;font-size:14px;text-decoration:none}
+.lp-app img{width:18px;height:auto;display:block}.lp-app:hover{background:#1B3B6B}
 .lp-assina{margin:8px 2px 0;font-size:12px;font-weight:800;letter-spacing:.06em;color:#9A6414;text-transform:uppercase;text-align:center}
 .lp-sec{font-size:20px;margin:22px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .lp-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 6px}
@@ -865,6 +867,7 @@ document.getElementById('themeBtn').addEventListener('click', function(){
     <h2 class="lp-sr">Loja do Professor</h2>
     <picture class="lp-banner"><source media="(max-width:640px)" srcset="img/00fe5c1c9f.webp" width="780" height="505"><img src="img/2711e5272e.webp" width="1400" height="467" alt="Loja do Professor. Quem ensina merece o melhor! Recursos pedagógicos criativos para transformar suas aulas."></picture>
     <p class="lp-assina">Uma marca do Concursos e PSS Brasil</p>
+    <a class="lp-app" href="loja.html"><img src="img/55e2efa0b2.webp" alt="" width="18" height="24">Instale o app da Loja do Professor</a>
     <h3 class="lp-sec">Explore as categorias</h3>
     <div class="lp-cats" id="lpCats"></div>
     <div id="lpWrap"></div>
@@ -1082,6 +1085,7 @@ function renderKits(filter){
 renderKits('');
 
 const avulsaImgs = {
+  "revisao-semed-pvh": "img/d293406fba.webp",
   "simulado-seducpa": "img/53ead940b9.webp",
   "simulado-ibgp": "img/071dc03ad3.webp",
   "simulado-seducam": "img/759be568a5.webp",
@@ -1130,6 +1134,7 @@ let avulsas = [
   {id:906, mod:"Simulado SEDUC-AM Professor — 300 questões", lic:"", slug:"", imgKey:"simulado-seducam", price:"9,90", desc:"30 simulados (1 por dia) · 300 questões com gabarito comentado"},
   {id:907, mod:"Simulados IBGP — SEMED e SEMUSA Porto Velho (400 questões)", lic:"", slug:"", imgKey:"simulado-ibgp", price:"9,90", desc:"400 questões (100 por disciplina): Língua Portuguesa, Matemática, Conhecimentos Gerais e Atualidades e Legislação Municipal · gabarito comentado"},
   {id:908, mod:"Super Simulado SEDUC-PA — 400 questões", lic:"", slug:"", imgKey:"simulado-seducpa", price:"9,90", desc:"400 questões (100 por disciplina): Língua Portuguesa, Raciocínio Lógico-Matemático, Conhecimentos Gerais e Atualidades e Conhecimentos Pedagógicos · 40 simulados"},
+  {id:909, mod:"Simulado Revisão Reta Final — SEMED Porto Velho (Séries Iniciais)", lic:"", slug:"", imgKey:"revisao-semed-pvh", price:"9,90", desc:"300 questões inéditas no estilo IBGP, com gabarito comentado · Língua Portuguesa, Raciocínio Lógico e Matemática, Conhecimentos Gerais, Legislação Educacional e Conhecimentos Específicos"}
 ];
 AREAS_ESPECIFICO.forEach(([slug,area],i)=>avulsas.push({id:i+1, mod:"Conhecimento Específico", lic:area, slug, imgKey:"especifico-"+slug, price:"19,90"}));
 
@@ -1243,7 +1248,15 @@ const LOJA = [
     { produtoId:"pdf-trilha-matematica", pdf:true, titulo:"Gibi da Matemática", nome:"Gibi da Matemática — Trilha Suave (Vol. 05)", vol:"Vol. 05", pags:"100 páginas", faixa:"5 a 7 anos · A4", curta:"Adição, subtração, multiplicação e divisão. Aprender brincando!", preco:"1,90", img:"img/bb7cece3ce.webp" },
     { produtoId:"pdf-trilha-ingles", pdf:true, titulo:"Gibi de Inglês", nome:"Gibi de Inglês — Trilha Suave (Vol. 06)", vol:"Vol. 06", pags:"100 páginas", faixa:"5 a 7 anos · A4", curta:"Vocabulário, diálogos e exercícios. Let\'s learn English!", preco:"1,90", img:"img/9daaca1244.webp" }
   ] },
-  { key:"infantil", tag:"ABC", cor:"rosa", nome:"Educação Infantil", sub:"Atividades e materiais", itens:[] },
+  { key:"infantil", tag:"ABC", cor:"rosa", nome:"Educação Infantil", sub:"Atividades e materiais", titulo:"Cadernos de atividades", confianca:true, itens:[
+    { produtoId:"kit-primeiros-passos", pdf:true, kit:true, titulo:"Kit Primeiros Passos", nome:"Kit Primeiros Passos — Coleção completa", pags:"110 páginas", faixa:"3 a 5 anos", curta:"6 cadernos de atividades prontos para imprimir: traçados, formas e cores, números, vogais, cantigas e natureza.", preco:"9,90", img:"img/c11edf382b.webp", amostra:["img/10cd164366.webp","img/7f63a4f789.webp","img/d306f327f5.webp","img/15573f6257.webp","img/c185e799d6.webp","img/694d5f9ea0.webp"] },
+    { produtoId:"pdf-primeiros-tracados", pdf:true, titulo:"Traçados e Coordenação Motora", nome:"Traçados e Coordenação Motora — Primeiros Passos (Vol. 01)", vol:"Vol. 01", pags:"17 páginas", fmt:"PDF para imprimir", faixa:"3 a 5 anos · A4", curta:"Linhas, ondas, zigue-zague e espirais para treinar o traço e a coordenação motora.", preco:"1,90", img:"img/a9817c1740.webp", amostra:["img/ab2dd7c249.webp","img/10cd164366.webp","img/5e1b1c1a5e.webp","img/355c187409.webp"] },
+    { produtoId:"pdf-primeiros-formas", pdf:true, titulo:"Formas e Cores", nome:"Formas e Cores — Primeiros Passos (Vol. 02)", vol:"Vol. 02", pags:"22 páginas", fmt:"PDF para imprimir", faixa:"3 a 5 anos · A4", curta:"Formas geométricas, cores, padrões e atividades de observação.", preco:"1,90", img:"img/c927b1bd6e.webp", amostra:["img/141fbd4d0b.webp","img/7f63a4f789.webp","img/13816066aa.webp","img/791f4ccaa2.webp"] },
+    { produtoId:"pdf-primeiros-numeros", pdf:true, titulo:"Números de 1 a 10", nome:"Números de 1 a 10 — Primeiros Passos (Vol. 03)", vol:"Vol. 03", pags:"20 páginas", fmt:"PDF para imprimir", faixa:"3 a 5 anos · A4", curta:"Contar, escrever e completar sequências de 1 a 10, com quadro de dez.", preco:"1,90", img:"img/ec5c9c2f9c.webp", amostra:["img/a129e6c17a.webp","img/d306f327f5.webp","img/dc221408da.webp","img/9909408af0.webp"] },
+    { produtoId:"pdf-primeiros-vogais", pdf:true, titulo:"Vogais e Letras do Nome", nome:"Vogais e Letras do Nome — Primeiros Passos (Vol. 04)", vol:"Vol. 04", pags:"19 páginas", fmt:"PDF para imprimir", faixa:"3 a 5 anos · A4", curta:"Vogais, alfabeto, escrita do nome e crachás para a turma.", preco:"1,90", img:"img/d790fe7cc7.webp", amostra:["img/8b53b9221e.webp","img/15573f6257.webp","img/dbb48ac259.webp","img/d6ebe4b3cd.webp"] },
+    { produtoId:"pdf-primeiros-cantigas", pdf:true, titulo:"Cantigas e Parlendas", nome:"Cantigas e Parlendas — Primeiros Passos (Vol. 05)", vol:"Vol. 05", pags:"16 páginas", fmt:"PDF para imprimir", faixa:"3 a 5 anos · A4", curta:"8 cantigas e parlendas tradicionais, rimas e sílabas.", preco:"1,90", img:"img/01934dcbe0.webp", amostra:["img/ca33062fac.webp","img/c185e799d6.webp","img/761152e473.webp","img/b152df01c4.webp"] },
+    { produtoId:"pdf-primeiros-natureza", pdf:true, titulo:"Natureza ao Meu Redor", nome:"Natureza ao Meu Redor — Primeiros Passos (Vol. 06)", vol:"Vol. 06", pags:"16 páginas", fmt:"PDF para imprimir", faixa:"3 a 5 anos · A4", curta:"Sol, chuva, flores e árvores para pintar, contar e ligar.", preco:"1,90", img:"img/85bd3f6f6b.webp", amostra:["img/70b6f26063.webp","img/694d5f9ea0.webp","img/00f48f4f34.webp","img/1b252e58b8.webp"] }
+  ] },
   { key:"fund1", tag:"EF I", cor:"amarelo", nome:"Ensino Fundamental – Anos Iniciais", sub:"1º ao 5º ano", itens:[] },
   { key:"fund2", tag:"EF II", cor:"turquesa", nome:"Ensino Fundamental – Anos Finais", sub:"6º ao 9º ano", itens:[] },
   { key:"medio", tag:"EM", cor:"ardosia", nome:"Ensino Médio", sub:"1ª a 3ª série", itens:[] },
@@ -1288,14 +1301,14 @@ function renderLoja(){
   }
   const kitI = c.itens.findIndex(p=>p.kit), kit = kitI >= 0 ? c.itens[kitI] : null;
   let h = '';
-  if(kit) h += `<section class="lp-feat" id="lp-kit" aria-label="Coleção em destaque"><img src="${kit.img}" alt="Capa do ${kit.titulo}" loading="lazy"><div class="tx"><small>COLEÇÃO EM DESTAQUE</small><h3>${kit.titulo}</h3><div class="meta">6 apostilas • ${kit.pags} • ${kit.faixa}</div><p>${kit.curta}</p></div><div class="act"><div class="pr">R$ <b>${kit.preco}</b> pagamento único</div>${lojaBotoes(c, kit, kitI, true).replace(/lp-btn buy/,'lp-btn gold buy')}</div></section>`;
+  if(kit) h += `<section class="lp-feat" id="lp-kit" aria-label="Coleção em destaque"><img src="${kit.img}" alt="Capa do ${kit.titulo}" loading="lazy"><div class="tx"><small>COLEÇÃO EM DESTAQUE</small><h3>${kit.titulo}</h3><div class="meta">6 apostilas • ${kit.pags} • ${kit.faixa}${kit.fmt ? ' • ' + kit.fmt : ''}</div><p>${kit.curta}</p></div><div class="act"><div class="pr">R$ <b>${kit.preco}</b> pagamento único</div>${lojaBotoes(c, kit, kitI, true).replace(/lp-btn buy/,'lp-btn gold buy')}</div></section>`;
   if(c.zip) h += `<section class="lp-feat free" aria-label="Download grátis"><img src="${c.zip.img}" alt="Os 10 desenhos de animais para colorir" loading="lazy"><div class="tx"><small>DOWNLOAD GRÁTIS</small><h3>${c.zip.titulo}</h3><div class="meta">${c.zip.meta}</div><p>${c.zip.texto}</p></div>${c.zip.arquivo ? `<div class="act"><a class="lp-btn gold" href="${c.zip.arquivo}" download>Baixar todos (ZIP)</a></div>` : ''}</section>`;
   h += `<h3 class="lp-sec">${c.titulo || c.nome}</h3><div class="lp-grid">` + c.itens.map((p,i)=> p.kit ? '' : p.gratis ? `
     <article class="lp-card pdf" id="lp-g-${p.slug}"><img src="${p.img}" alt="Desenho de ${p.titulo} para colorir" loading="lazy">
       <div class="bd"><span class="lp-badge">GRÁTIS</span><div class="nm">${p.titulo}</div><div class="meta">Desenho para colorir</div><div class="meta">PDF · A4 · 1 página</div>
         <div class="acts" style="margin-top:auto;padding-top:8px"><a class="lp-btn free" href="${p.arquivo}" download="${p.slug}-para-colorir.pdf">Baixar grátis</a></div></div></article>` : p.pdf ? `
     <article class="lp-card pdf" id="lp-${p.produtoId}"><img src="${p.img}" alt="Capa: ${p.nome}" loading="lazy">
-      <div class="bd"><div class="nm">${p.titulo}</div><div class="meta">${p.vol} · ${p.pags} · PDF colorido</div><div class="meta">${p.faixa}</div><div class="ds">${p.curta}</div>
+      <div class="bd"><div class="nm">${p.titulo}</div><div class="meta">${p.vol} · ${p.pags} · ${p.fmt || 'PDF colorido'}</div><div class="meta">${p.faixa}</div><div class="ds">${p.curta}</div>
         <div class="kitprice">R$ <b>${p.preco}</b> · Pix ou cartão</div>
         <div class="acts">${lojaBotoes(c, p, i)}</div></div></article>` : `
     <div class="lp-card app">${p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<div class="ph">${c.tag}</div>`}
@@ -3457,7 +3470,7 @@ if (isSignInWithEmailLink(auth, location.href)) concluirLink();
 <script>
 // link direto da avulsa: #simulado-seducam, #simulado-ibgp, #simulado-seducpa (abre a aba Apostilas avulsas e destaca o cartão)
 (function(){
-  var AV = { 'simulado-seducam':'simulado-seducam', 'simulado-ibgp':'simulado-ibgp', 'simulado-seducpa':'simulado-seducpa' };
+  var AV = { 'simulado-seducam':'simulado-seducam', 'simulado-ibgp':'simulado-ibgp', 'simulado-seducpa':'simulado-seducpa', 'revisao-semed-pvh':'revisao-semed-pvh' };
   function abreAv(){
     var h = (location.hash || '').slice(1);
     if (!Object.prototype.hasOwnProperty.call(AV, h)) return;
