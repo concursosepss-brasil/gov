@@ -1,0 +1,17 @@
+{
+  "id": "jogos-educativos",
+  "name": "Jogos Educativos",
+  "short_name": "Jogos",
+  "description": "5 jogos em um app: caça-palavras, quebra-cabeça, adivinhe a palavra, jogo da memória e Espada para o ar, com 3 níveis. Loja do Professor.",
+  "start_url": "jogos.html",
+  "scope": "jogos.html",
+  "display": "standalone",
+  "background_color": "#F5F7FB",
+  "theme_color": "#142C50",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "jogos-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "jogos-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "jogos-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -237,6 +237,20 @@ body.loja .so-wpp{display:none !important;}
 .inst-card h3{margin:0 0 8px;font-size:18px;}
 .inst-card ol{margin:8px 0 14px;padding-left:20px;}
 .inst-card button{width:100%;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:15px;background:#0A1220;color:#fff;cursor:pointer;}
+/* ===== Aba "Aplicativos": pisca em verde (a Loja do Professor pisca em azul) ===== */
+@keyframes appPisca{0%,100%{background-color:transparent;border-color:var(--line)}50%{background-color:rgba(22,163,74,.34);border-color:#16A34A}}
+.tab-apps:not(.active){animation:appPisca 1.5s ease-in-out .75s infinite;color:var(--text);font-weight:700}
+.tab-apps.active{background:#16A34A;border-color:#16A34A;color:#fff}
+@media (prefers-reduced-motion:reduce){.tab-apps:not(.active){animation:none;border-color:#16A34A}}
+.app-card{display:flex;gap:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg-alt);margin-top:6px}
+.app-card > img{width:44%;max-width:360px;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;align-self:flex-start;background:#142C50;margin:12px 0 12px 12px;border-radius:12px}
+.app-card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.app-card h3{margin:0;font-size:24px}.app-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:#16A34A;border-radius:999px;padding:3px 10px}
+.app-ds{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.app-lista{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7}
+.app-lic{display:flex;flex-direction:column;gap:2px;background:#E1F4E8;border:2px solid #16A34A;border-radius:12px;padding:10px 12px;color:#14532D;font-size:14px}.app-lic b{font-size:16px}.app-lic span{font-size:13px;color:#2F6B47}
+.app-soon{font-size:13px;background:rgba(248,201,91,.18);border:1px dashed #E8B931;border-radius:10px;padding:8px 10px}
+@media(max-width:640px){.app-card{flex-direction:column}.app-card > img{width:calc(100% - 24px);max-width:none;margin:12px 12px 0;align-self:stretch}}
 /* ===== Aba "Loja do Professor": coruja no lugar da maçã e pisca para chamar a atenção ===== */
 .tab-loja{display:inline-flex;align-items:center;gap:7px}
 .tab-owl{width:20px;height:auto;display:block}
@@ -597,6 +611,7 @@ document.getElementById('themeBtn').addEventListener('click', function(){
     <span class="tab" data-tab="questoes">Treinar grátis</span>
     <span class="tab" data-tab="assinatura">Aulas em Vídeo</span>
     <span class="tab tab-loja" data-tab="outros"><img class="tab-owl" src="img/55e2efa0b2.webp" alt="" width="20" height="27">Loja do Professor</span>
+    <span class="tab tab-apps" data-tab="aplicativos">📱 Aplicativos</span>
     <span class="tab" data-tab="concursos">Concursos da Educação</span>
   </div>
 </div>
@@ -872,6 +887,33 @@ document.getElementById('themeBtn').addEventListener('click', function(){
     <div class="lp-cats" id="lpCats"></div>
     <div id="lpWrap"></div>
     <div id="outrosWrap" hidden></div>
+  </section>
+
+  <section id="tab-aplicativos" class="hidden">
+    <h2>Aplicativos</h2>
+    <p class="lede">Aplicativos prontos para usar em sala de aula. Pagamento seguro e liberação automática depois da confirmação.</p>
+    <div class="app-card">
+      <img src="img/b3ef883305.webp" alt="Jogos Educativos: coruja professora com jogos educativos: caça-palavras, quebra-cabeça, adivinhe a palavra e jogo da memória, nos níveis fácil, médio e difícil" width="720" height="540" loading="lazy">
+      <div class="bd">
+        <span class="app-tag">NOVO</span>
+        <h3>Jogos Educativos</h3>
+        <div class="app-lic"><b>🗓️ Licença de 1 ano por R$ 9,90</b><span>Passado 1 ano, o app pausa e você renova por mais 1 ano, pelo mesmo valor.</span></div>
+        <p class="app-ds">Cinco jogos para a sala de aula, cada um com três níveis e com tema claro ou escuro. Você escolhe o tema, as palavras e até a imagem do quebra-cabeça, instala o app no celular e envia o link para a turma jogar de graça, sem login. Só o professor paga.</p>
+        <ul class="app-lista">
+          <li>🔎 Caça-palavras com grades de até 20×20 e 10 categorias de palavras em cada disciplina do Ensino Fundamental e Médio, e 🖨️ folha para imprimir com gabarito</li><li>🔤 Adivinhe a palavra, com temas divertidos, disciplinas e Pedagogia</li><li>🧩 Quebra-cabeça com monumentos famosos do mundo ou com a sua foto</li><li>🃏 Jogo da memória com cartas ilustradas de Animais ou de Esportes olímpicos</li><li>⚔️ Espada para o ar, jogo bíblico: aparece a referência (como Joel 2.28), a turma procura na Bíblia e quem achar primeiro marca ponto</li>
+          <li>🟢 Fácil · 🟡 Médio · 🔴 Difícil</li><li>Ou use as suas próprias palavras</li><li>Link para os alunos jogarem no celular</li>
+        </ul>
+        <div class="app-soon">🔜 Em breve: salas com código de 6 números, para a turma jogar junto e ver o placar.</div>
+        <div class="kitprice">R$ <b>9,90</b> <small style="font-weight:500">por 1 ano de licença · só o professor paga</small></div>
+        <div class="buybox" style="margin-top:8px">
+          <a class="coach-free" href="jogos.html?demo=1" target="_blank" rel="noopener">Testar grátis (demonstração)</a>
+          <button class="order buy-now loja-on" onclick="lojaComprar('jogos')">Comprar agora — Pix ou cartão</button>
+          <small class="loja-on loja-nota">Pagamento seguro pelo PagBank • Liberação automática após confirmação</small>
+          <button class="order so-wpp" onclick="pedirApp()">Pedir pelo WhatsApp</button>
+          <a class="access-btn" href="jogos.html" target="_blank" rel="noopener">Já comprei — abrir o app</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="tab-concursos" class="hidden">
@@ -1353,6 +1395,11 @@ function pedirLoja(k,i){
   document.getElementById('orderItemLabel').textContent = currentItem.title;
   document.getElementById('orderOverlay').classList.add('show');
 }
+function pedirApp(){
+  currentItem = {title:'Jogos Educativos (aplicativo)', price:'9,90'};
+  document.getElementById('orderItemLabel').textContent = currentItem.title;
+  document.getElementById('orderOverlay').classList.add('show');
+}
 function avisarLoja(k){
   const c = LOJA.find(x=>x.key===k);
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá! Quero ser avisado(a) quando chegarem os materiais de ' + c.nome + ' da Loja do Professor.')}`, '_blank');
@@ -1455,11 +1502,12 @@ document.querySelectorAll('.tab[data-tab]').forEach(t=>t.addEventListener('click
   document.getElementById('tab-interativas').classList.toggle('hidden', t.dataset.tab!=='interativas');
   document.getElementById('tab-coach').classList.toggle('hidden', t.dataset.tab!=='coach');
   document.getElementById('tab-outros').classList.toggle('hidden', t.dataset.tab!=='outros');
+  document.getElementById('tab-aplicativos').classList.toggle('hidden', t.dataset.tab!=='aplicativos');
   document.getElementById('tab-concursos').classList.toggle('hidden', t.dataset.tab!=='concursos');
   document.getElementById('tab-questoes').classList.toggle('hidden', t.dataset.tab!=='questoes');
   document.getElementById('tab-assinatura').classList.toggle('hidden', t.dataset.tab!=='assinatura');
-  document.getElementById('secaoComoFunciona').classList.toggle('hidden', t.dataset.tab==='questoes' || t.dataset.tab==='assinatura' || t.dataset.tab==='outros' || t.dataset.tab==='interativas' || t.dataset.tab==='coach');
-  document.getElementById('secaoFaq').classList.toggle('hidden', t.dataset.tab==='questoes' || t.dataset.tab==='assinatura' || t.dataset.tab==='outros' || t.dataset.tab==='interativas' || t.dataset.tab==='coach');
+  document.getElementById('secaoComoFunciona').classList.toggle('hidden', t.dataset.tab==='questoes' || t.dataset.tab==='assinatura' || t.dataset.tab==='outros' || t.dataset.tab==='aplicativos' || t.dataset.tab==='interativas' || t.dataset.tab==='coach');
+  document.getElementById('secaoFaq').classList.toggle('hidden', t.dataset.tab==='questoes' || t.dataset.tab==='assinatura' || t.dataset.tab==='outros' || t.dataset.tab==='aplicativos' || t.dataset.tab==='interativas' || t.dataset.tab==='coach');
   document.getElementById('secaoComoComprar').classList.toggle('hidden', t.dataset.tab!=='interativas' && t.dataset.tab!=='coach');
   document.getElementById('secaoComoFuncionaIA').classList.toggle('hidden', t.dataset.tab!=='interativas');
   document.getElementById('secaoFaqIA').classList.toggle('hidden', t.dataset.tab!=='interativas');
@@ -2905,7 +2953,8 @@ body.edu-solo .edu-cat{display:inline-block}
       coach: 'Quer conhecer a Dany e o Leo? 🎯',
       questoes: 'Quer ajuda para escolher as questões?',
       assinatura: 'Posso te explicar como são as aulas 😊',
-      outros: 'Procurando algo na Loja do Professor?'
+      outros: 'Procurando algo na Loja do Professor?',
+      aplicativos: 'Quer conhecer os jogos educativos?'
     };
     const balao = txt => {
       if (started || !pan.hidden || qtd >= 4) return;
@@ -3071,15 +3120,15 @@ function mostrarTutorial(produtoId){
 }
 window.lojaComprar = async (produtoId, tutorialVisto) => {
   if (!tutorialVisto && window.rastro) window.rastro('comprar', produtoId);
-  if (!tutorialVisto && produtoId !== 'coach' && ['painel','painel3d','rotina'].indexOf(produtoId) < 0) { mostrarTutorial(produtoId); return; }
+  if (!tutorialVisto && produtoId !== 'coach' && ['painel','painel3d','rotina','jogos'].indexOf(produtoId) < 0) { mostrarTutorial(produtoId); return; }
   await esperarPronto();
   if (!usuario) { aoEntrar = () => lojaComprar(produtoId, true); telaLogin('Para receber a apostila na hora, entre com sua conta Google.'); return; }
   abrir('<h3>Preparando seu pagamento…</h3><div class="loja-spin"></div><p class="small" style="text-align:center">Você vai para a página segura do PagBank.</p>');
   try {
     const r = await api('/pedido', { produtoId, retorno: location.origin + location.pathname });
     if (r.jaTem) {
-      const ehApp = ['painel','painel3d','rotina'].indexOf(produtoId) >= 0, ehCoach = produtoId === 'coach', ehPdf = r.tipo === 'pdf';
-      abrir('<h3>' + (ehApp ? 'Você já tem o plano Pro 🎉' : ehCoach ? 'Você já tem o Coach Virtual 🎉' : ehPdf ? 'Você já tem este material 🎉' : 'Você já tem esta apostila 🎉') + '</h3><p class="small">' + (ehApp || ehCoach ? 'Ele está liberado' : ehPdf ? 'Os PDFs estão liberados' : 'Ela está liberada') + ' na conta <b>' + esc(usuario.email) + '</b>.</p>'
+      const ehApp = ['painel','painel3d','rotina','jogos'].indexOf(produtoId) >= 0, ehCoach = produtoId === 'coach', ehPdf = r.tipo === 'pdf';
+      abrir('<h3>' + (produtoId === 'jogos' ? 'Sua licença está ativa 🎉' : ehApp ? 'Você já tem o plano Pro 🎉' : ehCoach ? 'Você já tem o Coach Virtual 🎉' : ehPdf ? 'Você já tem este material 🎉' : 'Você já tem esta apostila 🎉') + '</h3><p class="small">' + (produtoId === 'jogos' ? 'A licença dos Jogos Educativos está ativa' : ehApp || ehCoach ? 'Ele está liberado' : ehPdf ? 'Os PDFs estão liberados' : 'Ela está liberada') + ' na conta <b>' + esc(usuario.email) + '</b>.</p>'
         + '<a class="abrir" href="' + esc(r.link) + '" target="_blank" rel="noopener">' + (ehApp ? 'Abrir o app' : ehCoach ? 'Abrir o Coach' : ehPdf ? 'Abrir meus PDFs' : 'Abrir apostila') + '</a>'
         + blocoZap('📲 Receba o link no seu WhatsApp', ehPdf)
         + '<div class="actions"><button class="btn-cancel" onclick="lojaFechar()">Fechar</button></div>');
@@ -3175,8 +3224,8 @@ async function telaMinhas(pedidoVolta){
   }
   if (espera) { clearInterval(espera); espera = null; }
   if (volta && volta.acessoLiberado) {
-    if (['painel','painel3d','rotina'].indexOf(volta.produtoId) >= 0) {
-      abrir('<h3>Pagamento confirmado! 🎉</h3><p class="small">O plano Pro <b>' + esc(volta.produtoNome) + '</b> já está liberado no e-mail <b>' + esc(m.email) + '</b>. Abra o app e entre com este mesmo Gmail: sem limite e sem marca nas folhas.</p>'
+    if (['painel','painel3d','rotina','jogos'].indexOf(volta.produtoId) >= 0) {
+      abrir('<h3>Pagamento confirmado! 🎉</h3><p class="small">' + (volta.produtoId === 'jogos' ? 'A licença de 1 ano dos <b>Jogos Educativos</b> já está liberada no e-mail <b>' + esc(m.email) + '</b>. Abra o app e entre com este mesmo Gmail. Quando o ano acabar, é só renovar por mais 1 ano.' : 'O plano Pro <b>' + esc(volta.produtoNome) + '</b> já está liberado no e-mail <b>' + esc(m.email) + '</b>. Abra o app e entre com este mesmo Gmail: sem limite e sem marca nas folhas.') + '</p>'
         + '<a class="abrir" href="' + esc(volta.link) + '" target="_blank" rel="noopener">Abrir o app agora</a>' + FECHAR);
       return;
     }
@@ -3297,6 +3346,7 @@ if (isSignInWithEmailLink(auth, location.href)) concluirLink();
     coach:       { t:'Coach Virtual para concurseiros', d:'Orientação para organizar a rotina, definir metas e manter a motivação durante toda a sua preparação.' },
     questoes:    { t:'Treino grátis de questões comentadas', d:'Escolha uma disciplina e treine agora, sem cadastro e sem senha: até 20 questões grátis por disciplina, com comentário em todas.' },
     assinatura:  { t:'Assinatura de Aulas em Vídeo', d:'Videoaulas para estudar no seu ritmo, com assinatura mensal. Em breve.' },
+    aplicativos: { t:'Aplicativos para professores', d:'Aplicativos prontos para usar em sala de aula, com pagamento seguro e liberação automática.' },
     outros:      { t:'Loja do Professor', d:'Materiais prontos para a sala de aula e ferramentas para facilitar a rotina de quem já dá aula.' },
     concursos:   { t:'Materiais para concursos da Educação', d:'Kits preparados para o edital de concursos específicos da área da educação.' }
   };

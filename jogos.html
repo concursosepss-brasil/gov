@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jogos Educativos</title>
+<meta name="description" content="Caça-palavras, quebra-cabeça, adivinhe a palavra, jogo da memória e Espada para o ar, com 3 níveis. Jogos educativos para a sala de aula.">
+<meta name="theme-color" content="#142C50">
+<script>(function(){var t=null;try{t=localStorage.getItem("jg_tema")}catch(e){}if(t!=="claro"&&t!=="escuro")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"escuro":"claro";document.documentElement.dataset.tema=t;})();</script>
+<link rel="icon" type="image/png" sizes="192x192" href="jogos-icon-192.png">
+<link rel="apple-touch-icon" href="jogos-icon-180.png">
+<link rel="manifest" href="jogos-manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jogos Educativos"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Loja do Professor"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Jogos Educativos — Loja do Professor"><meta property="og:description" content="5 jogos em um app: caça-palavras, quebra-cabeça, adivinhe a palavra, jogo da memória e Espada para o ar, com 3 níveis. Toque e jogue de graça!">
+<meta property="og:image" content="https://concursosepssbrasil-gov.web.app/a/img/jogos.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jogos Educativos — Loja do Professor">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jogos Educativos — Loja do Professor"><meta name="twitter:image" content="https://concursosepssbrasil-gov.web.app/a/img/jogos.jpg">
+<style>
+:root{--navy:#142C50;--azul:#2256B5;--ouro:#F8C95B;--bg:#F5F7FB;--linha:#DCE3F0;--mut:#5B6B86;--ok:#16A34A;--err:#DC2626;--card:#FFFFFF;--txt:#142C50;--oktx:#15803D;--errtx:#B91C1C;--azulbg:#E4EEFF;--clbg:#EAF0FF}
+html{color-scheme:light}
+html[data-tema="escuro"]{color-scheme:dark;--bg:#0A1426;--card:#13244A;--linha:#2C4170;--mut:#A3B4D1;--txt:#E8EEF8;--azul:#6BA0FF;--err:#F87171;--oktx:#4ADE80;--errtx:#FCA5A5;--azulbg:#1E3A6E;--clbg:#1C3260}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;-webkit-tap-highlight-color:transparent}
+.top{background:var(--navy);color:#fff;padding:9px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+.top img{width:30px;height:30px;object-fit:contain;display:block}
+.top b{font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .rel{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:10px;padding:6px 10px}
+.top button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:7px 11px;font:inherit;font-size:16px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:26px;margin:4px 0 6px;line-height:1.15}h2{font-size:17px;margin:0 0 10px}
+p{line-height:1.45}.mut{color:var(--mut)}.pq{font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:14px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;width:100%;margin-top:8px}
+.btn:focus-visible,.opt:focus-visible,.tecla:focus-visible,.carta:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.btn.az{background:var(--azul);color:#fff}.btn.ou{background:var(--ouro);color:var(--navy)}.btn.cl{background:var(--clbg);color:var(--azul)}.btn.vd{background:var(--ok);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.voltar{background:none;border:0;color:var(--azul);font:inherit;font-weight:800;padding:6px 2px;cursor:pointer;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.opts.t3{grid-template-columns:repeat(3,1fr)}
+.opt{border:2px solid var(--linha);background:var(--card);color:var(--txt);border-radius:14px;padding:12px 8px;font:inherit;font-weight:800;cursor:pointer;text-align:center;font-size:14px}
+.opt .e{font-size:26px;display:block;margin-bottom:4px}
+.opt.on{border-color:var(--azul);background:var(--azulbg);box-shadow:0 0 0 2px var(--azul) inset}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.dsc{font-size:13px;color:var(--mut);margin:8px 2px 0;min-height:36px}
+select,input[type=text],textarea{width:100%;border:2px solid var(--linha);border-radius:12px;padding:12px;font:inherit;font-size:15px;color:var(--txt);background:var(--card)}
+textarea{min-height:84px;resize:vertical}
+label{font-weight:700;font-size:14px;display:block;margin:0 0 6px}
+.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.im{border:2px solid var(--linha);border-radius:12px;padding:4px;background:var(--card);cursor:pointer;font:inherit;color:var(--txt);font-size:12px;font-weight:700}
+.im img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.im.on{border-color:var(--azul);box-shadow:0 0 0 2px var(--azul) inset}
+.aviso{background:#FFF6D6;border:1px solid #E8B931;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.erro{color:var(--err);font-weight:700;font-size:14px;min-height:20px;margin:8px 0 0}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.site-renova{margin:6px 0 0;font-size:13.5px;line-height:1.4}.site-renova a{color:inherit;text-decoration:underline;display:block;white-space:nowrap;font-size:clamp(12px,4vw,15px);margin-top:2px}
+.lic .lic-dias{display:block;margin-top:2px;font-size:13.5px}
+.anual{border:2px solid var(--ok);background:#E7F7EC;border-radius:14px;padding:11px 14px;margin:0 0 12px;display:flex;flex-direction:column;gap:3px;color:#14532D}
+.anual b{font-size:17px}.anual span{font-size:13.5px;line-height:1.4}
+html[data-tema="escuro"] .anual{background:#12351F;border-color:#2E7D4B;color:#C4F3D5}
+.nv{display:inline-flex;border:1px solid var(--linha);border-radius:999px;overflow:hidden;background:var(--card)}
+.nv button{border:0;background:transparent;color:var(--txt);font:inherit;font-size:13px;font-weight:700;padding:7px 11px;min-height:34px;cursor:pointer;white-space:nowrap}
+.nv button+button{border-left:1px solid var(--linha)}
+.nv button.on{background:var(--azul);color:#fff}
+html[data-tema="escuro"] .nv button.on{color:#0A1426}
+.nv button:disabled{opacity:.55;cursor:not-allowed}
+.nv button:focus-visible{outline:3px solid var(--ouro);outline-offset:-3px}
+.stats span{background:var(--card);border:1px solid var(--linha);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+/* caça-palavras */
+#grade{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:min(100%,540px);margin:0 auto 12px;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--linha);padding:2px;border-radius:12px}
+#grade div{aspect-ratio:1;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(9px,calc(min(100vw - 32px,540px)/var(--n)*.56),26px);border-radius:6px;cursor:pointer}
+#grade div.sel{background:var(--ouro);color:#142C50}#grade div.tap{background:#FDE9AE;color:#142C50;outline:2px solid var(--ouro)}
+.gwrap{width:100%;overflow-x:auto;margin:0 0 4px}
+#grade.big{gap:1px;padding:1px;border-radius:8px}#grade.big div{border-radius:3px}
+#grade.zoom{width:calc(var(--n)*32px);max-width:none;touch-action:pan-x pan-y}#grade.zoom div{font-size:17px}
+@media(min-width:700px){#zoom{display:none}}
+.grp{margin:0 0 12px}.grp h3{margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--azul);text-align:left}.grp h3 small{opacity:.75;margin-left:6px}
+.grp .chips{justify-content:flex-start;gap:5px}.grp .chips span{padding:4px 10px;font-size:13px}
+.prt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.prt .btn{font-size:14px;margin-top:0}
+@media(max-width:420px){.prt{grid-template-columns:1fr}}
+#imp{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important;color:#000!important}
+  body>*:not(#imp){display:none!important}
+  #imp{display:block;font-family:Arial,Helvetica,sans-serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .imp-pg{page-break-after:always;break-after:page}.imp-pg:last-child{page-break-after:auto;break-after:auto}
+  .imp-pg h1{font-size:19pt;margin:0 0 4mm;text-align:center}
+  .imp-cab{font-size:11pt;margin:0 0 2mm}.imp-sub{font-size:10.5pt;margin:0 0 3mm;color:#333}
+  .imp-grade{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(17cm,calc(var(--n)*1.1cm));margin:0 auto 6mm;border:1.4px solid #000}
+  .imp-grade div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:700;border:.4px solid #aaa;font-size:calc(min(17cm,var(--n)*1.1cm)/var(--n)*.56)}
+  .imp-grade div.m{background:#cfcfcf!important;border-radius:50%;font-weight:900}
+  .imp-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.2cm,1fr));gap:4mm}
+  .imp-g{break-inside:avoid;page-break-inside:avoid}.imp-g h2{font-size:10.5pt;margin:0 0 1.5mm;text-transform:uppercase;border-bottom:1px solid #000}
+  .imp-g ul{list-style:none;margin:0;padding:0;columns:1}.imp-g li{font-size:11pt;line-height:1.55;font-weight:700}.imp-g li i{display:inline-block;width:3.2mm;height:3.2mm;border:1px solid #000;margin-right:2mm;vertical-align:-.4mm}
+  .imp-rodape{font-size:8pt;color:#666;text-align:center;margin:6mm 0 0}
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chips span{background:var(--card);border:1px solid var(--linha);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;letter-spacing:.04em}
+.chips span.ok{text-decoration:line-through;color:#fff;border-color:transparent}
+/* quebra-cabeça */
+#puz{display:grid;gap:2px;width:min(100%,540px);aspect-ratio:1;margin:0 auto 12px;background:var(--navy);padding:2px;border-radius:12px;touch-action:manipulation}
+#puz div{background-repeat:no-repeat;cursor:pointer;border-radius:3px;position:relative}
+#puz div.sel{outline:4px solid var(--ouro);z-index:2;transform:scale(.94)}
+#puz div.certa{box-shadow:0 0 0 3px var(--ok) inset}
+.modelo{display:block;width:min(46%,200px);aspect-ratio:1;margin:0 auto 10px;border-radius:12px;border:3px solid #fff;box-shadow:0 2px 10px rgba(20,44,80,.2);background-size:cover}
+#modeloGrande{position:fixed;inset:0;background:rgba(10,18,32,.8);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+#modeloGrande.on{display:flex}#modeloGrande div{width:min(92vw,520px);aspect-ratio:1;border-radius:14px;background-size:cover;border:4px solid #fff}
+/* forca */
+.hint{text-align:center;font-size:64px;line-height:1;margin:6px 0}
+.dicatxt{display:block;font-size:19px;font-weight:700;line-height:1.35;margin:6px auto;max-width:520px;padding:0 6px}
+.hint small{display:block;font-size:14px;color:var(--mut);margin-top:6px;font-weight:700}
+.vidas{text-align:center;font-size:26px;letter-spacing:4px;margin:4px 0}
+.palavra{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 16px}
+.palavra span{width:clamp(30px,9vw,46px);height:clamp(40px,11vw,56px);border-bottom:4px solid var(--txt);display:flex;align-items:center;justify-content:center;font-size:clamp(22px,7vw,34px);font-weight:800}
+.teclado{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;max-width:560px;margin:0 auto}
+.tecla{border:0;border-radius:9px;background:var(--card);border:2px solid var(--linha);padding:10px 0;font:inherit;font-weight:800;font-size:16px;color:var(--txt);cursor:pointer}
+.tecla.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.tecla.no{background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5}
+.tecla:disabled{cursor:default}
+.res{text-align:center;font-weight:800;font-size:18px;margin:12px 0 4px;min-height:26px}
+/* memória */
+#mem{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:8px;width:min(100%,560px);margin:0 auto}
+.carta{aspect-ratio:1;border:0;border-radius:17%;background:none;padding:0;cursor:pointer;display:block;position:relative;font:inherit;color:var(--navy);transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.carta:active{transform:scale(.96)}
+.carta .verso,.carta .frente{display:block;width:100%;height:100%}
+.carta img{width:100%;height:100%;display:block;object-fit:fill;pointer-events:none;-webkit-user-drag:none}
+.carta .frente{display:none}
+.carta .frente.txt{background:radial-gradient(circle,#FFFFFF 0%,#D4EBFF 100%);border:4px solid #1B4FB3;border-radius:17%;box-shadow:inset 0 0 0 2px #7CC4FF;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.12;padding:3px;overflow-wrap:break-word;overflow:hidden}
+.carta.v .verso{display:none}.carta.v .frente{display:block;animation:pop .25s}.carta.v .frente.txt{display:flex}
+.carta.par{cursor:default;filter:drop-shadow(0 0 5px rgba(22,163,74,.95))}
+.carta.par::after{content:'✓';position:absolute;right:5%;top:5%;width:26%;aspect-ratio:1;border-radius:50%;background:var(--ok);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,3.4vw,17px);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+@keyframes pop{0%{transform:scale(.88)}100%{transform:scale(1)}}
+.escolha{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:6px 0 4px}
+@media(max-width:420px){.escolha{grid-template-columns:1fr}}
+.esc{border:3px solid var(--linha);background:var(--card);border-radius:20px;padding:12px 10px 14px;font:inherit;color:var(--txt);cursor:pointer;text-align:center}
+.esc:hover,.esc:focus-visible{border-color:var(--azul);outline:none;box-shadow:0 0 0 3px #CFE0FF}
+.esc .amostra{display:flex;justify-content:center;margin-bottom:10px;height:92px;align-items:center}
+.esc .amostra img{width:84px;height:84px;margin:0 -14px;border-radius:16px;filter:drop-shadow(0 2px 3px rgba(20,44,80,.3))}
+.esc .amostra img:nth-child(2){transform:translateY(-6px) scale(1.07);z-index:2}
+.esc b{display:block;font-size:17px}.esc small{color:var(--mut);font-weight:600}
+.btn-instalar[hidden],.mostra-instalar[hidden]{display:none}
+.lic{background:#E1F4E8;border:1px solid #86D3A3;color:#14532D;border-radius:12px;padding:9px 12px;font-size:14px;margin:0 0 12px}
+
+/* tema escuro: ajustes finos */
+html[data-tema="escuro"] .aviso{background:#3A3115;border-color:#8A6D1B;color:#F6E7B0}
+html[data-tema="escuro"] .lic{background:#12351F;border-color:#2E7D4B;color:#B7F0CC}
+html[data-tema="escuro"] .tecla.no{background:#3A1A22;color:#FCA5A5;border-color:#7F1D1D}
+html[data-tema="escuro"] .esc:hover,html[data-tema="escuro"] .esc:focus-visible{box-shadow:0 0 0 3px #2D4F8F}
+html[data-tema="escuro"] .modelo{border-color:#13244A}
+html[data-tema="escuro"] .aviso a,html[data-tema="escuro"] .lic a{color:#9CC3FF}
+#o-g .opt:last-child:nth-child(odd){grid-column:1/-1}
+
+/* espada para o ar */
+.es-palco{background:linear-gradient(160deg,#142C50,#2256B5);color:#fff;border-radius:22px;padding:22px 14px;text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;box-shadow:0 6px 18px rgba(20,44,80,.25)}
+html[data-tema="escuro"] .es-palco{background:linear-gradient(160deg,#10224A,#1D4690)}
+.es-ico{font-size:clamp(48px,14vw,84px);line-height:1}
+.es-g{font-size:clamp(30px,9vw,60px);font-weight:900;line-height:1.1}
+.es-p{margin:0;font-size:15px;opacity:.92;max-width:34ch}
+.es-ref{font-size:clamp(40px,13vw,98px);font-weight:900;line-height:1.05;color:#F8C95B;text-shadow:0 2px 0 rgba(0,0,0,.28);overflow-wrap:anywhere}
+.es-dica{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.es-dica span{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700}
+.es-cron{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;opacity:.92}
+.es-ganhou{border-radius:14px;padding:10px 16px;font-weight:900;font-size:clamp(17px,4.6vw,24px);color:#fff}
+.es-eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:6px}
+.es-eq button{border:0;border-radius:14px;padding:16px 8px;font:inherit;font-weight:900;font-size:17px;color:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+@media(max-width:520px){.es-eq button:last-child:nth-child(odd){grid-column:1/-1}}
+.es-eq button:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}.es-eq button small{display:block;font-weight:700;opacity:.92;font-size:12px;margin-top:2px}
+.es-placar{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:12px 0}
+.es-pl{border-radius:14px;padding:9px 6px;text-align:center;color:#fff;font-weight:800;font-size:13.5px;overflow-wrap:anywhere}
+.es-pl b{display:block;font-size:30px;line-height:1.1}.es-pl.lider{outline:4px solid var(--ouro)}
+.es-sec{display:grid;grid-template-columns:1fr 1fr;gap:8px}.es-sec .btn{margin-top:4px;font-size:14px}
+@media(max-width:420px){.es-sec{grid-template-columns:1fr}}
+/* vitória */
+.vit{position:fixed;inset:0;background:rgba(10,18,32,.72);z-index:70;display:flex;align-items:center;justify-content:center;padding:18px}
+.vitbox{background:var(--card);border-radius:22px;max-width:420px;width:100%;padding:22px;text-align:center}
+.vitbox .emo{font-size:60px}.vitbox h2{font-size:24px;margin:6px 0}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:80;pointer-events:none;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(360deg);opacity:.8}}
+.foot{text-align:center;font-size:12.5px;color:var(--mut);margin-top:20px}.foot a{color:var(--azul);font-weight:700}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:8px}.logo img{width:84px;height:auto;flex:none}
+@media (prefers-reduced-motion:reduce){.conf,.carta.v{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><img src="jogos-img/coruja-cabeca.webp" alt="" width="30" height="30"><b id="tit">Jogos Educativos</b><span class="rel" id="rel" hidden>0:00</span><button id="som" aria-label="Ligar ou desligar o som" title="Som">🔊</button><button id="tema-btn" type="button"></button></div>
+<main id="app"></main>
+<div id="modeloGrande"><div></div></div>
+<script type="module">
+/* =====================================================================
+   Jogos Educativos — Loja do Professor (Concursos e PSS Brasil)
+   Etapa 1: jogos individuais + link para os alunos.
+   ===================================================================== */
+const SERVIDOR = 'https://loja-concursos.concursosepss.workers.dev';
+const PRODUTO = 'jogos';
+const SITE = './';
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '');
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+/* ---------- temas prontos: [PALAVRA, como se escreve, figura] ---------- */
+const TEMAS = {
+  animais: { nome: 'Animais', ico: '🦁', p: [['LEAO','Leão','🦁'],['ELEFANTE','Elefante','🐘'],['GIRAFA','Girafa','🦒'],['ZEBRA','Zebra','🦓'],['MACACO','Macaco','🐒'],['COELHO','Coelho','🐰'],['GATO','Gato','🐱'],['CACHORRO','Cachorro','🐶'],['TARTARUGA','Tartaruga','🐢'],['BORBOLETA','Borboleta','🦋'],['PEIXE','Peixe','🐟'],['CAVALO','Cavalo','🐴'],['VACA','Vaca','🐮'],['PORCO','Porco','🐷'],['GALINHA','Galinha','🐔'],['ABELHA','Abelha','🐝'],['COBRA','Cobra','🐍'],['URSO','Urso','🐻'],['PATO','Pato','🦆'],['SAPO','Sapo','🐸']] },
+  frutas: { nome: 'Frutas', ico: '🍎', p: [['MACA','Maçã','🍎'],['BANANA','Banana','🍌'],['UVA','Uva','🍇'],['LARANJA','Laranja','🍊'],['MELANCIA','Melancia','🍉'],['MORANGO','Morango','🍓'],['ABACAXI','Abacaxi','🍍'],['PERA','Pera','🍐'],['CEREJA','Cereja','🍒'],['LIMAO','Limão','🍋'],['COCO','Coco','🥥'],['KIWI','Kiwi','🥝'],['PESSEGO','Pêssego','🍑'],['MANGA','Manga','🥭'],['TOMATE','Tomate','🍅']] },
+  escola: { nome: 'Escola', ico: '📚', p: [['LAPIS','Lápis','✏️'],['LIVRO','Livro','📚'],['CADERNO','Caderno','📓'],['MOCHILA','Mochila','🎒'],['REGUA','Régua','📏'],['TESOURA','Tesoura','✂️'],['ESCOLA','Escola','🏫'],['PROFESSORA','Professora','👩‍🏫'],['GLOBO','Globo','🌎'],['RELOGIO','Relógio','⏰'],['COMPUTADOR','Computador','💻'],['BOLA','Bola','⚽'],['MUSICA','Música','🎵'],['PINTURA','Pintura','🎨'],['CIENCIA','Ciência','🔬']] },
+  natureza: { nome: 'Natureza', ico: '🌳', p: [['SOL','Sol','☀️'],['LUA','Lua','🌙'],['ESTRELA','Estrela','⭐'],['NUVEM','Nuvem','☁️'],['CHUVA','Chuva','🌧️'],['ARCOIRIS','Arco-íris','🌈'],['ARVORE','Árvore','🌳'],['FLOR','Flor','🌸'],['MONTANHA','Montanha','⛰️'],['MAR','Mar','🌊'],['FOGO','Fogo','🔥'],['NEVE','Neve','❄️'],['VENTO','Vento','💨'],['FOLHA','Folha','🍃'],['CACTO','Cacto','🌵']] },
+  transportes: { nome: 'Transportes', ico: '🚗', p: [['CARRO','Carro','🚗'],['ONIBUS','Ônibus','🚌'],['AVIAO','Avião','✈️'],['BARCO','Barco','⛵'],['TREM','Trem','🚆'],['BICICLETA','Bicicleta','🚲'],['MOTO','Moto','🏍️'],['FOGUETE','Foguete','🚀'],['HELICOPTERO','Helicóptero','🚁'],['CAMINHAO','Caminhão','🚚'],['AMBULANCIA','Ambulância','🚑'],['NAVIO','Navio','🚢'],['METRO','Metrô','🚇'],['TRATOR','Trator','🚜'],['PATINETE','Patinete','🛴']] },
+  corpo: { nome: 'Corpo humano', ico: '🧠', p: [['OLHO','Olho','👁️'],['NARIZ','Nariz','👃'],['BOCA','Boca','👄'],['ORELHA','Orelha','👂'],['MAO','Mão','✋'],['CORACAO','Coração','❤️'],['CEREBRO','Cérebro','🧠'],['DENTE','Dente','🦷'],['OSSO','Osso','🦴'],['PERNA','Perna','🦵'],['BRACO','Braço','💪'],['LINGUA','Língua','👅']] },
+  profissoes: { nome: 'Profissões', ico: '🧑‍🏫', p: [['MEDICO','Médico','🧑‍⚕️'],['BOMBEIRO','Bombeiro','🧑‍🚒'],['POLICIAL','Policial','👮'],['PROFESSOR','Professor','🧑‍🏫'],['COZINHEIRO','Cozinheiro','🧑‍🍳'],['PINTOR','Pintor','🧑‍🎨'],['ASTRONAUTA','Astronauta','🧑‍🚀'],['AGRICULTOR','Agricultor','🧑‍🌾'],['PILOTO','Piloto','🧑‍✈️'],['CIENTISTA','Cientista','🧑‍🔬'],['MECANICO','Mecânico','🧑‍🔧'],['JUIZ','Juiz','🧑‍⚖️']] },
+  alimentos: { nome: 'Alimentos', ico: '🍞', p: [['PAO','Pão','🍞'],['QUEIJO','Queijo','🧀'],['LEITE','Leite','🥛'],['OVO','Ovo','🥚'],['ARROZ','Arroz','🍚'],['FEIJAO','Feijão','🫘'],['PIZZA','Pizza','🍕'],['SORVETE','Sorvete','🍦'],['BOLO','Bolo','🍰'],['CENOURA','Cenoura','🥕'],['BATATA','Batata','🥔'],['MILHO','Milho','🌽'],['SALADA','Salada','🥗'],['SUCO','Suco','🧃'],['CARNE','Carne','🥩']] }
+};
+/* ---------- disciplinas (Ensino Fundamental e Médio) e Pedagogia: [como se escreve, dica, figura opcional] ---------- */
+const T = (nome, ico, grupo, lista) => ({ nome, ico, grupo, p: lista.map(([disp, dica, emoji]) => [norm(disp), disp, emoji || '', dica]) });
+Object.assign(TEMAS, {
+  fund_port: T('Língua Portuguesa', '📖', 'fund', [
+    ['Substantivo', 'Palavra que dá nome a seres, lugares e coisas'], ['Adjetivo', 'Palavra que dá uma qualidade ao substantivo'], ['Verbo', 'Palavra que indica ação, estado ou fenômeno'],
+    ['Pronome', 'Palavra que substitui ou acompanha o substantivo'], ['Advérbio', 'Palavra invariável que indica tempo, lugar ou modo'], ['Sílaba', 'Pedaço da palavra pronunciado de uma só vez'],
+    ['Vogal', 'As letras A, E, I, O e U'], ['Consoante', 'Letra que não é vogal'], ['Sinônimo', 'Palavra com significado parecido'], ['Antônimo', 'Palavra com significado oposto'],
+    ['Frase', 'Conjunto de palavras com sentido completo'], ['Texto', 'Conjunto de frases que formam uma mensagem'], ['Parágrafo', 'Parte do texto que começa em uma nova linha'],
+    ['Poema', 'Texto escrito em versos'], ['Fábula', 'Narrativa curta com animais e uma moral'], ['Acento', 'Sinal que marca a sílaba mais forte'], ['Pontuação', 'Sinais como ponto, vírgula e interrogação'],
+    ['Vírgula', 'Sinal que indica uma pequena pausa'], ['Narrador', 'Quem conta a história'], ['Rima', 'Repetição de sons no fim dos versos']]),
+  fund_mat: T('Matemática', '➗', 'fund', [
+    ['Soma', 'Resultado da adição'], ['Subtração', 'Operação que tira uma quantidade de outra'], ['Produto', 'Resultado da multiplicação'], ['Divisão', 'Operação que reparte em partes iguais'],
+    ['Fração', 'Representa partes de um inteiro'], ['Decimal', 'Número que tem vírgula, como 2,5'], ['Triângulo', 'Figura de três lados'], ['Quadrado', 'Figura de quatro lados iguais e quatro ângulos retos'],
+    ['Círculo', 'Figura redonda, com todos os pontos à mesma distância do centro'], ['Retângulo', 'Figura de quatro lados com quatro ângulos retos'], ['Perímetro', 'Soma das medidas dos lados de uma figura'],
+    ['Área', 'Medida da superfície de uma figura'], ['Volume', 'Espaço ocupado por um corpo'], ['Média', 'Soma dos valores dividida pela quantidade deles'], ['Par', 'Número divisível por 2'],
+    ['Ímpar', 'Número que não é divisível por 2'], ['Dezena', 'Grupo de 10 unidades'], ['Centena', 'Grupo de 100 unidades'], ['Equação', 'Igualdade com um valor desconhecido'], ['Ângulo', 'Abertura entre duas retas que se encontram']]),
+  fund_cie: T('Ciências', '🔬', 'fund', [
+    ['Planeta', 'Corpo celeste que gira em torno de uma estrela'], ['Sol', 'A estrela do nosso sistema'], ['Lua', 'Satélite natural da Terra'], ['Fotossíntese', 'Processo em que a planta produz seu alimento com a luz'],
+    ['Ecossistema', 'Seres vivos e ambiente que interagem entre si'], ['Herbívoro', 'Animal que come só vegetais'], ['Carnívoro', 'Animal que come carne'], ['Vertebrado', 'Animal que tem coluna vertebral'],
+    ['Mamífero', 'Animal que amamenta os filhotes'], ['Célula', 'Unidade básica dos seres vivos'], ['Raiz', 'Parte da planta que absorve a água do solo'], ['Atmosfera', 'Camada de gases que envolve a Terra'],
+    ['Sólido', 'Estado da matéria que tem forma própria'], ['Líquido', 'Estado da matéria que toma a forma do recipiente'], ['Gasoso', 'Estado da matéria sem forma nem volume fixos'], ['Energia', 'Capacidade de realizar trabalho'],
+    ['Reciclagem', 'Reaproveitar materiais para fazer novos produtos'], ['Esqueleto', 'Conjunto de ossos do corpo'], ['Vulcão', 'Montanha por onde sai lava'], ['Clima', 'Condições do tempo ao longo de muitos anos']]),
+  fund_geo: T('Geografia', '🌎', 'fund', [
+    ['Continente', 'Grande massa de terra cercada por oceanos'], ['Oceano', 'Grande massa de água salgada'], ['Mapa', 'Representação de um lugar em um plano'], ['Bússola', 'Instrumento que aponta para o norte'],
+    ['Equador', 'Linha imaginária que divide a Terra em dois hemisférios'], ['Relevo', 'Formas da superfície da terra'], ['Planície', 'Terreno plano e baixo'], ['Planalto', 'Terreno elevado e quase plano'],
+    ['Montanha', 'Grande elevação natural do terreno'], ['Rio', 'Curso de água que corre para o mar ou para um lago'], ['População', 'Conjunto de habitantes de um lugar'], ['Capital', 'Cidade onde fica a sede do governo'],
+    ['Fronteira', 'Linha que separa países ou estados'], ['Amazônia', 'Maior floresta tropical do planeta'], ['Cerrado', 'Bioma brasileiro de árvores retorcidas e savana'], ['Pantanal', 'Maior planície alagável do planeta'],
+    ['Latitude', 'Distância em graus até a linha do Equador'], ['Longitude', 'Distância em graus até o meridiano de Greenwich'], ['Urbano', 'O que pertence à cidade'], ['Rural', 'O que pertence ao campo']]),
+  fund_his: T('História', '🏛️', 'fund', [
+    ['Cabral', 'Navegador português que chegou ao Brasil em 1500'], ['Indígena', 'Povo originário do Brasil'], ['Escravidão', 'Sistema que obrigava pessoas a trabalhar sem liberdade'], ['Abolição', 'Fim da escravidão no Brasil, em 1888'],
+    ['República', 'Regime em que o governante é escolhido pelo povo'], ['Império', 'Regime governado por um imperador'], ['Colônia', 'Território controlado por outro país'], ['Pirâmide', 'Grande túmulo dos faraós do Egito'],
+    ['Faraó', 'Rei do Egito Antigo'], ['Grécia', 'Berço da democracia'], ['Democracia', 'Governo em que o povo participa das decisões'], ['Feudalismo', 'Sistema da Idade Média baseado em terras e servos'],
+    ['Cavaleiro', 'Guerreiro medieval que usava armadura'], ['Escrita', 'Invenção que marca o fim da Pré-História'], ['Tiradentes', 'Mártir da Inconfidência Mineira'], ['Museu', 'Lugar que guarda e expõe objetos históricos'],
+    ['Documento', 'Fonte escrita que ajuda a contar a história'], ['Roma', 'Cidade que foi sede de um grande império da Antiguidade'], ['Fogo', 'Descoberta que mudou a vida dos povos antigos']]),
+  fund_ing: T('Inglês', '🇬🇧', 'fund', [
+    ['Apple', 'Em português: maçã', '🍎'], ['House', 'Em português: casa', '🏠'], ['School', 'Em português: escola', '🏫'], ['Teacher', 'Em português: professor(a)', '👩‍🏫'], ['Book', 'Em português: livro', '📚'],
+    ['Water', 'Em português: água', '💧'], ['Friend', 'Em português: amigo', '🤝'], ['Family', 'Em português: família', '👨‍👩‍👧'], ['Mother', 'Em português: mãe', '👩'], ['Father', 'Em português: pai', '👨'],
+    ['Green', 'Em português: verde', '🟩'], ['Yellow', 'Em português: amarelo', '🟨'], ['Orange', 'Em português: laranja', '🍊'], ['White', 'Em português: branco', '⬜'], ['Black', 'Em português: preto', '⬛'],
+    ['Happy', 'Em português: feliz', '😀'], ['Dog', 'Em português: cachorro', '🐶'], ['Cat', 'Em português: gato', '🐱'], ['Bird', 'Em português: pássaro', '🐦'], ['Fish', 'Em português: peixe', '🐟'],
+    ['Monday', 'Em português: segunda-feira', '📅'], ['Sunday', 'Em português: domingo', '🗓️']]),
+  fund_art: T('Arte', '🎨', 'fund', [
+    ['Pintura', 'Arte de aplicar tinta sobre uma superfície'], ['Desenho', 'Arte de traçar figuras com lápis ou caneta'], ['Escultura', 'Arte de modelar ou esculpir formas em três dimensões'], ['Música', 'Arte feita com sons e silêncios'],
+    ['Dança', 'Arte do movimento do corpo'], ['Teatro', 'Arte de representar histórias diante de um público'], ['Pincel', 'Ferramenta para pintar'], ['Aquarela', 'Tinta diluída em água, de aspecto transparente'],
+    ['Picasso', 'Pintor espanhol que criou o cubismo, com Braque'], ['Tarsila', 'Pintora modernista brasileira, autora do Abaporu'], ['Portinari', 'Pintor brasileiro autor de "Café" e "Retirantes"'], ['Ritmo', 'Marcação do tempo na música'],
+    ['Melodia', 'Sequência de sons que forma uma música'], ['Flauta', 'Instrumento de sopro'], ['Tambor', 'Instrumento de percussão tocado com baquetas'], ['Violão', 'Instrumento de cordas, com seis cordas'],
+    ['Colagem', 'Técnica de colar pedaços de materiais em um suporte'], ['Argila', 'Material usado para modelar'], ['Mosaico', 'Imagem feita com pequenos pedaços coloridos'], ['Cor', 'O que os olhos percebem da luz refletida pelos objetos']]),
+  fund_edf: T('Educação Física', '⚽', 'fund', [
+    ['Futebol', 'Esporte com duas traves e bola jogada com os pés'], ['Vôlei', 'Esporte com rede alta e bola batida com as mãos'], ['Basquete', 'Esporte em que a bola é lançada em uma cesta'], ['Handebol', 'Esporte de equipe com bola arremessada ao gol com as mãos'],
+    ['Natação', 'Esporte praticado na piscina'], ['Atletismo', 'Conjunto de corridas, saltos e arremessos'], ['Ginástica', 'Exercícios de flexibilidade, força e equilíbrio'], ['Corrida', 'Esporte em que se vence quem chega primeiro'],
+    ['Salto', 'Movimento de impulsionar o corpo no ar'], ['Alongamento', 'Exercício que estica os músculos'], ['Aquecimento', 'Preparação do corpo antes do exercício'], ['Capoeira', 'Luta e dança de origem afro-brasileira'],
+    ['Judô', 'Arte marcial de origem japonesa'], ['Olimpíadas', 'Maiores jogos esportivos do mundo, a cada quatro anos'], ['Maratona', 'Corrida de mais de 42 quilômetros'], ['Equipe', 'Grupo que joga junto'],
+    ['Árbitro', 'Quem apita e conduz o jogo'], ['Quadra', 'Local onde se joga vôlei e basquete'], ['Saúde', 'Bem-estar do corpo e da mente'], ['Rede', 'Fica no meio da quadra de vôlei']]),
+  med_bio: T('Biologia', '🧬', 'medio', [
+    ['Célula', 'Unidade básica da vida'], ['DNA', 'Molécula que guarda as informações genéticas'], ['Gene', 'Trecho do DNA que guarda uma informação hereditária'], ['Mitose', 'Divisão celular que gera duas células iguais'],
+    ['Meiose', 'Divisão celular que forma os gametas'], ['Mitocôndria', 'Organela que produz energia para a célula'], ['Ribossomo', 'Organela que fabrica proteínas'], ['Cloroplasto', 'Organela onde ocorre a fotossíntese'],
+    ['Núcleo', 'Região da célula que guarda o DNA'], ['Enzima', 'Proteína que acelera reações químicas'], ['Proteína', 'Molécula formada por aminoácidos'], ['Evolução', 'Mudanças das espécies ao longo do tempo'],
+    ['Darwin', 'Naturalista que propôs a seleção natural'], ['Genética', 'Estudo da hereditariedade'], ['Mendel', 'Pai da genética, estudou ervilhas'], ['Ecologia', 'Estudo das relações entre os seres vivos e o ambiente'],
+    ['Bactéria', 'Ser unicelular sem núcleo definido'], ['Vírus', 'Ser acelular que só se reproduz dentro de células'], ['Hormônio', 'Mensageiro químico do corpo'], ['Anticorpo', 'Proteína que combate agentes invasores'],
+    ['Espécie', 'Grupo de seres que se cruzam e geram descendentes férteis'], ['Bioma', 'Grande área com clima e vegetação característicos']]),
+  med_fis: T('Física', '⚛️', 'medio', [
+    ['Velocidade', 'Distância percorrida por unidade de tempo'], ['Aceleração', 'Variação da velocidade no tempo'], ['Força', 'Interação capaz de alterar o movimento de um corpo'], ['Massa', 'Quantidade de matéria de um corpo'],
+    ['Peso', 'Força com que a Terra atrai um corpo'], ['Gravidade', 'Força que atrai os corpos para o centro da Terra'], ['Newton', 'Físico das três leis do movimento'], ['Energia', 'Capacidade de realizar trabalho'],
+    ['Cinética', 'Tipo de energia ligada ao movimento'], ['Trabalho', 'Força aplicada ao longo de um deslocamento'], ['Potência', 'Trabalho realizado por unidade de tempo'], ['Pressão', 'Força aplicada por unidade de área'],
+    ['Densidade', 'Massa dividida pelo volume'], ['Onda', 'Perturbação que transporta energia'], ['Luz', 'Onda eletromagnética que podemos ver'], ['Calor', 'Energia térmica em trânsito'],
+    ['Temperatura', 'Medida do grau de agitação das partículas'], ['Corrente', 'Movimento ordenado de cargas elétricas'], ['Resistência', 'Oposição à passagem da corrente elétrica'], ['Atrito', 'Força que se opõe ao deslizamento'],
+    ['Reflexão', 'Volta da luz ao encontrar uma superfície'], ['Einstein', 'Físico da teoria da relatividade'], ['Inércia', 'Tendência de manter o estado de movimento'], ['Magnetismo', 'Atração exercida pelos ímãs']]),
+  med_qui: T('Química', '🧪', 'medio', [
+    ['Átomo', 'Menor partícula que ainda é de um elemento'], ['Elemento', 'Substância formada por um só tipo de átomo'], ['Molécula', 'Átomos ligados entre si'], ['Próton', 'Partícula positiva do núcleo'],
+    ['Nêutron', 'Partícula sem carga do núcleo'], ['Elétron', 'Partícula negativa que orbita o núcleo'], ['Ácido', 'Substância de pH menor que 7'], ['Base', 'Substância de pH maior que 7'],
+    ['Mistura', 'União de duas ou mais substâncias'], ['Solução', 'Mistura que tem aspecto uniforme'], ['Oxigênio', 'Gás essencial à respiração'], ['Hidrogênio', 'Elemento mais leve do universo'],
+    ['Carbono', 'Elemento base da química orgânica'], ['Mendeleiev', 'Criador da tabela periódica'], ['Catalisador', 'Acelera a reação sem ser consumido'], ['Reação', 'Transformação de substâncias em outras'],
+    ['Ligação', 'União entre átomos'], ['Isótopo', 'Átomos do mesmo elemento com massas diferentes'], ['Íon', 'Átomo com carga elétrica'], ['Combustão', 'Queima com oxigênio que libera energia'],
+    ['Destilação', 'Separa líquidos pela diferença de ponto de ebulição'], ['Filtração', 'Separa um sólido de um líquido com um filtro'], ['Metal', 'Material brilhante que conduz eletricidade']]),
+  med_mat: T('Matemática', '📐', 'medio', [
+    ['Função', 'Relação entre dois conjuntos de números'], ['Logaritmo', 'Expoente a que se eleva a base para obter um número'], ['Seno', 'Razão do cateto oposto pela hipotenusa'], ['Cosseno', 'Razão do cateto adjacente pela hipotenusa'],
+    ['Tangente', 'Razão entre o seno e o cosseno'], ['Hipotenusa', 'Maior lado do triângulo retângulo'], ['Pitágoras', 'Teorema: o quadrado da hipotenusa é a soma dos quadrados dos catetos'], ['Matriz', 'Tabela de números em linhas e colunas'],
+    ['Determinante', 'Número associado a uma matriz quadrada'], ['Progressão', 'Sequência com regra fixa, aritmética ou geométrica'], ['Estatística', 'Ciência que coleta e analisa dados'], ['Parábola', 'Gráfico da função do segundo grau'],
+    ['Raiz', 'Valor de x que zera uma função'], ['Potência', 'Multiplicação repetida da mesma base'], ['Fatorial', 'Produto de um número por todos os anteriores até 1'], ['Combinação', 'Agrupamento em que a ordem não importa'],
+    ['Permutação', 'Troca de ordem entre elementos'], ['Esfera', 'Sólido redondo com todos os pontos à mesma distância do centro'], ['Cilindro', 'Sólido com duas bases circulares'], ['Pirâmide', 'Sólido com base poligonal e faces triangulares'],
+    ['Prisma', 'Sólido com duas bases iguais e paralelas'], ['Mediana', 'Valor central de um conjunto ordenado'], ['Moda', 'Valor que mais se repete'], ['Complexo', 'Número com parte real e parte imaginária']]),
+  med_geo: T('Geografia', '🗺️', 'medio', [
+    ['Globalização', 'Integração econômica e cultural entre os países'], ['Urbanização', 'Crescimento das cidades e da população urbana'], ['Migração', 'Deslocamento de pessoas entre lugares'], ['Demografia', 'Estudo das populações'],
+    ['Geopolítica', 'Relação entre poder político e espaço geográfico'], ['Indústria', 'Atividade que transforma matéria-prima em produtos'], ['Agricultura', 'Cultivo da terra'], ['Tectônica', 'Teoria das placas que se movem na crosta terrestre'],
+    ['Terremoto', 'Tremor causado pelo movimento de placas'], ['Vulcanismo', 'Atividade dos vulcões'], ['Estufa', 'Efeito em que gases retêm o calor na atmosfera'], ['Desmatamento', 'Retirada da vegetação nativa'],
+    ['Sustentável', 'Desenvolvimento que preserva recursos para o futuro'], ['Cartografia', 'Ciência que faz os mapas'], ['Escala', 'Relação entre o tamanho do mapa e o real'], ['Hemisfério', 'Metade da Terra dividida pelo Equador'],
+    ['Meridiano', 'Linha imaginária que vai de polo a polo'], ['Paralelo', 'Linha imaginária paralela ao Equador'], ['Mercosul', 'Bloco econômico da América do Sul'], ['ONU', 'Organização das Nações Unidas'],
+    ['Bioma', 'Grande área com clima e vegetação característicos'], ['Clima', 'Padrão do tempo em uma região ao longo dos anos']]),
+  med_his: T('História', '📜', 'medio', [
+    ['Imperialismo', 'Domínio de países fortes sobre territórios da África e da Ásia no século XIX'], ['Nazismo', 'Regime totalitário liderado por Hitler'], ['Fascismo', 'Regime autoritário de Mussolini'], ['Iluminismo', 'Movimento do século XVIII que defendia a razão'],
+    ['Renascimento', 'Movimento cultural que valorizou o ser humano e a ciência'], ['Feudalismo', 'Sistema medieval baseado em terras e servos'], ['Colonização', 'Ocupação e exploração de terras por outros países'], ['Ditadura', 'Governo sem liberdade política'],
+    ['Democracia', 'Governo em que o povo participa das decisões'], ['Constituição', 'A lei maior de um país'], ['Cidadania', 'Direitos e deveres de quem vive em sociedade'], ['Holocausto', 'Extermínio de judeus pelo regime nazista'],
+    ['Bastilha', 'Prisão tomada em 14 de julho de 1789'], ['Napoleão', 'Imperador francês derrotado em Waterloo'], ['Vargas', 'Presidente do Estado Novo no Brasil'], ['Quilombo', 'Comunidade de resistência de pessoas escravizadas'],
+    ['Zumbi', 'Líder do Quilombo dos Palmares'], ['Canudos', 'Povoado do sertão baiano destruído em 1897'], ['República', 'Regime em que o governante é escolhido pelo povo'], ['Abolição', 'Fim da escravidão no Brasil, em 1888']]),
+  med_fil: T('Filosofia', '🤔', 'medio', [
+    ['Sócrates', 'Filósofo grego do "só sei que nada sei"'], ['Platão', 'Discípulo de Sócrates e autor de A República'], ['Aristóteles', 'Discípulo de Platão e mestre de Alexandre'], ['Ética', 'Estudo do que é certo e errado'],
+    ['Moral', 'Conjunto de costumes e valores de uma sociedade'], ['Lógica', 'Estudo do raciocínio correto'], ['Metafísica', 'Estudo do ser e da realidade além do físico'], ['Liberdade', 'Capacidade de escolher e agir'],
+    ['Justiça', 'Dar a cada um o que lhe é devido'], ['Descartes', 'Filósofo do "penso, logo existo"'], ['Kant', 'Autor da Crítica da Razão Pura'], ['Nietzsche', 'Filósofo alemão que disse "Deus está morto"'],
+    ['Marx', 'Autor de O Capital'], ['Sartre', 'Filósofo existencialista francês'], ['Mito', 'Narrativa que explica a origem das coisas'], ['Razão', 'Capacidade de pensar e argumentar'],
+    ['Dialética', 'Método de confronto entre ideias opostas'], ['Filosofia', 'Palavra grega que significa amor à sabedoria'], ['Estética', 'Estudo do belo e da arte'], ['Utopia', 'Sociedade ideal e imaginária']]),
+  med_soc: T('Sociologia', '👥', 'medio', [
+    ['Sociedade', 'Conjunto de pessoas que vivem sob regras comuns'], ['Cultura', 'Costumes, crenças e saberes de um povo'], ['Durkheim', 'Sociólogo francês dos fatos sociais'], ['Weber', 'Sociólogo alemão da ação social'],
+    ['Comte', 'Fundador do positivismo, criou a palavra sociologia'], ['Desigualdade', 'Diferença na distribuição de renda e de oportunidades'], ['Classe', 'Grupo social definido pela posição econômica'], ['Estado', 'Organização política que governa um território'],
+    ['Cidadania', 'Direitos e deveres de quem vive em sociedade'], ['Trabalho', 'Atividade que transforma a natureza e gera renda'], ['Identidade', 'Conjunto de características que definem alguém'], ['Etnia', 'Grupo com cultura e origem em comum'],
+    ['Gênero', 'Construção social dos papéis de homens e mulheres'], ['Preconceito', 'Opinião formada sem conhecimento'], ['Diversidade', 'Variedade de culturas, ideias e modos de vida'], ['Poder', 'Capacidade de influenciar decisões'],
+    ['Anomia', 'Ausência de normas sociais, para Durkheim'], ['Instituição', 'Estrutura social como a família e a escola'], ['Socialização', 'Processo de aprender as normas e os valores da sociedade'], ['Pesquisa', 'Método para investigar a realidade social']]),
+  med_lit: T('Português e Literatura', '📚', 'medio', [
+    ['Romantismo', 'Escola literária que valorizou a emoção e o nacionalismo'], ['Realismo', 'Escola literária que retrata a sociedade como ela é'], ['Modernismo', 'Movimento que rompeu com o passado, a partir da Semana de 22'], ['Barroco', 'Escola literária do exagero e do contraste'],
+    ['Arcadismo', 'Escola literária que exaltou a vida simples no campo'], ['Machado', 'Autor de Dom Casmurro'], ['Alencar', 'Autor de Iracema e O Guarani'], ['Drummond', 'Poeta de "No meio do caminho tinha uma pedra"'],
+    ['Camões', 'Autor de Os Lusíadas'], ['Lispector', 'Autora de A Hora da Estrela'], ['Metáfora', 'Comparação feita sem usar "como"'], ['Onomatopeia', 'Palavra que imita um som'],
+    ['Hipérbole', 'Figura de linguagem que exagera'], ['Antítese', 'Figura que opõe duas ideias'], ['Sintaxe', 'Estudo da estrutura das frases'], ['Semântica', 'Estudo do significado das palavras'],
+    ['Crase', 'Fusão da preposição "a" com o artigo "a"'], ['Dissertação', 'Texto que defende um ponto de vista com argumentos'], ['Redação', 'Texto escrito sobre um tema, como no Enem'], ['Argumento', 'Razão usada para defender uma ideia'],
+    ['Coesão', 'Ligação entre as partes do texto'], ['Coerência', 'Lógica e sentido do texto'], ['Crônica', 'Texto curto sobre o cotidiano'], ['Soneto', 'Poema de 14 versos']]),
+  ped: T('Pedagogia', '🎓', 'ped', [
+    ['Piaget', 'Criador da teoria dos estágios do desenvolvimento cognitivo'], ['Vygotsky', 'Criador do conceito de zona de desenvolvimento proximal'], ['Wallon', 'Defendeu o desenvolvimento integral, com afetividade'], ['Freire', 'Autor de Pedagogia do Oprimido'],
+    ['Montessori', 'Método com materiais concretos e autonomia da criança'], ['Dewey', 'Defendeu o aprender fazendo, na Escola Nova'], ['Skinner', 'Behaviorista do condicionamento operante'], ['Ausubel', 'Teórico da aprendizagem significativa'],
+    ['Froebel', 'Criador do jardim de infância'], ['Comenius', 'Considerado o pai da didática'], ['Rousseau', 'Autor de Emílio, defendeu a educação natural da criança'], ['Ferreiro', 'Pesquisou a psicogênese da língua escrita'],
+    ['Pestalozzi', 'Defendeu o ensino intuitivo e o afeto na educação'], ['BNCC', 'Documento que define as aprendizagens essenciais da educação básica'], ['LDB', 'Lei nº 9.394/1996, que organiza a educação nacional'], ['ECA', 'Lei nº 8.069/1990, Estatuto da Criança e do Adolescente'],
+    ['PPP', 'Projeto Político-Pedagógico da escola'], ['PNE', 'Plano Nacional de Educação'], ['Currículo', 'Conjunto de saberes e experiências organizados pela escola'], ['Didática', 'Área que estuda o processo de ensino'],
+    ['Avaliação', 'Acompanhamento e análise da aprendizagem'], ['Planejamento', 'Organização prévia das ações pedagógicas'], ['Letramento', 'Uso social da leitura e da escrita'], ['Inclusão', 'Direito de todos aprenderem juntos, sem exclusão'],
+    ['Ludicidade', 'Aprender por meio do brincar e dos jogos'], ['Mediação', 'Papel do professor ao conduzir a construção do saber'], ['Competência', 'Mobiliza saberes para resolver situações, na BNCC'], ['Habilidade', 'O que o aluno deve saber fazer, na BNCC'],
+    ['Formativa', 'Avaliação que acompanha e orienta durante o processo'], ['Diagnóstica', 'Avaliação feita no início para conhecer o aluno'], ['Somativa', 'Avaliação que mede os resultados ao final de um período'], ['Portfólio', 'Coletânea de trabalhos do aluno para acompanhar sua evolução'],
+    ['Pedagogia', 'Ciência e arte de educar'], ['ZDP', 'Distância entre o que a criança faz sozinha e com ajuda'], ['EJA', 'Educação de Jovens e Adultos'], ['AEE', 'Atendimento Educacional Especializado']])
+});
+/* complementos, para fechar os 3 níveis de dificuldade */
+const MAIS = {
+  fund_ing: [['Computer', 'Em português: computador', '💻'], ['Breakfast', 'Em português: café da manhã', '🥞'], ['Birthday', 'Em português: aniversário', '🎂'], ['Elephant', 'Em português: elefante', '🐘'], ['Rainbow', 'Em português: arco-íris', '🌈'],
+    ['Notebook', 'Em português: caderno', '📓'], ['Backpack', 'Em português: mochila', '🎒'], ['Butterfly', 'Em português: borboleta', '🦋'], ['Strawberry', 'Em português: morango', '🍓'], ['Pineapple', 'Em português: abacaxi', '🍍']],
+  med_geo: [['Mar', 'Massa de água salgada menor que o oceano'], ['Delta', 'Foz de rio em forma de leque, com ilhas e canais'], ['Solo', 'Camada superficial onde as plantas crescem'], ['Polo', 'Região mais fria da Terra, ao norte ou ao sul'], ['Ilha', 'Terra cercada de água por todos os lados'],
+    ['Bacia', 'Área drenada por um rio e seus afluentes'], ['Placa', 'Bloco gigante da crosta terrestre'], ['Litoral', 'Faixa de terra junto ao mar'], ['Deserto', 'Região com pouquíssima chuva'], ['Savana', 'Vegetação de gramíneas com árvores espalhadas'], ['Tundra', 'Vegetação rasteira de regiões muito frias'], ['Petróleo', 'Combustível fóssil que dá origem à gasolina']],
+  med_his: [['Guerra', 'Conflito armado entre países ou grupos'], ['Greve', 'Paralisação de trabalhadores por direitos'], ['Rei', 'Chefe de uma monarquia'], ['Golpe', 'Tomada do poder fora das regras legais'], ['Voto', 'Escolha de candidatos nas eleições'], ['Inca', 'Povo andino que construiu Machu Picchu'], ['Peste', 'Doença que matou milhões na Europa medieval'], ['Czar', 'Título dos imperadores da Rússia']],
+  med_lit: [['Verso', 'Cada linha de um poema'], ['Prosa', 'Texto escrito sem versos'], ['Conto', 'Narrativa curta, com poucos personagens'], ['Épico', 'Gênero que narra feitos heroicos'], ['Lírico', 'Gênero que expressa sentimentos'], ['Drama', 'Gênero feito para ser encenado'], ['Tema', 'Assunto central de um texto'], ['Ode', 'Poema de exaltação ou louvor']]
+};
+for (const [k, l] of Object.entries(MAIS)) TEMAS[k].p.push(...T('', '', '', l).p);
+for (const k of ['animais', 'frutas', 'escola', 'natureza', 'transportes', 'corpo', 'profissoes', 'alimentos']) TEMAS[k].grupo = 'fun';
+/* categorias do caça-palavras: 10 categorias de 10 palavras para cada disciplina */
+const CAT = {"fund_port":[["Classes gramaticais",["Substantivo","Adjetivo","Verbo","Pronome","Advérbio","Artigo","Numeral","Preposição","Conjunção","Interjeição"]],["Pontuação",["Vírgula","Travessão","Aspas","Parênteses","Reticências","Interrogação","Exclamação","Colchetes","Apóstrofo","Asterisco"]],["Gêneros textuais",["Notícia","Receita","Carta","Bilhete","Anúncio","Fábula","Conto","Crônica","Entrevista","Reportagem"]],["Letras e sons",["Sílaba","Vogal","Consoante","Dígrafo","Ditongo","Tritongo","Hiato","Fonema","Letra","Acento"]],["Elementos da narrativa",["Personagem","Narrador","Enredo","Cenário","Conflito","Clímax","Desfecho","Diálogo","Protagonista","Antagonista"]],["Frase e oração",["Sujeito","Predicado","Oração","Período","Frase","Núcleo","Complemento","Objeto","Adjunto","Aposto"]],["Figuras de linguagem",["Metáfora","Comparação","Ironia","Hipérbole","Eufemismo","Personificação","Onomatopeia","Antítese","Paradoxo","Metonímia"]],["Tempos verbais",["Presente","Passado","Futuro","Infinitivo","Gerúndio","Particípio","Imperativo","Indicativo","Subjuntivo","Conjugação"]],["Poesia",["Poema","Verso","Estrofe","Rima","Poeta","Ritmo","Soneto","Cordel","Métrica","Refrão"]],["Ortografia",["Acentuação","Ortografia","Hífen","Crase","Maiúscula","Minúscula","Dicionário","Gramática","Tônica","Átona"]]],"fund_mat":[["Operações",["Adição","Subtração","Multiplicação","Divisão","Potência","Raiz","Soma","Produto","Quociente","Resto"]],["Figuras planas",["Quadrado","Retângulo","Triângulo","Círculo","Losango","Trapézio","Pentágono","Hexágono","Octógono","Paralelogramo"]],["Sólidos geométricos",["Cubo","Esfera","Cilindro","Cone","Pirâmide","Prisma","Paralelepípedo","Vértice","Face","Aresta"]],["Frações e decimais",["Fração","Numerador","Denominador","Decimal","Metade","Terço","Quarto","Décimo","Porcentagem","Equivalente"]],["Unidades de medida",["Metro","Litro","Quilo","Grama","Centímetro","Quilômetro","Milímetro","Mililitro","Tonelada","Minuto"]],["Tipos de números",["Par","Ímpar","Primo","Natural","Inteiro","Negativo","Positivo","Dezena","Centena","Unidade"]],["Geometria",["Ângulo","Reta","Segmento","Paralela","Perpendicular","Perímetro","Área","Diagonal","Simetria","Ponto"]],["Dinheiro e tempo",["Real","Centavo","Moeda","Cédula","Troco","Semana","Mês","Ano","Calendário","Relógio"]],["Gráficos e dados",["Gráfico","Tabela","Média","Moda","Mediana","Pesquisa","Dados","Barras","Legenda","Probabilidade"]],["Álgebra",["Equação","Incógnita","Expressão","Variável","Termo","Coeficiente","Igualdade","Desigualdade","Sequência","Padrão"]]],"fund_cie":[["Corpo humano",["Coração","Pulmão","Cérebro","Estômago","Fígado","Rim","Intestino","Músculo","Esqueleto","Pele"]],["Sistema Solar",["Sol","Mercúrio","Vênus","Terra","Marte","Júpiter","Saturno","Urano","Netuno","Lua"]],["Grupos de animais",["Mamífero","Réptil","Anfíbio","Ave","Peixe","Inseto","Aracnídeo","Molusco","Crustáceo","Vertebrado"]],["Plantas",["Raiz","Caule","Folha","Flor","Fruto","Semente","Pólen","Clorofila","Fotossíntese","Broto"]],["Água na natureza",["Evaporação","Condensação","Precipitação","Chuva","Nuvem","Vapor","Rio","Oceano","Lençol","Geleira"]],["Matéria",["Sólido","Líquido","Gasoso","Fusão","Solidificação","Ebulição","Matéria","Átomo","Molécula","Massa"]],["Meio ambiente",["Reciclagem","Lixo","Poluição","Desmatamento","Queimada","Ecossistema","Biodiversidade","Preservação","Compostagem","Consumo"]],["Energia e eletricidade",["Energia","Eletricidade","Pilha","Lâmpada","Circuito","Calor","Luz","Som","Magnetismo","Ímã"]],["Alimentação e saúde",["Proteína","Vitamina","Carboidrato","Gordura","Fibra","Mineral","Higiene","Vacina","Caloria","Nutriente"]],["Cadeia alimentar",["Produtor","Consumidor","Decompositor","Predador","Presa","Herbívoro","Carnívoro","Onívoro","Fungo","Bactéria"]]],"fund_geo":[["Continentes e oceanos",["América","Europa","Ásia","África","Oceania","Antártida","Atlântico","Pacífico","Índico","Ártico"]],["Regiões e biomas do Brasil",["Norte","Nordeste","Sudeste","Sul","Centro-oeste","Amazônia","Cerrado","Pantanal","Caatinga","Pampa"]],["Capitais brasileiras",["Brasília","Salvador","Manaus","Recife","Fortaleza","Curitiba","Belém","Goiânia","Natal","Teresina"]],["Relevo e paisagem",["Montanha","Planície","Planalto","Depressão","Vale","Serra","Litoral","Colina","Cordilheira","Península"]],["Clima e tempo",["Clima","Temperatura","Chuva","Umidade","Vento","Furacão","Tornado","Estação","Inverno","Verão"]],["Mapas e orientação",["Mapa","Bússola","Latitude","Longitude","Equador","Meridiano","Trópico","Escala","Legenda","Globo"]],["Águas",["Rio","Lago","Mar","Oceano","Nascente","Foz","Afluente","Bacia","Represa","Aquífero"]],["População e cidades",["População","Campo","Cidade","Urbano","Rural","Migração","Densidade","Censo","Habitante","Periferia"]],["América do Sul",["Brasil","Argentina","Chile","Peru","Bolívia","Paraguai","Uruguai","Colômbia","Venezuela","Guiana"]],["Economia e trabalho",["Agricultura","Pecuária","Indústria","Comércio","Serviço","Mineração","Extrativismo","Exportação","Importação","Turismo"]]],"fund_his":[["Pré-história",["Caverna","Fogo","Nômade","Sedentário","Paleolítico","Neolítico","Fóssil","Arqueologia","Ferramenta","Pintura"]],["Egito Antigo",["Faraó","Pirâmide","Múmia","Hieróglifo","Nilo","Papiro","Esfinge","Sarcófago","Escriba","Tutancâmon"]],["Grécia e Roma",["Democracia","Olimpíadas","Atenas","Esparta","Filósofo","Coliseu","Gladiador","Senado","Legião","César"]],["Idade Média",["Feudalismo","Castelo","Cavaleiro","Servo","Suserano","Vassalo","Cruzada","Monge","Burgo","Catedral"]],["Brasil Colônia",["Colônia","Cabral","Engenho","Escravidão","Bandeirante","Pau-brasil","Capitania","Jesuíta","Senzala","Quilombo"]],["Povos indígenas",["Tupi","Guarani","Aldeia","Oca","Cocar","Pajé","Cacique","Tribo","Maloca","Ritual"]],["Independência e Império",["Independência","Império","Monarquia","Imperador","Abolição","República","Constituição","Corte","Ipiranga","Regência"]],["Grandes navegações",["Caravela","Bússola","Navegador","Astrolábio","Descobrimento","Colombo","Vasco","Magalhães","Expedição","Especiarias"]],["Mundo contemporâneo",["Revolução","Iluminismo","Industrial","Fábrica","Operário","Vapor","Guerra","Nazismo","Ditadura","Cidadania"]],["Patrimônio e memória",["Museu","Documento","Patrimônio","Tradição","Memória","Cultura","Folclore","Monumento","Arquivo","História"]]],"fund_ing":[["Animals",["Dog","Cat","Bird","Fish","Horse","Rabbit","Monkey","Tiger","Elephant","Giraffe"]],["Colors",["Red","Blue","Green","Yellow","Orange","Purple","Pink","Black","White","Brown"]],["Family",["Mother","Father","Sister","Brother","Grandmother","Grandfather","Uncle","Aunt","Cousin","Baby"]],["Numbers",["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"]],["School",["Pencil","Book","Notebook","Backpack","Ruler","Eraser","Scissors","Desk","Board","Teacher"]],["Fruits",["Apple","Banana","Grape","Lemon","Strawberry","Watermelon","Pineapple","Pear","Mango","Cherry"]],["Body",["Head","Hand","Foot","Arm","Leg","Eye","Nose","Mouth","Ear","Hair"]],["Days",["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday","Weekend","Week","Today"]],["Weather",["Sunny","Rainy","Cloudy","Windy","Snowy","Hot","Cold","Storm","Rainbow","Season"]],["Verbs",["Run","Jump","Eat","Drink","Sleep","Read","Write","Play","Sing","Swim"]]],"fund_art":[["Cores",["Vermelho","Amarelo","Azul","Verde","Laranja","Roxo","Rosa","Preto","Branco","Marrom"]],["Instrumentos musicais",["Violão","Piano","Flauta","Tambor","Violino","Trompete","Bateria","Guitarra","Sanfona","Pandeiro"]],["Artes visuais",["Pintura","Escultura","Desenho","Gravura","Colagem","Fotografia","Cerâmica","Mosaico","Grafite","Aquarela"]],["Artistas famosos",["Picasso","Monet","Dalí","Leonardo","Michelangelo","Rembrandt","Portinari","Tarsila","Aleijadinho","Volpi"]],["Teatro",["Palco","Plateia","Ator","Cenário","Figurino","Roteiro","Cortina","Máscara","Fantoche","Diretor"]],["Dança",["Ballet","Frevo","Samba","Forró","Maracatu","Quadrilha","Coreografia","Bailarino","Valsa","Tango"]],["Música",["Melodia","Ritmo","Harmonia","Nota","Pauta","Compasso","Refrão","Canção","Maestro","Orquestra"]],["Formas e linhas",["Linha","Ponto","Forma","Textura","Volume","Perspectiva","Contraste","Sombra","Proporção","Composição"]],["Folclore brasileiro",["Saci","Iara","Boitatá","Curupira","Boto","Lobisomem","Cuca","Folclore","Lenda","Cantiga"]],["Materiais de arte",["Pincel","Tinta","Papel","Argila","Tela","Lápis","Giz","Carvão","Cola","Tesoura"]]],"fund_edf":[["Esportes coletivos",["Futebol","Vôlei","Basquete","Handebol","Rúgbi","Beisebol","Hóquei","Futsal","Queimada","Peteca"]],["Esportes individuais",["Natação","Remo","Tênis","Ciclismo","Skate","Surfe","Golfe","Patinação","Triatlo","Badminton"]],["Atletismo",["Corrida","Salto","Arremesso","Lançamento","Maratona","Revezamento","Barreira","Dardo","Disco","Martelo"]],["Brincadeiras",["Amarelinha","Pião","Pipa","Elástico","Bambolê","Ciranda","Gude","Estátua","Cabra-cega","Pega-pega"]],["Capacidades físicas",["Equilíbrio","Flexibilidade","Força","Resistência","Velocidade","Agilidade","Coordenação","Ritmo","Lateralidade","Postura"]],["Ginástica",["Ginástica","Acrobacia","Trave","Argolas","Barra","Solo","Cavalo","Colchonete","Aeróbica","Pirueta"]],["Lutas",["Judô","Karatê","Taekwondo","Capoeira","Boxe","Jiu-jitsu","Sumô","Esgrima","Kung-fu","Aikido"]],["Olimpíadas",["Olimpíadas","Medalha","Ouro","Prata","Bronze","Pódio","Tocha","Atleta","Recorde","Paralimpíadas"]],["Saúde e hábitos",["Saúde","Hidratação","Alimentação","Sono","Higiene","Alongamento","Aquecimento","Descanso","Sedentarismo","Exercício"]],["Regras e fair play",["Regra","Árbitro","Juiz","Apito","Cartão","Falta","Pênalti","Equipe","Técnico","Respeito"]]],"med_bio":[["Citologia",["Célula","Núcleo","Citoplasma","Membrana","Mitocôndria","Ribossomo","Cloroplasto","Lisossomo","Vacúolo","Organela"]],["Genética",["Gene","Dna","Rna","Cromossomo","Alelo","Dominante","Recessivo","Genótipo","Fenótipo","Mutação"]],["Ecologia",["Ecossistema","Bioma","Habitat","Nicho","População","Comunidade","Cadeia","Biosfera","Sucessão","Simbiose"]],["Evolução",["Darwin","Seleção","Adaptação","Especiação","Fóssil","Ancestral","Lamarck","Deriva","Migração","Extinção"]],["Sistemas do corpo",["Digestório","Respiratório","Circulatório","Nervoso","Endócrino","Excretor","Imunológico","Muscular","Esquelético","Reprodutor"]],["Botânica",["Briófita","Pteridófita","Gimnosperma","Angiosperma","Xilema","Floema","Estômato","Cutícula","Seiva","Fotossíntese"]],["Zoologia",["Invertebrado","Vertebrado","Artrópode","Molusco","Anelídeo","Cnidário","Equinodermo","Nematódeo","Platelminto","Réptil"]],["Microbiologia",["Vírus","Bactéria","Fungo","Protozoário","Levedura","Antibiótico","Vacina","Parasita","Patógeno","Epidemia"]],["Bioquímica",["Proteína","Enzima","Carboidrato","Lipídio","Vitamina","Aminoácido","Glicose","Colesterol","Amido","Celulose"]],["Reprodução",["Gameta","Óvulo","Espermatozoide","Fecundação","Zigoto","Embrião","Mitose","Meiose","Placenta","Gestação"]]],"med_fis":[["Mecânica",["Velocidade","Aceleração","Força","Massa","Inércia","Trabalho","Potência","Atrito","Impulso","Gravidade"]],["Eletricidade",["Corrente","Tensão","Resistência","Circuito","Carga","Capacitor","Resistor","Voltagem","Ohm","Watt"]],["Óptica",["Lente","Espelho","Reflexão","Refração","Prisma","Foco","Miopia","Hipermetropia","Lupa","Sombra"]],["Termologia",["Calor","Temperatura","Dilatação","Condução","Convecção","Irradiação","Caloria","Termômetro","Entropia","Calorimetria"]],["Ondulatória",["Onda","Frequência","Amplitude","Comprimento","Som","Eco","Ultrassom","Ressonância","Interferência","Timbre"]],["Cientistas",["Newton","Einstein","Galileu","Kepler","Faraday","Tesla","Curie","Maxwell","Hawking","Arquimedes"]],["Hidrostática",["Pressão","Densidade","Empuxo","Fluido","Pascal","Barômetro","Flutuação","Vazão","Manômetro","Hidráulica"]],["Astronomia",["Órbita","Gravitação","Planeta","Galáxia","Eclipse","Cometa","Satélite","Universo","Estrela","Asteroide"]],["Física moderna",["Átomo","Elétron","Próton","Nêutron","Fóton","Relatividade","Radioatividade","Fissão","Fusão","Núcleo"]],["Energia",["Cinética","Potencial","Térmica","Elétrica","Nuclear","Solar","Eólica","Hidrelétrica","Biomassa","Conservação"]]],"med_qui":[["Elementos químicos",["Hidrogênio","Hélio","Lítio","Carbono","Nitrogênio","Oxigênio","Sódio","Cálcio","Ferro","Cobre"]],["Ligações químicas",["Iônica","Covalente","Metálica","Valência","Octeto","Polar","Cátion","Ânion","Ligação","Molécula"]],["Funções inorgânicas",["Ácido","Base","Sal","Óxido","Hidróxido","Neutralização","Indicador","Solução","Eletrólito","Dissociação"]],["Química orgânica",["Alcano","Alceno","Alcino","Álcool","Éster","Cetona","Aldeído","Benzeno","Hidrocarboneto","Fenol"]],["Cálculo químico",["Mol","Massa-molar","Reagente","Produto","Balanceamento","Rendimento","Proporção","Avogadro","Coeficiente","Fórmula"]],["Soluções",["Soluto","Solvente","Concentração","Diluição","Solubilidade","Saturação","Molaridade","Titulação","Suspensão","Coloide"]],["Reações",["Reação","Catalisador","Entalpia","Exotérmica","Endotérmica","Equilíbrio","Colisão","Ativação","Cinética","Combustão"]],["Eletroquímica",["Pilha","Eletrólise","Eletrodo","Ânodo","Cátodo","Oxidação","Redução","Corrosão","Bateria","Galvanização"]],["Atomística",["Átomo","Próton","Nêutron","Elétron","Núcleo","Isótopo","Orbital","Camada","Dalton","Bohr"]],["Laboratório",["Béquer","Proveta","Pipeta","Bureta","Funil","Erlenmeyer","Tubo","Balança","Destilação","Filtração"]]],"med_mat":[["Funções",["Função","Domínio","Imagem","Afim","Quadrática","Exponencial","Logaritmo","Parábola","Inversa","Composta"]],["Trigonometria",["Seno","Cosseno","Tangente","Ângulo","Radiano","Triângulo","Hipotenusa","Cateto","Circunferência","Arco"]],["Geometria plana",["Perímetro","Área","Polígono","Círculo","Bissetriz","Mediatriz","Semelhança","Congruência","Apótema","Diagonal"]],["Geometria espacial",["Prisma","Pirâmide","Cilindro","Cone","Esfera","Volume","Tronco","Poliedro","Paralelepípedo","Cubo"]],["Probabilidade",["Fatorial","Permutação","Arranjo","Combinação","Probabilidade","Evento","Binomial","Aleatório","Sorteio","Princípio"]],["Estatística",["Média","Mediana","Moda","Variância","Desvio","Quartil","Amostra","População","Histograma","Frequência"]],["Progressões",["Progressão","Razão","Termo","Aritmética","Geométrica","Sequência","Soma","Limite","Infinita","Série"]],["Matrizes",["Matriz","Determinante","Sistema","Linha","Coluna","Transposta","Escalonamento","Cramer","Ordem","Identidade"]],["Geometria analítica",["Coordenada","Vetor","Elipse","Hipérbole","Cônica","Abscissa","Ordenada","Origem","Simetria","Baricentro"]],["Álgebra",["Polinômio","Equação","Inequação","Fatoração","Binômio","Potência","Radical","Complexo","Racional","Irracional"]]],"med_geo":[["Cartografia",["Mapa","Escala","Projeção","Latitude","Longitude","Meridiano","Paralelo","Coordenada","Legenda","Fuso"]],["Geologia",["Placa","Vulcão","Terremoto","Magma","Rocha","Mineral","Erosão","Intemperismo","Tectônica","Relevo"]],["Clima e vegetação",["Clima","Tropical","Equatorial","Semiárido","Temperado","Glacial","Savana","Tundra","Taiga","Floresta"]],["Biomas do Brasil",["Amazônia","Cerrado","Caatinga","Pantanal","Pampa","Mata-atlântica","Manguezal","Araucária","Restinga","Cocais"]],["Demografia",["População","Natalidade","Mortalidade","Fecundidade","Migração","Êxodo","Urbanização","Pirâmide","Densidade","Envelhecimento"]],["Economia mundial",["Globalização","Capitalismo","Socialismo","Comércio","Multinacional","Mercado","Bloco","Neoliberalismo","Tecnologia","Dólar"]],["Energia e ambiente",["Petróleo","Carvão","Hidrelétrica","Eólica","Solar","Biocombustível","Etanol","Poluição","Aquecimento","Desmatamento"]],["Geopolítica",["Otan","Onu","Mercosul","Brics","Fronteira","Conflito","Terrorismo","Refugiado","Soberania","Diplomacia"]],["Águas",["Bacia","Rio","Aquífero","Nascente","Foz","Delta","Oceano","Maré","Corrente","Lençol"]],["Cidade e campo",["Metrópole","Conurbação","Favela","Latifúndio","Minifúndio","Agronegócio","Monocultura","Transgênico","Mecanização","Assentamento"]]],"med_his":[["Antiguidade clássica",["Grécia","Roma","Atenas","Esparta","Império","Senado","Pólis","Olimpo","Coliseu","Aqueduto"]],["Idade Média",["Feudo","Senhor","Servo","Vassalo","Cruzada","Burguesia","Castelo","Clero","Papa","Peste"]],["Renascimento e Reforma",["Renascimento","Humanismo","Luteranismo","Reforma","Mecenato","Indulgência","Calvinismo","Anglicanismo","Imprensa","Gutenberg"]],["Colonização",["Caravela","Colonização","Mercantilismo","Capitania","Escravidão","Engenho","Bandeirante","Jesuíta","Quilombo","Tratado"]],["Iluminismo e Revolução Francesa",["Iluminismo","Bastilha","Jacobino","Napoleão","Liberdade","Igualdade","Fraternidade","Guilhotina","Constituinte","Absolutismo"]],["Revolução Industrial",["Industrial","Vapor","Fábrica","Operário","Sindicato","Máquina","Proletariado","Carvão","Ferrovia","Luddismo"]],["Brasil República",["Monarquia","Regência","Abolição","República","Coronelismo","Tenentismo","Constituição","Populismo","Sufrágio","Cafeicultura"]],["Guerras mundiais",["Guerra","Trincheira","Armistício","Nazismo","Fascismo","Holocausto","Versalhes","Hiroshima","Aliados","Eixo"]],["Guerra Fria",["Urss","Vietnã","Cuba","Macarthismo","Capitalismo","Socialismo","Espionagem","Ditadura","Anistia","Diretas"]],["Movimentos sociais",["Sufragismo","Abolicionismo","Feminismo","Sindicalismo","Greve","Cidadania","Protesto","Negritude","Movimento","Direitos"]]],"med_fil":[["Filósofos antigos",["Sócrates","Platão","Aristóteles","Heráclito","Parmênides","Tales","Pitágoras","Demócrito","Epicuro","Zenão"]],["Filósofos modernos",["Descartes","Kant","Hegel","Nietzsche","Marx","Bacon","Hume","Locke","Spinoza","Rousseau"]],["Conceitos",["Ética","Moral","Virtude","Razão","Verdade","Justiça","Liberdade","Felicidade","Dever","Bem"]],["Ramos da filosofia",["Metafísica","Ontologia","Epistemologia","Lógica","Estética","Axiologia","Filosofia","Sofia","Dialética","Hermenêutica"]],["Teoria do conhecimento",["Conhecimento","Empirismo","Racionalismo","Ceticismo","Dogmatismo","Idealismo","Positivismo","Método","Dúvida","Intuição"]],["Filosofia política",["Estado","Poder","Democracia","Contrato","Soberania","Tirania","República","Anarquia","Cidadania","Autoritarismo"]],["Existencialismo",["Existência","Sartre","Beauvoir","Camus","Heidegger","Foucault","Arendt","Kierkegaard","Absurdo","Angústia"]],["Mito e razão",["Mito","Logos","Pólis","Ágora","Oráculo","Mitologia","Cosmologia","Sofista","Sabedoria","Diálogo"]],["Lógica",["Argumento","Premissa","Conclusão","Silogismo","Falácia","Dedução","Indução","Paradoxo","Proposição","Validade"]],["Ciência e arte",["Ciência","Hipótese","Paradigma","Criação","Beleza","Arte","Técnica","Tecnologia","Progresso","Observação"]]],"med_soc":[["Sociólogos",["Durkheim","Weber","Marx","Comte","Bourdieu","Giddens","Bauman","Florestan","Freyre","Elias"]],["Conceitos básicos",["Sociedade","Cultura","Socialização","Instituição","Norma","Valor","Status","Papel","Grupo","Coletivo"]],["Estratificação social",["Classe","Casta","Estamento","Desigualdade","Mobilidade","Elite","Pobreza","Riqueza","Renda","Privilégio"]],["Trabalho",["Trabalho","Emprego","Salário","Sindicato","Terceirização","Automação","Informalidade","Desemprego","Fordismo","Taylorismo"]],["Cultura e identidade",["Identidade","Etnocentrismo","Relativismo","Diversidade","Tradição","Folclore","Miscigenação","Aculturação","Hibridismo","Patrimônio"]],["Política e Estado",["Estado","Governo","Poder","Democracia","Cidadania","Partido","Eleição","Voto","Constituição","Legitimidade"]],["Movimentos sociais",["Movimento","Protesto","Greve","Feminismo","Ecologismo","Ativismo","Reivindicação","Sufrágio","Militância","Ocupação"]],["Preconceito",["Racismo","Machismo","Xenofobia","Homofobia","Preconceito","Discriminação","Estigma","Intolerância","Bullying","Cotas"]],["Mídia e tecnologia",["Mídia","Internet","Propaganda","Consumismo","Algoritmo","Influenciador","Cibercultura","Massificação","Publicidade","Espetáculo"]],["Cidade e campo",["Urbanização","Metrópole","Periferia","Favela","Êxodo","Segregação","Migração","Gentrificação","Campo","Violência"]]],"med_lit":[["Escolas literárias",["Barroco","Arcadismo","Romantismo","Realismo","Naturalismo","Parnasianismo","Simbolismo","Modernismo","Trovadorismo","Humanismo"]],["Autores brasileiros",["Machado","Alencar","Drummond","Clarice","Cecília","Graciliano","Bandeira","Cabral","Veríssimo","Lobato"]],["Autores portugueses",["Camões","Pessoa","Saramago","Eça","Garrett","Vieira","Quental","Bocage","Florbela","Cesário"]],["Figuras de linguagem",["Metáfora","Metonímia","Hipérbole","Ironia","Antítese","Paradoxo","Eufemismo","Prosopopeia","Catacrese","Aliteração"]],["Gêneros textuais",["Dissertação","Narrativa","Descrição","Crônica","Resenha","Artigo","Editorial","Reportagem","Manifesto","Charge"]],["Morfologia e sintaxe",["Substantivo","Adjetivo","Advérbio","Preposição","Conjunção","Pronome","Sujeito","Predicado","Oração","Período"]],["Redação e Enem",["Tese","Argumento","Coesão","Coerência","Repertório","Proposta","Introdução","Conclusão","Intervenção","Competência"]],["Narrativa",["Narrador","Enredo","Personagem","Cenário","Conflito","Clímax","Desfecho","Protagonista","Tempo","Espaço"]],["Gêneros literários",["Lírico","Épico","Dramático","Poesia","Romance","Conto","Novela","Epopeia","Tragédia","Comédia"]],["Língua e variação",["Variação","Dialeto","Regionalismo","Gíria","Jargão","Norma","Coloquial","Formal","Sotaque","Ortografia"]]]};
+const GRUPOS = { fun: 'Temas divertidos', fund: 'Ensino Fundamental', medio: 'Ensino Médio', ped: 'Pedagogia' };
+
+const JOGOS = { ca: ['Caça-palavras', '🔎'], qc: ['Quebra-cabeça', '🧩'], pa: ['Adivinhe a palavra', '🔤'], me: ['Jogo da memória', '🃏'], es: ['Espada para o ar', '⚔️'] };
+const NIVEIS = { 1: ['Fácil', '🟢'], 2: ['Médio', '🟡'], 3: ['Difícil', '🔴'] };
+const DESC = {
+  ca: { 1: 'Grade 10×10 com 8 palavras de 1 categoria, na horizontal e na vertical.', 2: 'Grade 15×15 com até 16 palavras de 2 categorias, com diagonais.', 3: 'Grade 20×20 com até 24 palavras de 3 categorias, em todas as direções (inclusive de trás para frente), e a lista só mostra a primeira letra.' },
+  qc: { 1: '9 peças, com o modelo sempre à vista e as peças certas marcadas.', 2: '16 peças, com o botão "Ver modelo".', 3: '36 peças, sem marcar as certas e só 3 espiadas no modelo.' },
+  pa: { 1: '5 palavras curtas, 8 vidas e uma figura de dica.', 2: '5 palavras médias, 6 vidas e uma figura de dica.', 3: '5 palavras longas, 4 vidas e sem dica.' },
+  me: { 1: '6 pares de cartas, de Animais ou de Esportes olímpicos.', 2: '10 pares de cartas.', 3: '15 pares de cartas.' },
+  es: { 1: 'Versículos muito conhecidos, com dica do Testamento e do grupo de livros.', 2: 'Qualquer versículo da Bíblia, com dica do Testamento.', 3: 'Qualquer livro, até os menores, às vezes com 2 ou 3 versículos seguidos, e sem dica.' }
+};
+const IMG_NOMES = ['Cristo Redentor', 'Coliseu de Roma', 'Pirâmides do Egito', 'Muralha da China', 'Taj Mahal', 'Estátua da Liberdade'];
+const IMG_ART = ['o ', 'o ', 'as ', 'a ', 'o ', 'a '];
+const IMG_LOCAL = ['no Rio de Janeiro, Brasil', 'em Roma, Itália', 'em Gizé, Egito', 'na China', 'em Agra, Índia', 'em Nova York, Estados Unidos'];
+const CARTAS = {"animais":[{"id":"an-leao","n":"Leão"},{"id":"an-elefante","n":"Elefante"},{"id":"an-vaca","n":"Vaca"},{"id":"an-arara-azul","n":"Arara-azul"},{"id":"an-macaco","n":"Macaco"},{"id":"an-tartaruga","n":"Tartaruga"},{"id":"an-tigre","n":"Tigre"},{"id":"an-pinguim","n":"Pinguim"},{"id":"an-coelho","n":"Coelho"},{"id":"an-girafa","n":"Girafa"},{"id":"an-sapo","n":"Sapo"},{"id":"an-cachorro","n":"Cachorro"},{"id":"an-aguia","n":"Águia"},{"id":"an-canguru","n":"Canguru"},{"id":"an-coala","n":"Coala"},{"id":"an-jacare","n":"Jacaré"},{"id":"an-hipopotamo","n":"Hipopótamo"},{"id":"an-lontra","n":"Lontra"},{"id":"an-panda","n":"Panda"},{"id":"an-preguica","n":"Preguiça"},{"id":"an-raposa","n":"Raposa"},{"id":"an-rinoceronte","n":"Rinoceronte"},{"id":"an-tatu","n":"Tatu"},{"id":"an-zebra","n":"Zebra"},{"id":"an-arara-vermelha","n":"Arara-vermelha"},{"id":"an-baleia","n":"Baleia"},{"id":"an-cavalo","n":"Cavalo"},{"id":"an-porco","n":"Porco"},{"id":"an-ovelha","n":"Ovelha"},{"id":"an-cabra","n":"Cabra"},{"id":"an-coruja","n":"Coruja"},{"id":"an-pavao","n":"Pavão"},{"id":"an-tubarao","n":"Tubarão"},{"id":"an-golfinho","n":"Golfinho"},{"id":"an-cervo","n":"Cervo"},{"id":"an-leopardo","n":"Leopardo"},{"id":"an-lobo","n":"Lobo"},{"id":"an-tamandua","n":"Tamanduá"},{"id":"an-capivara","n":"Capivara"},{"id":"an-tucano","n":"Tucano"},{"id":"an-iguana","n":"Iguana"},{"id":"an-orca","n":"Orca"},{"id":"an-tartaruga-marinha","n":"Tartaruga-marinha"},{"id":"an-foca","n":"Foca"},{"id":"an-borboleta","n":"Borboleta"},{"id":"an-polvo","n":"Polvo"}],"esportes":[{"id":"es-ouro","n":"Medalha de ouro"},{"id":"es-prata","n":"Medalha de prata"},{"id":"es-bronze","n":"Medalha de bronze"},{"id":"es-podio","n":"Pódio"},{"id":"es-tocha","n":"Tocha"},{"id":"es-volei","n":"Vôlei"},{"id":"es-judo","n":"Judô"},{"id":"es-esgrima","n":"Esgrima"},{"id":"es-tenis-de-mesa","n":"Tênis de mesa"},{"id":"es-basquete","n":"Basquete"},{"id":"es-ciclismo","n":"Ciclismo"},{"id":"es-futebol","n":"Futebol"},{"id":"es-ginastica","n":"Ginástica"},{"id":"es-peso","n":"Levantamento de peso"},{"id":"es-natacao","n":"Natação"},{"id":"es-tenis","n":"Tênis"},{"id":"es-arco","n":"Tiro com arco"},{"id":"es-argolas","n":"Argolas"},{"id":"es-ginastica-ritmica","n":"Ginástica rítmica"},{"id":"es-canoagem","n":"Canoagem"},{"id":"es-vela","n":"Vela"},{"id":"es-corrida","n":"Corrida"},{"id":"es-barreiras","n":"Corrida com barreiras"},{"id":"es-volei-de-praia","n":"Vôlei de praia"},{"id":"es-boxe","n":"Boxe"},{"id":"es-skate","n":"Skate"},{"id":"es-surfe","n":"Surfe"}]};
+const CARTAS_TEMA = { a: { chave: 'animais', nome: 'Animais', ico: '🐘', prev: ['an-leao', 'an-elefante', 'an-girafa'] }, e: { chave: 'esportes', nome: 'Esportes olímpicos', ico: '🏅', prev: ['es-futebol', 'es-natacao', 'es-ginastica'] } };
+const cartaImg = id => 'jogos-img/cartas/' + id + '.webp';
+const pre = urls => Promise.all(urls.map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(); i.src = u; })));
+
+
+/* ---------- som ---------- */
+let som = true; try { som = localStorage.getItem('jg_som') !== '0'; } catch (e) {}
+let AC = null;
+function beep(f, d = .12, tipo = 'sine') { if (!som) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = tipo; o.frequency.value = f; g.gain.value = .06; o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + d); } catch (e) {} }
+const sOk = () => { beep(660); setTimeout(() => beep(880), 90); }, sErr = () => beep(200, .2, 'square'), sWin = () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .18), i * 130));
+$('#som').textContent = som ? '🔊' : '🔇';
+function aplicaTema(t) { document.documentElement.dataset.tema = t; const b = $('#tema-btn'); if (b) { b.textContent = t === 'escuro' ? '☀️' : '🌙'; b.title = t === 'escuro' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'; b.setAttribute('aria-label', b.title); } }
+aplicaTema(document.documentElement.dataset.tema === 'escuro' ? 'escuro' : 'claro');
+$('#tema-btn').onclick = () => { const novo = document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro'; aplicaTema(novo); try { localStorage.setItem('jg_tema', novo); } catch (e) {} };
+$('#som').onclick = () => { som = !som; $('#som').textContent = som ? '🔊' : '🔇'; try { localStorage.setItem('jg_som', som ? '1' : '0'); } catch (e) {} };
+
+/* ---------- tela, relógio, vitória ---------- */
+const root = $('#app');
+let relogio = null, segundos = 0;
+function pararRelogio() { clearInterval(relogio); relogio = null; }
+function iniciarRelogio() { pararRelogio(); segundos = 0; const r = $('#rel'); r.hidden = false; r.textContent = '0:00'; relogio = setInterval(() => { segundos++; r.textContent = fmt(segundos); }, 1000); }
+let NV_NOW = null;
+function nivelHtml(cfg, ctx) {
+  NV_NOW = { cfg, ctx, vivo: null };
+  return '<div class="nv" id="nv" role="group" aria-label="Nível do jogo">' + [1, 2, 3].map(n => { const trava = !!(ctx && ctx.demo) && n > 1;
+    return '<button type="button" data-n="' + n + '" class="' + (cfg.d === n ? 'on' : '') + '" aria-pressed="' + (cfg.d === n) + '" ' + (trava ? 'disabled title="Disponível no app completo"' : '') + '>' + NIVEIS[n][1] + ' ' + NIVEIS[n][0] + (trava ? ' 🔒' : '') + '</button>'; }).join('') + '</div>';
+}
+function marcaNivel(d) { document.querySelectorAll('#nv button').forEach(b => { const on = +b.dataset.n === d; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+function ligaNivel() {
+  document.querySelectorAll('#nv button').forEach(b => b.onclick = () => {
+    const n = +b.dataset.n, a = NV_NOW; if (!a || n === a.cfg.d) return;
+    if (a.vivo) return a.vivo(n);
+    if (relogio && segundos > 0 && !confirm('Trocar o nível começa o jogo de novo. Continuar?')) return;
+    jogar({ ...a.cfg, d: n }, a.ctx);
+  });
+}
+function tela(html, titulo) { pararRelogio(); $('#rel').hidden = true; $('#modeloGrande').classList.remove('on'); document.querySelectorAll('.vit,.conf').forEach(e => e.remove()); $('#tit').textContent = titulo || 'Jogos Educativos'; root.innerHTML = html; ligaNivel(); window.scrollTo(0, 0); }
+function vitoria(emoji, titulo, detalhe, acoes) {
+  pararRelogio(); sWin();
+  const o = document.createElement('div'); o.className = 'vit';
+  o.innerHTML = '<div class="vitbox"><div class="emo">' + emoji + '</div><h2>' + esc(titulo) + '</h2><p class="mut">' + esc(detalhe) + '</p><div id="vacoes"></div></div>';
+  document.body.appendChild(o);
+  acoes.forEach(a => { const b = document.createElement('button'); b.className = 'btn ' + (a.cls || 'az'); b.textContent = a.t; b.onclick = () => { o.remove(); a.f(); }; $('#vacoes').appendChild(b); });
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (let i = 0; i < 34; i++) { const c = document.createElement('span'); c.className = 'conf'; c.textContent = ['🎉', '⭐', '🎈', '✨', '🏆'][rnd(5)]; c.style.left = rnd(96) + 'vw'; c.style.animationDuration = (2 + Math.random() * 2.2) + 's'; c.style.animationDelay = (Math.random() * .8) + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 5500); }
+}
+
+/* ---------- palavras ---------- */
+function pool(cfg) {
+  if (cfg.w && cfg.w.length) return cfg.w.map(w => ({ w, disp: w[0] + w.slice(1).toLowerCase(), emoji: '' }));
+  const t = TEMAS[cfg.t] || TEMAS.animais;
+  return t.p.map(([w, disp, emoji, dica]) => ({ w, disp, emoji, dica: dica || '' }));
+}
+function escolher(cfg, q, min, max) {
+  const todas = pool(cfg);
+  let c = todas.filter(p => p.w.length >= min && p.w.length <= max);
+  if (c.length < Math.min(q, 4)) c = todas.filter(p => p.w.length <= max);
+  if (!c.length) c = todas;
+  return shuffle(c).slice(0, q);
+}
+
+/* =====================================================================
+   1) CAÇA-PALAVRAS
+   ===================================================================== */
+function gerarGrade(pal, N, dirs, minimo, base) {
+  const g = Array.from({ length: N }, () => Array(N).fill('')), itens = [];
+  for (const p of pal.slice().sort((a, b) => b.w.length - a.w.length)) {
+    const L = p.w.length; let ok = false;
+    for (let t = 0; t < 400 && !ok; t++) {
+      const [dr, dc] = dirs[rnd(dirs.length)], r0 = rnd(N), c0 = rnd(N), r1 = r0 + dr * (L - 1), c1 = c0 + dc * (L - 1);
+      if (r1 < 0 || r1 >= N || c1 < 0 || c1 >= N) continue;
+      let cabe = true; for (let k = 0; k < L; k++) { const ch = g[r0 + dr * k][c0 + dc * k]; if (ch && ch !== p.w[k]) { cabe = false; break; } }
+      if (!cabe) continue;
+      for (let k = 0; k < L; k++) g[r0 + dr * k][c0 + dc * k] = p.w[k];
+      itens.push({ ...p, r: r0, c: c0, dr, dc, found: false }); ok = true;
+    }
+  }
+  if (itens.length < minimo) return null;
+  const letras = 'AAAEEEIIOOUBCDFGLMNPRSTV', b = base || letras;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!g[r][c]) g[r][c] = Math.random() < 0.55 ? b[rnd(b.length)] : letras[rnd(letras.length)];
+  itens.sort((a, b2) => a.w.localeCompare(b2.w));
+  return { g, itens };
+}
+function reta(a, b, N) {
+  const dr = b.r - a.r, dc = b.c - a.c; if (!dr && !dc) return [a];
+  const k = Math.round(Math.atan2(dr, dc) / (Math.PI / 4)), sr = Math.round(Math.sin(k * Math.PI / 4)), sc = Math.round(Math.cos(k * Math.PI / 4));
+  const n = Math.max(0, Math.round((dr * sr + dc * sc) / (sr * sr + sc * sc))), out = [];
+  for (let i = 0; i <= n; i++) { const r = a.r + sr * i, c = a.c + sc * i; if (r < 0 || r >= N || c < 0 || c >= N) break; out.push({ r, c }); }
+  return out;
+}
+const CORES = ['#2563EB', '#DB2777', '#16A34A', '#EA580C', '#7C3AED', '#0891B2', '#CA8A04', '#DC2626', '#0D9488', '#4F46E5'];
+const D8 = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
+const CAT_NV = { 1: { n: 10, q: 8, cats: 1, maxLen: 10, dirs: D8.slice(0, 2) }, 2: { n: 15, q: 16, cats: 2, maxLen: 15, dirs: D8.slice(0, 4) }, 3: { n: 20, q: 24, cats: 3, maxLen: 14, dirs: D8 } };
+function palavrasCaca(cfg, NV) {
+  if (cfg.w && cfg.w.length) return { pal: shuffle(pool(cfg).filter(p => p.w.length <= NV.maxLen)).slice(0, NV.q).map(p => ({ ...p, grp: 0 })), grupos: ['Suas palavras'] };
+  const cats = CAT[cfg.t];
+  if (cats) {
+    const fixa = cfg.k !== undefined && cfg.k !== 'x' && cats[+cfg.k], por = fixa ? 10 : Math.ceil(NV.q / NV.cats), cabem = c => c[1].filter(d => norm(d).length <= NV.maxLen).length;
+    const esc2 = fixa ? [cats[+cfg.k]] : shuffle(cats.slice()).sort((x, y) => (cabem(y) >= por) - (cabem(x) >= por)).slice(0, NV.cats), pal = [], grupos = [], sobra = [];
+    esc2.forEach((c, gi) => { grupos.push(c[0]); const ws = shuffle(c[1].map(d => ({ w: norm(d), disp: d, emoji: '', grp: gi })).filter(p => p.w.length <= NV.maxLen)); ws.slice(0, por).forEach(p => pal.push(p)); sobra.push(...ws.slice(por)); });
+    shuffle(sobra).slice(0, Math.max(0, (fixa ? 10 : NV.q) - pal.length)).forEach(p => pal.push(p));
+    return { pal, grupos };
+  }
+  const t = TEMAS[cfg.t] || TEMAS.animais;
+  return { pal: escolher(cfg, NV.q, 3, NV.maxLen).map(p => ({ ...p, grp: 0 })), grupos: [t.nome] };
+}
+function puzzleCaca(cfg) {
+  const NV = CAT_NV[cfg.d] || CAT_NV[1], { pal, grupos } = palavrasCaca(cfg, NV), base = pal.map(p => p.w).join(''); let G = null;
+  for (let t = 0; t < 60 && !G; t++) G = gerarGrade(pal, NV.n, NV.dirs, Math.ceil(pal.length * .9), base);
+  if (!G) G = gerarGrade(pal, NV.n, NV.dirs, 1, base);
+  return { g: G.g, itens: G.itens, N: NV.n, grupos, NV };
+}
+const tituloCaca = cfg => cfg.n || ('Caça-palavras: ' + (cfg.w && cfg.w.length ? 'Suas palavras' : (TEMAS[cfg.t] || TEMAS.animais).nome));
+function imprimirCaca(P, titulo, modo, cfg) {
+  const { g, itens, N, grupos } = P, aq = document.getElementById('imp'); if (aq) aq.remove();
+  const folha = gab => {
+    const marc = new Set(); if (gab) itens.forEach(it => { for (let k = 0; k < it.w.length; k++) marc.add((it.r + it.dr * k) * N + it.c + it.dc * k); });
+    return '<section class="imp-pg"><h1>' + esc(titulo) + (gab ? ' (gabarito)' : '') + '</h1>'
+      + (gab ? '<p class="imp-cab">Letras destacadas = respostas.</p>' : '<p class="imp-cab">Nome: ________________________________ Turma: ________ Data: ____/____/______</p>')
+      + '<p class="imp-sub">Nível ' + NIVEIS[cfg.d][0] + ': ache as ' + itens.length + ' palavras' + (cfg.d >= 2 ? ' (também na diagonal' + (cfg.d === 3 ? ' e de trás para frente' : '') + ')' : ' (na horizontal e na vertical)') + '.</p>'
+      + '<div class="imp-grade" style="--n:' + N + '">' + g.map((l, r) => l.map((ch, c) => '<div' + (marc.has(r * N + c) ? ' class="m"' : '') + '>' + ch + '</div>').join('')).join('') + '</div>'
+      + '<div class="imp-lista">' + grupos.map((nm, gi) => { const its = itens.filter(x => x.grp === gi); return its.length ? '<div class="imp-g"><h2>' + esc(nm) + '</h2><ul>' + its.map(x => '<li><i></i>' + esc(x.disp.toUpperCase()) + '</li>').join('') + '</ul></div>' : ''; }).join('') + '</div>'
+      + '<p class="imp-rodape">Jogos Educativos · Concursos e PSS Brasil</p></section>';
+  };
+  const el = document.createElement('div'); el.id = 'imp'; el.innerHTML = (modo === 'gabarito' ? '' : folha(false)) + (modo === 'folha' ? '' : folha(true));
+  document.body.appendChild(el); addEventListener('afterprint', () => { const x = document.getElementById('imp'); if (x) x.remove(); }, { once: true });
+  window.JG_ultimaImpressao = { modo, titulo, paginas: modo === 'ambos' ? 2 : 1 }; setTimeout(() => window.print(), 50);
+}
+function jogoCaca(cfg, ctx) {
+  const P = puzzleCaca(cfg), { g, itens, N, grupos } = P;
+  const exib = it => it.disp.toUpperCase(), mascara = it => cfg.d === 3 && !it.found ? exib(it)[0] + '·'.repeat(exib(it).length - 1) : exib(it);
+  tela('<button class="voltar" id="bv">' + (ctx.voltar ? '‹ Voltar' : '') + '</button><div class="stats"><span id="st-n">0 de ' + itens.length + ' palavras</span>' + nivelHtml(cfg, ctx) + '</div>'
+    + '<div class="gwrap"><div id="grade" class="' + (N >= 15 ? 'big' : '') + '" style="--n:' + N + '">' + g.map((l, r) => l.map((ch, c) => '<div data-r="' + r + '" data-c="' + c + '">' + ch + '</div>').join('')).join('') + '</div></div>'
+    + (N >= 15 ? '<button type="button" class="btn cl" id="zoom" style="margin:0 0 12px">🔍 Aumentar a grade</button>' : '')
+    + '<div id="lista"></div><p class="pq" style="text-align:center;margin-top:12px">Arraste o dedo sobre a palavra, ou toque na primeira e na última letra.</p>'
+    + (ctx.voltar ? '<div class="prt"><button type="button" class="btn cl" id="imp-f" ' + (ctx.demo ? 'disabled' : '') + '>🖨️ Imprimir a folha' + (ctx.demo ? ' 🔒' : '') + '</button><button type="button" class="btn cl" id="imp-g" ' + (ctx.demo ? 'disabled' : '') + '>🖨️ Imprimir com as respostas' + (ctx.demo ? ' 🔒' : '') + '</button></div>' : ''), tituloCaca(cfg));
+  if (!ctx.voltar) $('#bv').style.display = 'none'; else $('#bv').onclick = ctx.voltar;
+  if ($('#imp-f')) { $('#imp-f').onclick = () => imprimirCaca(P, tituloCaca(cfg), 'folha', cfg); $('#imp-g').onclick = () => imprimirCaca(P, tituloCaca(cfg), 'gabarito', cfg); }
+  if ($('#zoom')) $('#zoom').onclick = () => { const z = $('#grade').classList.toggle('zoom'); $('#zoom').textContent = z ? '🔍 Diminuir a grade' : '🔍 Aumentar a grade'; };
+  const lista = $('#lista'), gr = $('#grade');
+  const cel = (r, c) => gr.children[r * N + c];
+  const pinta = () => {
+    lista.innerHTML = grupos.map((nm, gi) => { const its = itens.filter(x => x.grp === gi); if (!its.length) return ''; const ok = its.filter(x => x.found).length;
+      return '<section class="grp"><h3>' + esc(nm) + ' <small>' + ok + '/' + its.length + '</small></h3><div class="chips">' + its.map(it => '<span class="' + (it.found ? 'ok' : '') + '" style="' + (it.found ? 'background:' + CORES[it.cor] : '') + '">' + esc(mascara(it)) + '</span>').join('') + '</div></section>'; }).join('');
+    $('#st-n').textContent = itens.filter(i => i.found).length + ' de ' + itens.length + ' palavras';
+  };
+  pinta(); iniciarRelogio();
+  let ini = null, linha = [], tap = null, usados = 0;
+  const marca = () => { gr.querySelectorAll('.sel,.tap').forEach(e => e.classList.remove('sel', 'tap')); linha.forEach(p => cel(p.r, p.c).classList.add('sel')); if (tap) cel(tap.r, tap.c).classList.add('tap'); };
+  const celula = e => { const el = document.elementFromPoint(e.clientX, e.clientY), d = el && el.closest && el.closest('[data-r]'); return d && gr.contains(d) ? { r: +d.dataset.r, c: +d.dataset.c } : null; };
+  function avalia(l) {
+    const s2 = l.map(p => g[p.r][p.c]).join(''), rev = [...s2].reverse().join('');
+    const it = itens.find(x => !x.found && (x.w === s2 || x.w === rev));
+    if (!it) { if (l.length > 1) sErr(); return; }
+    it.found = true; it.cor = usados++ % CORES.length; sOk();
+    l.forEach(p => { const e = cel(p.r, p.c); e.style.background = CORES[it.cor]; e.style.color = '#fff'; });
+    pinta();
+    if (itens.every(x => x.found)) setTimeout(() => vitoria('🏆', 'Parabéns!', 'Você achou as ' + itens.length + ' palavras em ' + fmt(segundos) + '.', [{ t: '🔁 Jogar de novo', f: () => jogoCaca(cfg, ctx) }].concat(ctx.voltar ? [{ t: 'Voltar ao painel', cls: 'cl', f: ctx.voltar }] : [])), 350);
+  }
+  gr.addEventListener('pointerdown', e => {
+    const c = celula(e); if (!c) return; if (!gr.classList.contains('zoom') || e.pointerType === 'mouse') e.preventDefault(); try { gr.setPointerCapture(e.pointerId); } catch (x) {}
+    if (tap) { const l = reta(tap, c, N); tap = null; linha = []; marca(); avalia(l); return; }
+    ini = c; linha = [c]; marca();
+  });
+  gr.addEventListener('pointermove', e => { if (!ini) return; const c = celula(e); if (!c) return; linha = reta(ini, c, N); marca(); });
+  gr.addEventListener('pointerup', () => { if (!ini) return; if (linha.length <= 1) { tap = ini; linha = []; } else { const l = linha; linha = []; avalia(l); } ini = null; marca(); });
+  gr.addEventListener('pointercancel', () => { ini = null; linha = []; marca(); });
+  window.JG_atual = { tipo: 'ca', itens, g, N, grupos, puz: P };
+}
+
+/* =====================================================================
+   2) QUEBRA-CABEÇA
+   ===================================================================== */
+function desenharProvisoria(n) {
+  const S = 720, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d');
+  const pal = [['#7dd3fc', '#fde68a'], ['#a5b4fc', '#fbcfe8'], ['#fcd34d', '#fb923c'], ['#86efac', '#67e8f9'], ['#fca5a5', '#fde68a'], ['#c4b5fd', '#93c5fd']][(n - 1) % 6];
+  const g = x.createLinearGradient(0, 0, 0, S); g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]); x.fillStyle = g; x.fillRect(0, 0, S, S);
+  x.fillStyle = '#fde047'; x.beginPath(); x.arc(110 + ((n * 97) % 420), 120 + (n % 3) * 40, 62, 0, 7); x.fill();
+  x.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 4; i++) { const cx = 80 + i * 170 + (n * 31) % 60, cy = 70 + (i % 2) * 90 + n * 7 % 40; for (let k = 0; k < 3; k++) { x.beginPath(); x.arc(cx + k * 28, cy + (k % 2) * 8, 26 - k * 3, 0, 7); x.fill(); } }
+  const col = ['#34d399', '#10b981', '#059669'];
+  for (let i = 0; i < 3; i++) { x.fillStyle = col[i]; x.beginPath(); x.moveTo(0, 470 + i * 70); for (let k = 0; k <= 8; k++) x.lineTo(k * 90, 430 + i * 70 - Math.sin(k + n + i) * 50); x.lineTo(S, S); x.lineTo(0, S); x.fill(); }
+  const cores = ['#ef4444', '#f59e0b', '#3b82f6', '#a855f7', '#ec4899', '#14b8a6'];
+  for (let i = 0; i < 6; i++) { const bx = 40 + i * 110, by = 500 + ((i + n) % 3) * 50; x.fillStyle = cores[(i + n) % 6]; x.fillRect(bx, by, 80, 70); x.fillStyle = '#7c2d12'; x.beginPath(); x.moveTo(bx - 8, by); x.lineTo(bx + 40, by - 42); x.lineTo(bx + 88, by); x.fill(); x.fillStyle = '#fff'; x.fillRect(bx + 28, by + 24, 24, 30); }
+  x.font = '900 70px system-ui,sans-serif'; x.fillStyle = 'rgba(20,44,80,.35)'; x.fillText('' + n, 330, 320);
+  return c;
+}
+function carregarImagem(cfg) {
+  return new Promise(res => {
+    const im = new Image();
+    if (cfg.img) { im.onload = () => res(im); im.onerror = () => res(desenharProvisoria(1)); im.src = cfg.img; return; }
+    const n = cfg.i || 1; im.onload = () => res(im); im.onerror = () => res(desenharProvisoria(n)); im.src = 'jogos-img/p' + n + '.webp';
+  });
+}
+async function jogoQuebra(cfg, ctx) {
+  const n = { 1: 3, 2: 4, 3: 6 }[cfg.d];
+  tela('<p class="mut" style="text-align:center">Preparando a imagem…</p>', cfg.n || 'Quebra-cabeça');
+  const fonte = await carregarImagem(cfg), S = 720, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const w = fonte.naturalWidth || fonte.width, h = fonte.naturalHeight || fonte.height, lado = Math.min(w, h);
+  cv.getContext('2d').drawImage(fonte, (w - lado) / 2, (h - lado) / 2, lado, lado, 0, 0, S, S);
+  const url = cv.toDataURL('image/jpeg', .86), total = n * n;
+  let ordem = shuffle([...Array(total).keys()]); while (ordem.every((v, i) => v === i)) ordem = shuffle(ordem);
+  let sel = -1, mov = 0, espiadas = 3, feito = false;
+  tela('<button class="voltar" id="bv"></button><div class="stats"><span id="st-m">0 trocas</span>' + nivelHtml(cfg, ctx) + '</div>'
+    + (cfg.d === 1 ? '<div class="modelo" style="background-image:url(' + url + ')" aria-label="Modelo"></div>' : '')
+    + '<div id="puz" style="grid-template-columns:repeat(' + n + ',1fr);grid-template-rows:repeat(' + n + ',1fr)"></div>'
+    + (cfg.d === 2 ? '<button class="btn cl" id="bm">👁️ Ver modelo</button>' : '') + (cfg.d === 3 ? '<button class="btn cl" id="bm">👁️ Espiar o modelo (3 vezes)</button>' : '')
+    + '<p class="pq" style="text-align:center;margin-top:10px">Toque em uma peça e depois em outra para trocar de lugar.</p>', cfg.n || 'Quebra-cabeça');
+  if (!ctx.voltar) $('#bv').style.display = 'none'; else { $('#bv').textContent = '‹ Voltar'; $('#bv').onclick = ctx.voltar; }
+  const puz = $('#puz'), mg = $('#modeloGrande');
+  for (let i = 0; i < total; i++) { const d = document.createElement('div'); d.dataset.i = i; puz.appendChild(d); d.addEventListener('click', () => clica(i)); }
+  const desenha = () => {
+    [...puz.children].forEach((d, i) => { const p = ordem[i], px = p % n, py = Math.floor(p / n); d.style.backgroundImage = 'url(' + url + ')'; d.style.backgroundSize = (n * 100) + '% ' + (n * 100) + '%'; d.style.backgroundPosition = (n > 1 ? px * 100 / (n - 1) : 0) + '% ' + (n > 1 ? py * 100 / (n - 1) : 0) + '%'; d.classList.toggle('sel', i === sel); d.classList.toggle('certa', cfg.d === 1 && p === i); });
+    $('#st-m').textContent = mov + (mov === 1 ? ' troca' : ' trocas');
+  };
+  function clica(i) {
+    if (feito) return;
+    if (sel < 0) { sel = i; desenha(); return; }
+    if (sel === i) { sel = -1; desenha(); return; }
+    [ordem[sel], ordem[i]] = [ordem[i], ordem[sel]]; sel = -1; mov++; desenha(); sOk();
+    if (ordem.every((v, k) => v === k)) { feito = true; setTimeout(() => vitoria('🧩', 'Quebra-cabeça montado!', 'Em ' + fmt(segundos) + ' e ' + mov + ' trocas.' + (!cfg.img && IMG_NOMES[cfg.i - 1] ? ' Você montou ' + IMG_ART[cfg.i - 1] + IMG_NOMES[cfg.i - 1] + ', ' + IMG_LOCAL[cfg.i - 1] + '.' : ''), [{ t: '🔁 Jogar de novo', f: () => jogoQuebra(cfg, ctx) }].concat(ctx.voltar ? [{ t: 'Voltar ao painel', cls: 'cl', f: ctx.voltar }] : [])), 300); }
+  }
+  const mostra = (ms) => { mg.firstElementChild.style.backgroundImage = 'url(' + url + ')'; mg.classList.add('on'); if (ms) setTimeout(() => mg.classList.remove('on'), ms); };
+  mg.onclick = () => mg.classList.remove('on');
+  if (cfg.d === 2) $('#bm').onclick = () => mostra(0);
+  if (cfg.d === 3) $('#bm').onclick = e => { if (espiadas <= 0) return; espiadas--; e.target.textContent = espiadas > 0 ? '👁️ Espiar o modelo (' + espiadas + (espiadas === 1 ? ' vez)' : ' vezes)') : '👁️ Sem espiadas'; if (!espiadas) e.target.disabled = true; mostra(3000); };
+  desenha(); iniciarRelogio();
+  window.JG_atual = { tipo: 'qc', get ordem() { return ordem; }, clica, n };
+}
+
+/* =====================================================================
+   3) ADIVINHE A PALAVRA
+   ===================================================================== */
+/* ---------- instalar como aplicativo ---------- */
+let eventoInstalar = null;
+const jaInstalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ehIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); eventoInstalar = e; document.querySelectorAll('.mostra-instalar').forEach(b => { b.hidden = false; }); });
+addEventListener('appinstalled', () => { eventoInstalar = null; document.querySelectorAll('.mostra-instalar').forEach(b => { b.hidden = true; }); });
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+const btnInstalar = () => jaInstalado ? '' : '<div class="mostra-instalar"' + (ehIOS ? '' : ' hidden') + '><button class="btn cl btn-instalar">📲 Instalar o app no celular</button></div>';
+function ligarInstalar() { document.querySelectorAll('.btn-instalar').forEach(b => { b.onclick = async () => {
+  if (eventoInstalar) { eventoInstalar.prompt(); await eventoInstalar.userChoice.catch(() => {}); eventoInstalar = null; return; }
+  const o = document.createElement('div'); o.className = 'vit'; o.innerHTML = '<div class="vitbox"><div class="emo">📲</div><h2>Instalar o app</h2><p class="mut" style="text-align:left">' + (ehIOS ? '1. No Safari, toque em <b>Compartilhar</b> (o quadrado com a seta).<br>2. Escolha <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>.' : '1. Abra o menu do navegador (<b>⋮</b>).<br>2. Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.') + '</p><button class="btn az">Entendi</button></div>'; document.body.appendChild(o); o.onclick = e => { if (e.target === o || e.target.tagName === 'BUTTON') o.remove(); };
+}; }); }
+let tecladoAtual = null;
+function jogoForca(cfg, ctx) {
+  const NV = { 1: { v: 8, min: 3, max: 6, dica: true }, 2: { v: 6, min: 5, max: 8, dica: true }, 3: { v: 4, min: 7, max: 12, dica: false } }[cfg.d];
+  const rodadas = escolher(cfg, 5, NV.min, NV.max); let i = 0, pontos = 0, usadas = new Set(), erros = 0, fim = false;
+  const tema = (cfg.w && cfg.w.length) ? 'Minhas palavras' : (TEMAS[cfg.t] || TEMAS.animais).nome;
+  tela('<button class="voltar" id="bv"></button><div class="stats"><span id="st-r"></span>' + nivelHtml(cfg, ctx) + '<span>Tema: ' + esc(tema) + '</span></div>'
+    + '<div id="hint" class="hint"></div><div class="vidas" id="vidas"></div><div class="palavra" id="pal"></div><div class="res" id="res"></div><div class="teclado" id="tec"></div><div id="prox"></div>', cfg.n || 'Adivinhe a palavra');
+  if (!ctx.voltar) $('#bv').style.display = 'none'; else { $('#bv').textContent = '‹ Voltar'; $('#bv').onclick = ctx.voltar; }
+  const tec = $('#tec'); 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(L => { const b = document.createElement('button'); b.className = 'tecla'; b.textContent = L; b.onclick = () => chuta(L); tec.appendChild(b); });
+  const atual = () => rodadas[i];
+  function desenha() {
+    const p = atual(); $('#st-r').textContent = 'Palavra ' + (i + 1) + ' de ' + rodadas.length + ' · ' + pontos + (pontos === 1 ? ' acerto' : ' acertos');
+    $('#hint').innerHTML = !NV.dica ? '<small>Sem dica neste nível</small>' : p.emoji ? p.emoji + '<small>' + (p.dica ? '💡 ' + esc(p.dica) : 'Dica: é uma figura do tema ' + esc(tema)) + '</small>' : p.dica ? '<span class="dicatxt">💡 ' + esc(p.dica) + '</span><small>Tema: ' + esc(tema) + '</small>' : '<small>Palavra do tema ' + esc(tema) + '</small>';
+    $('#vidas').textContent = '❤️'.repeat(NV.v - erros) + '🤍'.repeat(erros);
+    $('#pal').innerHTML = [...p.w].map(ch => '<span>' + (usadas.has(ch) || fim ? ch : '') + '</span>').join('');
+    tec.querySelectorAll('.tecla').forEach(b => { const L = b.textContent; b.disabled = usadas.has(L) || fim; b.classList.toggle('ok', usadas.has(L) && p.w.includes(L)); b.classList.toggle('no', usadas.has(L) && !p.w.includes(L)); });
+  }
+  function chuta(L) {
+    if (fim || usadas.has(L)) return; const p = atual(); usadas.add(L);
+    if (p.w.includes(L)) sOk(); else { erros++; sErr(); }
+    const venceu = [...p.w].every(ch => usadas.has(ch)), perdeu = erros >= NV.v;
+    if (venceu || perdeu) { fim = true; if (venceu) pontos++; desenha(); $('#res').textContent = venceu ? '🎉 Acertou! ' + p.disp : '😢 A palavra era: ' + p.disp; $('#res').style.color = venceu ? 'var(--oktx)' : 'var(--errtx)';
+      const ult = i === rodadas.length - 1; const b = document.createElement('button'); b.className = 'btn az'; b.textContent = ult ? 'Ver o resultado' : 'Próxima palavra ›'; b.onclick = () => { if (ult) final(); else { i++; usadas = new Set(); erros = 0; fim = false; $('#res').textContent = ''; $('#prox').innerHTML = ''; desenha(); } }; $('#prox').appendChild(b); }
+    else desenha();
+  }
+  function final() {
+    const emo = pontos === rodadas.length ? '🏆' : pontos >= Math.ceil(rodadas.length / 2) ? '🌟' : '🌱';
+    vitoria(emo, pontos === rodadas.length ? 'Perfeito!' : pontos ? 'Muito bem!' : 'Vamos tentar de novo?', 'Você acertou ' + pontos + ' de ' + rodadas.length + ' palavras em ' + fmt(segundos) + '.', [{ t: '🔁 Jogar de novo', f: () => jogoForca(cfg, ctx) }].concat(ctx.voltar ? [{ t: 'Voltar ao painel', cls: 'cl', f: ctx.voltar }] : []));
+  }
+  if (tecladoAtual) removeEventListener('keydown', tecladoAtual);
+  tecladoAtual = e => { if (!root.contains($('#tec'))) return; const L = (e.key || '').toUpperCase(); if (/^[A-Z]$/.test(L) && !e.ctrlKey && !e.metaKey && !e.altKey) chuta(L); };
+  addEventListener('keydown', tecladoAtual);
+  desenha(); iniciarRelogio();
+  window.JG_atual = { tipo: 'pa', get palavra() { return atual().w; }, chuta, get fim() { return fim; } };
+}
+
+/* =====================================================================
+   4) JOGO DA MEMÓRIA
+   ===================================================================== */
+function escolherCartas(cfg, ctx) {
+  tela('<button class="voltar" id="bv"></button><h1 style="font-size:26px">Escolha as cartas</h1><p class="mut" style="margin:0 0 12px">Com quais figuras você quer jogar?</p><div class="escolha">'
+    + Object.entries(CARTAS_TEMA).map(([k, x]) => '<button class="esc" data-k="' + k + '"><span class="amostra">' + x.prev.map(id => '<img src="' + cartaImg(id) + '" alt="">').join('') + '</span><b>' + x.ico + ' ' + x.nome + '</b><small>' + CARTAS[x.chave].length + ' cartas diferentes</small></button>').join('') + '</div>', cfg.n || 'Jogo da memória');
+  if (!ctx.voltar) $('#bv').style.display = 'none'; else { $('#bv').textContent = '‹ Voltar'; $('#bv').onclick = ctx.voltar; }
+  document.querySelectorAll('.esc').forEach(b => b.onclick = () => jogoMemoria({ ...cfg, c: b.dataset.k, _x: true }, ctx));
+  window.JG_atual = { tipo: 'me-escolha' };
+}
+async function jogoMemoria(cfg, ctx) {
+  const NV = { 1: 6, 2: 10, 3: 15 }[cfg.d], proprias = !!(cfg.w && cfg.w.length);
+  if (!proprias && (!cfg.c || cfg.c === 'x')) return escolherCartas(cfg, ctx);
+  let base;
+  if (proprias) base = pool(cfg).map(p => ({ w: p.w, disp: p.disp }));
+  else base = CARTAS[CARTAS_TEMA[cfg.c].chave];
+  const n = Math.min(NV, base.length);
+  if (n < 2) { tela('<p>Coloque pelo menos 2 palavras para jogar a memória.</p>' + (ctx.voltar ? '<button class="btn az" id="bv">‹ Voltar</button>' : ''), 'Jogo da memória'); if (ctx.voltar) $('#bv').onclick = ctx.voltar; return; }
+  const modoP = !proprias && cfg.m === 'p', sorteio = shuffle(base).slice(0, n);
+  let cartas = [];
+  sorteio.forEach((p, k) => {
+    if (proprias) cartas.push({ k, t: p.w, txt: 1 }, { k, t: p.w.toLowerCase(), txt: 1 });
+    else if (modoP) cartas.push({ k, img: p.id, nome: p.n }, { k, t: p.n, txt: 1 });
+    else cartas.push({ k, img: p.id, nome: p.n }, { k, img: p.id, nome: p.n });
+  });
+  cartas = shuffle(cartas);
+  const total = cartas.length; let cols = total <= 12 ? 4 : total <= 20 ? 5 : (innerWidth < 520 ? 5 : 6); if (modoP && innerWidth < 520) cols = 4;
+  const larguraCarta = (Math.min(innerWidth, 560) - 28 - 8 * (cols - 1)) / cols;
+  if (!proprias) { tela('<p class="mut" style="text-align:center;margin-top:40px">Preparando as cartas…</p>', cfg.n || 'Jogo da memória'); await pre(['jogos-img/verso.webp'].concat(sorteio.map(p => cartaImg(p.id)))); }
+  const nomeTema = proprias ? 'Minhas palavras' : CARTAS_TEMA[cfg.c].nome;
+  let aberta = [], trava = false, pares = 0, jog = 0;
+  const face = c => c.img ? '<span class="frente"><img src="' + cartaImg(c.img) + '" alt="' + esc(c.nome) + '"></span>' : '<span class="frente txt" style="font-size:' + Math.max(9.5, Math.min(proprias ? 18 : 16, (larguraCarta - 18) / (Math.max(...String(c.t).split(/[\s-]+/).map(x => x.length)) * 0.6))).toFixed(1) + 'px">' + esc(c.t) + '</span>';
+  tela('<button class="voltar" id="bv"></button><div class="stats"><span id="st-p">0 de ' + n + ' pares</span><span id="st-j">0 jogadas</span>' + nivelHtml(cfg, ctx) + '<span>' + esc(nomeTema) + '</span></div>'
+    + '<div id="mem" style="--c:' + cols + '">' + cartas.map((c, i) => '<button class="carta" data-i="' + i + '" aria-label="Carta virada para baixo">' + face(c) + '<span class="verso"><img src="jogos-img/verso.webp" alt=""></span></button>').join('') + '</div>'
+    + '<p class="pq" style="text-align:center;margin-top:12px">' + (proprias ? 'Ache a palavra em letras maiúsculas e a mesma em minúsculas.' : modoP ? 'Ligue cada figura ao seu nome.' : 'Ache as figuras iguais.') + '</p>', cfg.n || 'Jogo da memória');
+  if (!ctx.voltar) $('#bv').style.display = 'none'; else { $('#bv').textContent = '‹ Voltar'; $('#bv').onclick = ctx.voltar; }
+  const mem = $('#mem');
+  mem.addEventListener('click', e => {
+    const b = e.target.closest('.carta'); if (!b || trava) return; const i = +b.dataset.i;
+    if (b.classList.contains('v') || b.classList.contains('par')) return;
+    b.classList.add('v'); b.setAttribute('aria-label', 'Carta: ' + (cartas[i].nome || cartas[i].t)); aberta.push(i);
+    if (aberta.length === 2) {
+      jog++; $('#st-j').textContent = jog + (jog === 1 ? ' jogada' : ' jogadas'); const [a, c] = aberta;
+      if (cartas[a].k === cartas[c].k) { [a, c].forEach(x => { mem.children[x].classList.add('par'); }); pares++; aberta = []; sOk(); $('#st-p').textContent = pares + ' de ' + n + ' pares';
+        if (pares === n) setTimeout(() => vitoria('🃏', 'Você achou todos os pares!', 'Em ' + fmt(segundos) + ' e ' + jog + ' jogadas.', [{ t: '🔁 Jogar de novo', f: () => jogoMemoria(cfg, ctx) }].concat(cfg._x ? [{ t: '🔀 Trocar as cartas', cls: 'cl', f: () => jogoMemoria({ ...cfg, c: 'x', _x: false }, ctx) }] : []).concat(ctx.voltar ? [{ t: 'Voltar ao painel', cls: 'cl', f: ctx.voltar }] : [])), 450); }
+      else { trava = true; sErr(); setTimeout(() => { [a, c].forEach(x => mem.children[x].classList.remove('v')); aberta = []; trava = false; }, 900); }
+    }
+  });
+  iniciarRelogio();
+  window.JG_atual = { tipo: 'me', cartas, n, tema: cfg.c || 'proprias', get pares() { return pares; } };
+}
+
+const BIB = {"L":[["Gênesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26]],["Êxodo",[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38]],["Levítico",[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34]],["Números",[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13]],["Deuteronômio",[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12]],["Josué",[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33]],["Juízes",[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25]],["Rute",[22,23,18,22]],["1 Samuel",[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13]],["2 Samuel",[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25]],["1 Reis",[53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53]],["2 Reis",[18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30]],["1 Crônicas",[54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30]],["2 Crônicas",[17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23]],["Esdras",[11,70,13,24,17,22,28,36,15,44]],["Neemias",[11,20,32,23,19,19,73,18,38,39,36,47,31]],["Ester",[22,23,15,17,14,14,10,17,32,3]],["Jó",[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17]],["Salmos",[6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6]],["Provérbios",[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31]],["Eclesiastes",[18,26,22,16,20,12,29,17,18,20,10,14]],["Cantares",[17,17,11,16,16,13,13,14]],["Isaías",[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24]],["Jeremias",[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34]],["Lamentações",[22,22,66,22,22]],["Ezequiel",[28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35]],["Daniel",[21,49,30,37,31,28,28,27,27,21,45,13]],["Oseias",[11,23,5,19,15,11,16,14,17,15,12,14,16,9]],["Joel",[20,32,21]],["Amós",[15,16,15,13,27,14,17,14,15]],["Obadias",[21]],["Jonas",[17,10,10,11]],["Miqueias",[16,13,12,13,15,16,20]],["Naum",[15,13,19]],["Habacuque",[17,20,19]],["Sofonias",[18,15,20]],["Ageu",[15,23]],["Zacarias",[21,13,10,14,11,15,14,23,17,12,17,14,9,21]],["Malaquias",[14,17,18,6]],["Mateus",[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20]],["Marcos",[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20]],["Lucas",[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53]],["João",[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25]],["Atos",[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31]],["Romanos",[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27]],["1 Coríntios",[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24]],["2 Coríntios",[24,17,18,18,21,18,16,24,15,18,33,21,14]],["Gálatas",[24,21,29,31,26,18]],["Efésios",[23,22,21,32,33,24]],["Filipenses",[30,30,21,23]],["Colossenses",[29,23,25,18]],["1 Tessalonicenses",[10,20,13,18,28]],["2 Tessalonicenses",[12,17,18]],["1 Timóteo",[20,15,16,16,25,21]],["2 Timóteo",[18,26,17,22]],["Tito",[16,15,15]],["Filemom",[25]],["Hebreus",[14,18,19,16,14,20,28,13,28,39,40,29,25]],["Tiago",[27,26,18,17,20]],["1 Pedro",[25,25,22,19,14]],["2 Pedro",[21,22,18]],["1 João",[10,29,24,21,21]],["2 João",[13]],["3 João",[14]],["Judas",[25]],["Apocalipse",[20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21]]],"F":[[0,1,1],[0,1,27],[0,2,18],[0,3,15],[0,6,8],[0,8,22],[0,9,13],[0,12,1],[0,12,2],[0,15,6],[0,22,14],[0,28,15],[0,50,20],[1,3,14],[1,14,14],[1,15,2],[1,20,3],[1,20,8],[1,20,12],[1,20,13],[1,20,15],[1,33,14],[2,19,18],[2,11,44],[3,6,24],[3,6,25],[3,6,26],[3,23,19],[4,6,4],[4,6,5],[4,6,6],[4,8,3],[4,30,19],[4,31,6],[4,31,8],[5,1,8],[5,1,9],[5,24,15],[6,6,12],[7,1,16],[7,1,17],[8,3,10],[8,15,22],[8,16,7],[8,17,45],[8,17,47],[10,3,9],[10,18,21],[10,19,12],[11,2,11],[11,6,16],[12,16,34],[13,7,14],[13,16,9],[13,20,15],[15,8,10],[16,4,14],[16,4,16],[17,1,21],[17,19,25],[17,23,10],[17,38,4],[17,42,2],[18,1,1],[18,1,2],[18,1,3],[18,16,11],[18,19,1],[18,19,14],[18,23,1],[18,23,4],[18,23,6],[18,24,1],[18,27,1],[18,27,14],[18,30,5],[18,32,8],[18,34,1],[18,34,8],[18,34,18],[18,37,4],[18,37,5],[18,42,1],[18,46,1],[18,46,10],[18,51,10],[18,55,22],[18,56,3],[18,63,1],[18,84,10],[18,90,12],[18,91,1],[18,91,2],[18,91,11],[18,95,1],[18,100,1],[18,100,4],[18,103,1],[18,103,2],[18,107,1],[18,111,10],[18,118,1],[18,118,24],[18,119,9],[18,119,11],[18,119,105],[18,121,1],[18,121,2],[18,122,1],[18,127,1],[18,127,3],[18,133,1],[18,139,14],[18,139,23],[18,150,6],[19,1,7],[19,3,5],[19,3,6],[19,4,23],[19,9,10],[19,10,12],[19,11,25],[19,14,12],[19,15,1],[19,16,3],[19,16,9],[19,17,17],[19,17,22],[19,18,10],[19,22,6],[19,27,17],[19,31,10],[20,3,1],[20,3,11],[20,12,1],[20,12,13],[22,1,18],[22,6,8],[22,9,6],[22,26,3],[22,40,8],[22,40,31],[22,41,10],[22,43,2],[22,53,5],[22,53,6],[22,55,8],[22,55,11],[23,1,5],[23,17,7],[23,29,11],[23,29,13],[23,31,3],[23,33,3],[24,3,22],[24,3,23],[25,22,30],[25,36,26],[26,12,3],[27,6,6],[27,10,12],[28,2,13],[28,2,28],[29,5,24],[31,2,9],[32,5,2],[32,6,8],[33,1,7],[34,2,4],[34,3,18],[35,3,17],[36,2,9],[37,4,6],[37,9,9],[38,3,6],[38,3,10],[38,4,2],[39,1,23],[39,4,4],[39,4,19],[39,5,3],[39,5,9],[39,5,13],[39,5,14],[39,5,16],[39,5,44],[39,6,9],[39,6,21],[39,6,24],[39,6,33],[39,6,34],[39,7,7],[39,7,12],[39,11,28],[39,11,29],[39,16,16],[39,16,18],[39,16,24],[39,17,20],[39,18,20],[39,19,26],[39,22,37],[39,22,39],[39,24,35],[39,25,40],[39,28,19],[39,28,20],[40,1,15],[40,9,23],[40,10,14],[40,10,45],[40,11,24],[40,12,30],[40,16,15],[41,1,37],[41,1,38],[41,2,10],[41,2,11],[41,6,31],[41,6,38],[41,10,27],[41,11,9],[41,12,34],[41,15,7],[41,18,27],[41,19,10],[41,23,34],[41,24,6],[42,1,1],[42,1,12],[42,1,14],[42,1,29],[42,3,3],[42,3,16],[42,3,17],[42,4,24],[42,6,35],[42,8,12],[42,8,32],[42,10,10],[42,10,11],[42,11,25],[42,11,35],[42,13,34],[42,14,1],[42,14,2],[42,14,6],[42,14,15],[42,14,27],[42,15,5],[42,15,12],[42,15,13],[42,16,33],[42,20,29],[43,1,8],[43,2,38],[43,4,12],[43,16,31],[43,20,35],[44,1,16],[44,3,23],[44,5,8],[44,6,23],[44,8,1],[44,8,28],[44,8,31],[44,8,39],[44,10,9],[44,10,17],[44,12,1],[44,12,2],[44,12,12],[44,12,21],[44,15,13],[45,10,13],[45,10,31],[45,13,4],[45,13,13],[45,15,57],[45,16,14],[46,5,7],[46,5,17],[46,9,7],[46,12,9],[47,2,20],[47,5,22],[47,6,9],[48,2,8],[48,2,9],[48,4,32],[48,6,1],[48,6,11],[49,1,21],[49,3,14],[49,4,4],[49,4,6],[49,4,7],[49,4,13],[49,4,19],[50,3,17],[50,3,23],[51,5,16],[51,5,17],[51,5,18],[54,1,7],[54,2,15],[54,3,16],[54,4,7],[57,4,12],[57,4,16],[57,11,1],[57,11,6],[57,12,1],[57,12,2],[57,13,8],[58,1,5],[58,1,22],[58,4,7],[58,5,16],[59,5,7],[60,3,9],[61,1,9],[61,4,8],[61,4,19],[64,1,24],[65,3,20],[65,21,4]],"G":[0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,6,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,9],"GN":["Lei (Pentateuco)","Livros históricos","Livros poéticos e de sabedoria","Profetas maiores","Profetas menores","Evangelhos","Atos dos Apóstolos","Cartas de Paulo","Cartas gerais","Profecia (Apocalipse)"],"EXV":[[39,17,21],[39,18,11],[39,23,14],[40,7,16],[40,9,44],[40,9,46],[40,11,26],[40,15,28],[41,17,36],[41,23,17],[42,5,4],[43,8,37],[43,15,34],[43,24,7],[43,28,29],[44,16,24],[40,16,9],[40,16,10],[40,16,11],[40,16,12],[40,16,13],[40,16,14],[40,16,15],[40,16,16],[40,16,17],[40,16,18],[40,16,19],[40,16,20],[42,7,53],[42,8,1],[42,8,2],[42,8,3],[42,8,4],[42,8,5],[42,8,6],[42,8,7],[42,8,8],[42,8,9],[42,8,10],[42,8,11]],"EXC":[[26,3],[26,4],[21,6],[21,7],[65,12],[65,13]],"EXFIM":[[46,13,12],[63,1,13]],"UNICO":[30,56,62,63,64]};
+
+/* =====================================================================
+   5) ESPADA PARA O AR — jogo bíblico (a turma procura a referência na Bíblia)
+   Numeração da Bíblia evangélica de 66 livros. Só mostra a referência (nunca o texto do versículo).
+   ===================================================================== */
+const ESCOPOS = { tudo: ['Toda a Bíblia', 0, 65], at: ['Antigo Testamento', 0, 38], nt: ['Novo Testamento', 39, 65], ev: ['Evangelhos e Atos', 39, 43], sl: ['Salmos e Provérbios', 18, 19] };
+const EQ_COR = ['#2563EB', '#DC2626', '#15803D', '#9333EA', '#C2410C', '#0E7490'];
+const EXV = new Set(BIB.EXV.map(x => x.join(':')));
+const bibUnico = l => BIB.UNICO.includes(l), ehAT = l => l < 39;
+const refTexto = r => BIB.L[r.l][0] + ' ' + (bibUnico(r.l) ? '' : r.c + '.') + r.v + (r.f ? '-' + r.f : '');
+function proibido(l, c, v) {
+  if (EXV.has(l + ':' + c + ':' + v)) return true;
+  if (BIB.EXC.some(x => x[0] === l && x[1] === c)) return true;
+  return BIB.EXFIM.some(x => x[0] === l && x[1] === c && v >= x[2]);
+}
+function refOk(l, c, v, f) {
+  const n = BIB.L[l] && BIB.L[l][1][c - 1]; if (!n || v < 1 || v > n || (f && (f <= v || f > n))) return false;
+  for (let k = v; k <= (f || v); k++) if (proibido(l, c, k)) return false; return true;
+}
+function faixaSegura(l, n) {   // no Antigo Testamento evita as pontas do capítulo (a numeração varia entre algumas versões)
+  if (!ehAT(l)) return [1, n]; return n >= 8 ? [3, n - 2] : n >= 4 ? [2, n - 1] : [1, n];
+}
+function capituloPonderado(a, b) {
+  let t = 0; for (let l = a; l <= b; l++) t += BIB.L[l][1].reduce((x, y) => x + y, 0);
+  let r = rnd(t);
+  for (let l = a; l <= b; l++) for (let c = 1; c <= BIB.L[l][1].length; c++) { const n = BIB.L[l][1][c - 1]; if (r < n) return [l, c, n]; r -= n; }
+}
+function sorteioRef(cfg, usados) {
+  const [, a, b] = ESCOPOS[cfg.e] || ESCOPOS.tudo, fam = BIB.F.filter(([l]) => l >= a && l <= b);
+  for (let t = 0; t < 600; t++) {
+    let r = null;
+    if (cfg.d === 1 && fam.length && t < 300) { const f = fam[rnd(fam.length)]; r = { l: f[0], c: f[1], v: f[2] }; }
+    else {
+      let l, c, n;
+      if (cfg.d === 3) { l = a + rnd(b - a + 1); c = 1 + rnd(BIB.L[l][1].length); n = BIB.L[l][1][c - 1]; } else [l, c, n] = capituloPonderado(a, b);
+      const [lo, hi] = faixaSegura(l, n), v = lo + rnd(hi - lo + 1); r = { l, c, v };
+      if (cfg.d === 3 && Math.random() < 0.3 && v + 1 <= hi) r.f = Math.min(hi, v + 1 + rnd(2));
+    }
+    if (!refOk(r.l, r.c, r.v, r.f) || usados.has(r.l + ':' + r.c + ':' + r.v)) continue;
+    usados.add(r.l + ':' + r.c + ':' + r.v); return r;
+  }
+  usados.clear(); return sorteioRef(cfg, usados);
+}
+let tecladoEsp = null;
+function jogoEspada(cfg, ctx) {
+  const eq = ((cfg.eq && cfg.eq.length >= 2) ? cfg.eq : ['Equipe 1', 'Equipe 2']).slice(0, 6).map((n, i) => ({ n, pts: 0, cor: EQ_COR[i] }));
+  const total = cfg.r === 0 ? Infinity : (cfg.r || 20), pontos = cfg.p || 10, c0 = { ...cfg, e: ESCOPOS[cfg.e] ? cfg.e : 'tudo' };
+  const usados = new Set(); let feitas = 0, ref = null, fase = 'prep', hist = [], cron = null, t0 = 0, tFim = 0, acabou = false;
+  tela('<button class="voltar" id="bv"></button><div class="stats"><span id="es-rod"></span>' + nivelHtml(cfg, ctx) + '<span>' + esc(ESCOPOS[c0.e][0]) + '</span></div>'
+    + '<div class="es-palco" id="es-palco"></div><div id="es-acoes"></div><div class="es-placar" id="es-placar"></div><div id="es-fim"></div>'
+    + '<p class="pq" style="text-align:center">Atalhos: Espaço = avançar · 1 a ' + eq.length + ' = equipe que achou · P = pular</p>', cfg.n || 'Espada para o ar');
+  if (!ctx.voltar) $('#bv').style.display = 'none'; else { $('#bv').textContent = '‹ Voltar'; $('#bv').onclick = ctx.voltar; }
+  NV_NOW.vivo = n => { cfg.d = n; c0.d = n; marcaNivel(n); desenha(); };
+  const parar = () => { clearInterval(cron); cron = null; };
+  const tempo = () => Math.max(0, Math.floor(((fase === 'busca' ? Date.now() : tFim) - t0) / 1000));
+  const iniciaCron = () => { parar(); t0 = Date.now(); cron = setInterval(() => { const e = $('#es-cron'); if (!e) return parar(); e.textContent = '⏱️ ' + fmt(tempo()); }, 500); };
+  const ultima = () => feitas >= total;
+  function dicas() {
+    if (cfg.d === 3) return '<div class="es-dica"><span>Sem dica neste nível</span></div>';
+    const t = '<span>📖 ' + (ehAT(ref.l) ? 'Antigo Testamento' : 'Novo Testamento') + '</span>';
+    return '<div class="es-dica">' + t + (cfg.d === 1 ? '<span>📚 ' + esc(BIB.GN[BIB.G[ref.l]]) + '</span>' : '') + '</div>';
+  }
+  function desenha() {
+    $('#es-rod').textContent = 'Rodada ' + (fase === 'feito' ? Math.max(1, feitas) : feitas + 1) + (total === Infinity ? '' : ' de ' + total);
+    const ult = hist[hist.length - 1];
+    let palco = '', acoes = '';
+    if (fase === 'prep') {
+      palco = '<div class="es-ico">⚔️📖</div><div class="es-g">Espadas para o ar!</div><p class="es-p">Bíblia fechada na mão. Quando a turma estiver pronta, mostre a referência.</p>';
+      acoes = '<button class="btn ou" id="es-mostrar">Mostrar a referência</button>';
+    } else if (fase === 'busca') {
+      palco = '<p class="es-p">Procurem na Bíblia:</p><div class="es-ref" id="es-ref">' + esc(refTexto(ref)) + '</div>' + dicas() + '<div class="es-cron" id="es-cron">⏱️ ' + fmt(tempo()) + '</div>';
+      acoes = '<div class="es-eq">' + eq.map((e, i) => '<button type="button" data-i="' + i + '" style="background:' + e.cor + '">' + esc(e.n) + '<small>achou primeiro! (tecla ' + (i + 1) + ')</small></button>').join('') + '</div>'
+        + '<div class="es-sec"><button class="btn cl" id="es-pular">Ninguém achou (pular)</button><button class="btn cl" id="es-trocar">Trocar a referência</button></div>';
+    } else {
+      const g = ult && ult.eq >= 0 ? eq[ult.eq] : null;
+      palco = '<p class="es-p">' + (g ? 'A referência era' : 'Ninguém achou desta vez. A referência era') + '</p><div class="es-ref" style="font-size:clamp(34px,10vw,68px)">' + esc(refTexto(ult.ref)) + '</div>'
+        + (g ? '<div class="es-ganhou" style="background:' + g.cor + '">✅ ' + esc(g.n) + ' achou primeiro! +' + pontos + (pontos === 1 ? ' ponto' : ' pontos') + ' · ' + fmt(ult.t) + '</div>' : '');
+      acoes = '<button class="btn az" id="es-prox">' + (ultima() ? '🏁 Ver o resultado' : 'Próxima rodada ›') + '</button><button class="btn cl" id="es-desfazer">↩️ Desfazer (foi outra equipe / engano)</button>';
+    }
+    $('#es-palco').innerHTML = palco; $('#es-acoes').innerHTML = acoes;
+    const max = Math.max(...eq.map(e => e.pts)), lideres = eq.filter(e => e.pts === max).length;
+    $('#es-placar').innerHTML = eq.map(e => '<div class="es-pl' + (max > 0 && lideres === 1 && e.pts === max ? ' lider' : '') + '" style="background:' + e.cor + '">' + esc(e.n) + '<b>' + e.pts + '</b></div>').join('');
+    $('#es-fim').innerHTML = feitas > 0 || fase !== 'prep' ? '<button class="btn cl" id="es-encerrar">🏁 Encerrar e ver o placar</button>' : '';
+    const q = id => $(id); if (q('#es-mostrar')) q('#es-mostrar').onclick = mostrar;
+    document.querySelectorAll('.es-eq button').forEach(b => b.onclick = () => marcar(+b.dataset.i));
+    if (q('#es-pular')) q('#es-pular').onclick = pular; if (q('#es-trocar')) q('#es-trocar').onclick = trocar;
+    if (q('#es-prox')) q('#es-prox').onclick = proxima; if (q('#es-desfazer')) q('#es-desfazer').onclick = desfazer; if (q('#es-encerrar')) q('#es-encerrar').onclick = final;
+  }
+  function mostrar() { if (fase !== 'prep') return; ref = sorteioRef(c0, usados); fase = 'busca'; iniciaCron(); desenha(); sOk(); }
+  function fecha(i) { tFim = Date.now(); hist.push({ ref, eq: i, t: Math.floor((tFim - t0) / 1000) }); if (i >= 0) eq[i].pts += pontos; feitas++; parar(); fase = 'feito'; desenha(); if (i >= 0) sOk(); else sErr(); }
+  function marcar(i) { if (fase === 'busca' && eq[i]) fecha(i); }
+  function pular() { if (fase === 'busca') fecha(-1); }
+  function trocar() { if (fase !== 'busca') return; ref = sorteioRef(c0, usados); iniciaCron(); desenha(); }
+  function proxima() { if (fase !== 'feito') return; if (ultima()) return final(); ref = null; fase = 'prep'; desenha(); }
+  function desfazer() { if (fase !== 'feito') return; const u = hist.pop(); if (u.eq >= 0) eq[u.eq].pts -= pontos; feitas--; ref = u.ref; fase = 'busca'; iniciaCron(); desenha(); }
+  function final() {
+    if (acabou) return; acabou = true; parar(); if (tecladoEsp) removeEventListener('keydown', tecladoEsp);
+    const ordem = eq.map(e => ({ ...e })).sort((a, b) => b.pts - a.pts), topo = ordem[0].pts, empate = ordem.filter(e => e.pts === topo);
+    const titulo = !hist.length ? 'Nenhuma rodada jogada' : topo === 0 ? 'Ninguém pontuou' : empate.length > 1 ? 'Empate!' : ordem[0].n + ' venceu!';
+    const detalhe = ordem.map((e, k) => (ordem.findIndex(x => x.pts === e.pts) + 1) + 'º ' + e.n + ': ' + e.pts + ' pts').join(' · ') + '. Rodadas jogadas: ' + hist.length + '.';
+    vitoria(!hist.length || topo === 0 ? '🤝' : '🏆', titulo, detalhe, [{ t: '🔁 Jogar de novo', f: () => jogoEspada(cfg, ctx) }].concat(ctx.voltar ? [{ t: 'Voltar ao painel', cls: 'cl', f: ctx.voltar }] : []));
+  }
+  if (tecladoEsp) removeEventListener('keydown', tecladoEsp);
+  tecladoEsp = e => {
+    if (!root.contains($('#es-palco')) || acabou || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = (e.key || '').toLowerCase();
+    if (k === ' ' || k === 'enter') { if (fase === 'prep') { e.preventDefault(); mostrar(); } else if (fase === 'feito') { e.preventDefault(); proxima(); } }
+    else if (/^[1-6]$/.test(k)) marcar(+k - 1); else if (k === 'p') pular();
+  };
+  addEventListener('keydown', tecladoEsp);
+  desenha();
+  window.JG_atual = { tipo: 'es', eq, get fase() { return fase; }, get ref() { return ref ? { ...ref, txt: refTexto(ref) } : null; }, get feitas() { return feitas; }, get usados() { return [...usados]; } };
+}
+window.JG_cat = CAT; window.JG_puzzle = puzzleCaca;
+window.JG_nivel = () => NV_NOW && NV_NOW.cfg.d;
+window.JG_bib = { sorteioRef, refOk, refTexto, BIB, ESCOPOS };
+
+/* ---------- escolhe o jogo ---------- */
+function jogar(cfg, ctx) { ({ ca: jogoCaca, qc: jogoQuebra, pa: jogoForca, me: jogoMemoria, es: jogoEspada }[cfg.g] || jogoCaca)(cfg, ctx); }
+
+/* =====================================================================
+   LINK PARA OS ALUNOS
+   ===================================================================== */
+const b64e = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64d = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+function lerConfig(s) {
+  try {
+    const o = b64d(s); if (!JOGOS[o.g]) return null;
+    const cfg = { g: o.g, d: [1, 2, 3].includes(+o.d) ? +o.d : 1, i: Math.min(6, Math.max(1, +o.i || 1)), m: o.m === 'p' ? 'p' : 'f', n: String(o.n || '').slice(0, 40) };
+    if (o.x) { const t = Date.parse(o.x); if (!isNaN(t)) cfg.x = t; }
+    const w = Array.isArray(o.w) ? [...new Set(o.w.map(norm).filter(x => x.length >= 3 && x.length <= 12))].slice(0, 30) : [];
+    if (o.g === 'es') { cfg.e = ESCOPOS[o.e] ? o.e : 'tudo'; cfg.r = [0, 10, 20, 30, 50].includes(+o.r) ? +o.r : 20; cfg.p = [1, 5, 10].includes(+o.p) ? +o.p : 10; cfg.eq = (Array.isArray(o.eq) ? o.eq : []).slice(0, 6).map(x => String(x || '').trim().slice(0, 18)).filter(Boolean); if (cfg.eq.length < 2) cfg.eq = ['Equipe 1', 'Equipe 2']; }
+    else if (w.length) cfg.w = w; else if (o.g === 'me') cfg.c = ['a', 'e', 'x'].includes(o.c) ? o.c : 'x'; else cfg.t = TEMAS[o.t] ? o.t : 'animais';
+    if (o.g === 'ca' && cfg.t && CAT[cfg.t] && /^\d$/.test(String(o.k)) && CAT[cfg.t][+o.k]) cfg.k = String(o.k);
+    return cfg;
+  } catch (e) { return null; }
+}
+
+/* =====================================================================
+   PAINEL DO PROFESSOR (e demonstração)
+   ===================================================================== */
+const S = { g: 'ca', t: 'animais', k: 'x', c: 'x', d: 1, i: 1, m: 'f', nome: '', custom: '', img: null, e: 'tudo', r: 20, p: 10, ne: 2, eq: ['', '', '', '', '', ''] };
+function palavrasCustom() { return [...new Set(String(S.custom).split(/[,;\n]+/).map(norm).filter(x => x.length >= 3 && x.length <= 12))].slice(0, 20); }
+const opcoesTema = () => Object.entries(GRUPOS).map(([g, nome]) => '<optgroup label="' + nome + '">' + Object.entries(TEMAS).filter(([k, t]) => t.grupo === g).map(([k, t]) => '<option value="' + k + '">' + t.ico + ' ' + t.nome + '</option>').join('') + '</optgroup>').join('') + '<option value="_c">✏️ Minhas palavras…</option>';
+function abrirPainel(papel) {
+  if (papel === 'prof' && LICENCA && USUARIO && Date.now() > new Date(LICENCA).getTime()) return verificar(USUARIO);
+  const demo = papel === 'demo';
+  if (demo) { S.t = 'animais'; S.c = 'x'; S.d = 1; S.i = 1; S.img = null; if (S.g === 'qc' || S.g === 'me') S.g = 'ca'; }
+  const selo = demo ? '<div class="aviso"><b>Versão de demonstração.</b> Aqui você testa os jogos no nível fácil, com o tema Animais (no jogo da memória você escolhe entre Animais e Esportes olímpicos). <a href="' + SITE + '#aplicativos">Comprar o app completo</a> libera todos os temas, os 3 níveis, suas próprias palavras e imagens, a impressão e o link para os alunos.</div>' + faixaAnual() : '';
+  tela(selo + (demo ? '' : faixaLicenca()) + '<div class="card"><h2>Escolha o jogo</h2><div class="opts" id="o-g">' + Object.entries(JOGOS).map(([k, [n, e]]) => '<button class="opt" data-v="' + k + '"><span class="e">' + e + '</span>' + n + '</button>').join('') + '</div></div>'
+    + '<div class="card" id="c-tema"><h2>Escolha o tema</h2><select id="tema" ' + (demo ? 'disabled' : '') + '></select><div id="c-cat" hidden><label for="cat" style="margin-top:12px">Categoria</label><select id="cat" ' + (demo ? 'disabled' : '') + '></select><p class="pq" style="margin:8px 0 0">Cada disciplina tem 10 categorias de 10 palavras. Em "Misturar", o nível fácil usa 1 categoria, o médio 2 e o difícil 3.</p></div><p class="pq" id="nota-tema" style="margin:8px 0 0"></p></div>'
+    + '<div class="card" id="c-cartas"><h2>Cartas do jogo da memória</h2><div class="opts" id="o-c"><button class="opt" data-v="x"><span class="e">🎲</span>O aluno escolhe</button><button class="opt" data-v="a"><span class="e">🐘</span>Animais</button><button class="opt" data-v="e"><span class="e">🏅</span>Esportes olímpicos</button><button class="opt" data-v="_c" ' + (demo ? 'disabled' : '') + '><span class="e">✏️</span>Minhas palavras</button></div><p class="dsc" id="dsc-c"></p></div>'
+    + '<div class="card" id="c-custom" hidden><div id="custom"><label for="pal">Suas palavras (separe por vírgula)</label><textarea id="pal" placeholder="casa, escola, amigo, professor, livro, caderno"></textarea><p class="pq">De 3 a 12 letras, sem espaços. Use de 4 a 20 palavras. Acentos são ignorados.</p></div></div>'
+    + '<div class="card"><h2>Escolha o nível</h2><div class="opts t3" id="o-d">' + Object.entries(NIVEIS).map(([k, [n, e]]) => '<button class="opt" data-v="' + k + '" ' + (demo && k !== '1' ? 'disabled' : '') + '><span class="e">' + e + '</span>' + n + '</button>').join('') + '</div><p class="dsc" id="dsc"></p></div>'
+    + '<div class="card" id="c-img"><h2>Imagem do quebra-cabeça</h2><div class="imgs" id="imgs"></div>'
+    + '<input type="file" id="arq" accept="image/*" hidden><button class="btn cl" id="envia" ' + (demo ? 'disabled' : '') + '>📷 Usar uma foto minha</button><p class="pq" id="aviso-img">A foto fica só no seu aparelho e não é enviada para ninguém. Por isso, quebra-cabeça com foto sua não gera link para os alunos.</p></div>'
+    + '<div class="card" id="c-modo"><h2>Como as cartas combinam?</h2><div class="opts" id="o-m"><button class="opt" data-v="f"><span class="e">🐘🐘</span>Figura com figura</button><button class="opt" data-v="p"><span class="e">🐘 Elefante</span>Figura com palavra</button></div></div>'
+    + '<div class="card" id="c-es" hidden><h2>Espada para o ar</h2><p class="pq" style="margin:0 0 10px">O professor projeta a tela. A turma procura a referência na Bíblia, e o professor toca na equipe que achou primeiro.</p>'
+    + '<label for="es-e">Onde sortear as referências</label><select id="es-e">' + Object.entries(ESCOPOS).map(([k, x]) => '<option value="' + k + '">' + x[0] + '</option>').join('') + '</select>'
+    + '<label for="es-r" style="margin-top:10px">Quantas rodadas</label><select id="es-r"><option value="10">10 rodadas</option><option value="20">20 rodadas</option><option value="30">30 rodadas</option><option value="50">50 rodadas</option><option value="0">Sem limite (o professor encerra)</option></select>'
+    + '<label for="es-p" style="margin-top:10px">Pontos por rodada</label><select id="es-p"><option value="1">1 ponto</option><option value="5">5 pontos</option><option value="10">10 pontos</option></select>'
+    + '<label for="es-n" style="margin-top:10px">Quantas equipes</label><select id="es-n"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><div id="es-nomes" style="margin-top:8px"></div></div>'
+    + '<div class="card" id="c-imp" hidden><h2>Imprimir</h2><p class="pq" style="margin:0 0 10px">Gera uma folha para a turma (grade, lista de palavras e linha para o nome) e, na página seguinte, o gabarito com as respostas marcadas.</p><button type="button" class="btn cl" id="imp-p" ' + (demo ? 'disabled' : '') + '>🖨️ Imprimir folha e gabarito' + (demo ? ' 🔒' : '') + '</button></div>'
+    + '<div class="card"><label for="nome">Nome da atividade (opcional)</label><input type="text" id="nome" maxlength="40" placeholder="Ex.: Turma do 5º ano A" ' + (demo ? 'disabled' : '') + '></div>'
+    + '<button class="btn az" id="jogar">▶ Jogar agora</button>'
+    + '<div id="blink" ' + (demo ? 'hidden' : '') + '><button class="btn ou" id="copia">🔗 Copiar link para os alunos</button><button class="btn vd" id="zap">💬 Enviar o link pelo WhatsApp</button><p class="pq" style="margin-top:10px">Os alunos abrem o link e jogam de graça, sem login e sem comprar nada. Só você precisa do app.</p></div>'
+    + (jaInstalado ? '' : '<div style="margin-top:10px">' + btnInstalar() + '</div>') + '<p class="erro" id="err" role="alert"></p><p class="foot"><a href="' + SITE + '#aplicativos">Voltar ao site</a></p>', demo ? 'Jogos — Demonstração' : 'Jogos Educativos');
+  const pintar = () => {
+    document.querySelectorAll('#o-g .opt').forEach(b => b.classList.toggle('on', b.dataset.v === S.g));
+    document.querySelectorAll('#o-d .opt').forEach(b => b.classList.toggle('on', +b.dataset.v === S.d));
+    document.querySelectorAll('#o-m .opt').forEach(b => b.classList.toggle('on', b.dataset.v === S.m));
+    document.querySelectorAll('#o-c .opt').forEach(b => b.classList.toggle('on', b.dataset.v === S.c));
+    const usaTema = S.g === 'ca' || S.g === 'pa';
+    $('#tema').innerHTML = opcoesTema(); $('#tema').value = S.t;
+    $('#nota-tema').textContent = usaTema && S.t !== '_c' && TEMAS[S.t].p[0][3] ? 'Cada palavra do adivinhe a palavra traz uma dica (nos níveis fácil e médio).' : '';
+    $('#dsc').textContent = DESC[S.g][S.d];
+    $('#dsc-c').textContent = { x: 'Quando o aluno abrir o link, ele escolhe entre Animais e Esportes olímpicos.', a: 'Todos jogam com as cartas de Animais.', e: 'Todos jogam com as cartas de Esportes olímpicos.', _c: 'Cartas com as suas palavras: o aluno combina a MAIÚSCULA com a minúscula.' }[S.c];
+    $('#c-es').hidden = S.g !== 'es';
+    $('#es-e').value = S.e; $('#es-r').value = String(S.r); $('#es-p').value = String(S.p); $('#es-n').value = String(S.ne);
+    $('#es-nomes').innerHTML = Array.from({ length: S.ne }, (_, i) => '<input type="text" class="es-nome" data-i="' + i + '" maxlength="18" placeholder="Equipe ' + (i + 1) + '" aria-label="Nome da equipe ' + (i + 1) + '" value="' + esc(S.eq[i]) + '" style="margin-top:6px">').join('');
+    document.querySelectorAll('.es-nome').forEach(inp => inp.oninput = () => { S.eq[+inp.dataset.i] = inp.value; });
+    const cats = S.g === 'ca' ? CAT[S.t] : null; $('#c-cat').hidden = !cats; $('#c-imp').hidden = S.g !== 'ca';
+    if (cats) { if (!(S.k === 'x' || cats[+S.k])) S.k = 'x'; $('#cat').innerHTML = '<option value="x">🎲 Misturar as categorias</option>' + cats.map((c, i) => '<option value="' + i + '">' + esc(c[0]) + '</option>').join(''); $('#cat').value = String(S.k); }
+    $('#c-tema').hidden = !usaTema; $('#c-cartas').hidden = S.g !== 'me'; $('#c-img').hidden = S.g !== 'qc';
+    $('#c-custom').hidden = !((usaTema && S.t === '_c') || (S.g === 'me' && S.c === '_c')); $('#c-modo').hidden = S.g !== 'me' || S.c === '_c';
+    document.querySelectorAll('#imgs .im').forEach(b => b.classList.toggle('on', !S.img && +b.dataset.v === S.i));
+    $('#envia').textContent = S.img ? '📷 Trocar a foto' : '📷 Usar uma foto minha';
+    $('#copia').disabled = $('#zap').disabled = !!(S.g === 'qc' && S.img);
+  };
+  $('#imgs').innerHTML = [1, 2, 3, 4, 5, 6].map(n => '<button class="im" data-v="' + n + '"><img alt="' + IMG_NOMES[n - 1] + '" src="jogos-img/p' + n + '.webp"><span>' + IMG_NOMES[n - 1] + '</span></button>').join('');
+  document.querySelectorAll('#imgs img').forEach((im, k) => { im.onerror = () => { im.onerror = null; im.src = desenharProvisoria(k + 1).toDataURL('image/jpeg', .6); }; });
+  document.querySelectorAll('#o-g .opt').forEach(b => b.onclick = () => { S.g = b.dataset.v; pintar(); });
+  document.querySelectorAll('#o-d .opt').forEach(b => b.onclick = () => { S.d = +b.dataset.v; pintar(); });
+  document.querySelectorAll('#o-m .opt').forEach(b => b.onclick = () => { S.m = b.dataset.v; pintar(); });
+  document.querySelectorAll('#o-c .opt').forEach(b => b.onclick = () => { S.c = b.dataset.v; pintar(); });
+  document.querySelectorAll('#imgs .im').forEach(b => b.onclick = () => { S.i = +b.dataset.v; S.img = null; pintar(); });
+  $('#tema').onchange = e => { S.t = e.target.value; S.k = 'x'; pintar(); }; $('#cat').onchange = e => { S.k = e.target.value; };
+  $('#imp-p').onclick = () => { const cfg = montar(); if (cfg) imprimirCaca(puzzleCaca(cfg), tituloCaca(cfg), 'ambos', cfg); };
+  $('#es-e').onchange = e => { S.e = e.target.value; }; $('#es-r').onchange = e => { S.r = +e.target.value; }; $('#es-p').onchange = e => { S.p = +e.target.value; }; $('#es-n').onchange = e => { S.ne = +e.target.value; pintar(); };
+  $('#pal').oninput = e => { S.custom = e.target.value; }; $('#pal').value = S.custom;
+  $('#nome').oninput = e => { S.nome = e.target.value; }; $('#nome').value = S.nome;
+  $('#envia').onclick = () => $('#arq').click();
+  $('#arq').onchange = e => { const f = e.target.files[0]; if (!f) return; if (!/^image\//.test(f.type)) { $('#err').textContent = 'Escolha um arquivo de imagem.'; return; } const r = new FileReader(); r.onload = () => { S.img = r.result; $('#err').textContent = ''; pintar(); }; r.readAsDataURL(f); };
+  const montar = () => {
+    $('#err').textContent = '';
+    const cfg = { g: S.g, d: S.d, i: S.i, m: S.m, n: S.nome.trim(), img: S.img };
+    if (S.g === 'es') { Object.assign(cfg, { e: S.e, r: S.r, p: S.p, eq: Array.from({ length: S.ne }, (_, i) => (S.eq[i] || '').trim() || 'Equipe ' + (i + 1)) }); return cfg; }
+    const propria = S.g === 'me' ? S.c === '_c' : (S.g !== 'qc' && S.t === '_c');
+    if (propria) { const w = palavrasCustom(); const min = S.g === 'pa' ? 3 : 4; if (w.length < min) { $('#err').textContent = 'Coloque pelo menos ' + min + ' palavras (de 3 a 12 letras cada).'; return null; } cfg.w = w; } else if (S.g === 'me') cfg.c = S.c; else cfg.t = S.t;
+    if (S.g === 'ca' && !propria && CAT[S.t]) cfg.k = S.k;
+    return cfg;
+  };
+  const link = cfg => { const o = { g: cfg.g, d: cfg.d, i: cfg.i, m: cfg.m }; if (cfg.n) o.n = cfg.n; if (cfg.w) o.w = cfg.w; else if (cfg.g === 'me') o.c = cfg.c; else if (cfg.g === 'es') { o.e = cfg.e; o.r = cfg.r; o.p = cfg.p; o.eq = cfg.eq; } else o.t = cfg.t; if (cfg.k !== undefined && cfg.k !== 'x') o.k = cfg.k; if (LICENCA) o.x = LICENCA; return location.origin + location.pathname + '?j=' + b64e(o); };
+  $('#jogar').onclick = () => { const cfg = montar(); if (cfg) jogar(cfg, { voltar: () => abrirPainel(papel), demo }); };
+  $('#copia').onclick = async () => { const cfg = montar(); if (!cfg) return; const u = link(cfg); try { await navigator.clipboard.writeText(u); $('#err').style.color = 'var(--oktx)'; $('#err').textContent = '✅ Link copiado! Cole no grupo da turma.'; } catch (e) { prompt('Copie o link:', u); } setTimeout(() => { $('#err').style.color = ''; }, 4000); };
+  $('#zap').onclick = () => { const cfg = montar(); if (!cfg) return; open('https://wa.me/?text=' + encodeURIComponent((cfg.n || 'Vamos jogar!') + ' 🎮\nJogue aqui, é de graça:\n' + link(cfg)), '_blank', 'noopener'); };
+  ligarInstalar(); pintar();
+  window.JG_painel = { S, link, montar, get licenca() { return LICENCA; } }; window.JG_temas = TEMAS;
+}
+
+/* =====================================================================
+   ACESSO DO PROFESSOR (login Google + compra confirmada pelo servidor)
+   ===================================================================== */
+let auth = null, A = null, LICENCA = null;   // LICENCA = fim da licença do professor (ISO), ou null se não tem prazo
+async function garantirAuth() {
+  if (auth) return;
+  const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
+  A = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+  auth = A.getAuth(initializeApp({ apiKey: 'AIzaSyB9avRtO3rsgNnAC_9scIQRkJwf7bnRISs', authDomain: 'app-q-p.firebaseapp.com', projectId: 'app-q-p' }, 'jogos'));
+  auth.languageCode = 'pt';
+  A.onAuthStateChanged(auth, u => { if (u) verificar(u); });
+}
+async function temAcesso(u) {
+  const r = await fetch(SERVIDOR + '/minhas-apostilas', { headers: { Authorization: 'Bearer ' + await u.getIdToken() } });
+  if (!r.ok) throw new Error('servidor');
+  const j = await r.json(), ativo = (j.apostilas || []).find(a => a.produtoId === PRODUTO), venceu = (j.vencidas || []).find(a => a.produtoId === PRODUTO);
+  return { ativo: !!ativo, validoAte: ativo && ativo.validoAte ? ativo.validoAte : null, venceuEm: venceu ? venceu.validoAte : null };
+}
+const dataBR = iso => new Date(iso).toLocaleDateString('pt-BR');
+const diasPara = iso => Math.ceil((new Date(iso).getTime() - Date.now()) / 86400e3);
+function faixaLicenca() {
+  if (!LICENCA) return '';
+  const d = diasPara(LICENCA);
+  return d <= 30
+    ? '<div class="aviso"><b>⚠️ Sua licença vence em ' + d + (d === 1 ? ' dia' : ' dias') + ' (' + dataBR(LICENCA) + ').</b> Renove por mais 1 ano, por R$ 9,90, e você não perde nenhum dia. <a href="' + SITE + '#aplicativos">Renovar a licença</a>' + siteRenovar() + '</div>'
+    : '<div class="lic">✅ Licença ativa até <b>' + dataBR(LICENCA) + '</b><span class="lic-dias" id="lic-dias">⏳ Faltam <b>' + d + (d === 1 ? ' dia' : ' dias') + '</b> para a licença expirar</span>' + siteRenovar() + '</div>';
+}
+/* vigia o fim da licença com o app aberto: ao passar da data, bloqueia na hora (confere de novo no servidor, caso tenha renovado) */
+let VIGIA = null, VIGIA_FN = null, USUARIO = null;
+function vigiaLicenca(fim, aoVencer) {
+  clearInterval(VIGIA); VIGIA_FN = null; if (!fim) return;
+  const t = new Date(fim).getTime(); if (isNaN(t)) return;
+  VIGIA_FN = () => { if (Date.now() > t) { clearInterval(VIGIA); VIGIA = null; VIGIA_FN = null; aoVencer(); } };
+  VIGIA = setInterval(VIGIA_FN, 10000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && VIGIA_FN) VIGIA_FN(); });
+function telaLinkExpirado() {
+  tela('<div class="card" style="text-align:center"><p style="font-size:46px;margin:0">⏸️</p><h2>Este link expirou</h2><p class="mut">A licença do professor terminou, então este jogo está em pausa. Peça ao seu professor para renovar e enviar um link novo.</p></div>');
+}
+async function verificar(u) {
+  USUARIO = u; clearInterval(VIGIA); VIGIA_FN = null;
+  tela('<div class="card" style="text-align:center"><p style="font-size:42px;margin:0">⏳</p><p>Verificando o seu acesso…</p></div>');
+  try {
+    const ac = await temAcesso(u); LICENCA = ac.ativo ? ac.validoAte : null;
+    if (ac.ativo) { vigiaLicenca(ac.validoAte, () => verificar(u)); abrirPainel('prof'); return; }
+    if (ac.venceuEm) {
+      tela('<div class="card"><p style="font-size:44px;margin:0;text-align:center">⏸️</p><h2>Sua licença terminou</h2><p class="mut">A licença dos Jogos Educativos de <b>' + esc(u.email) + '</b> venceu em <b>' + dataBR(ac.venceuEm) + '</b>, e o app está em pausa. Renove por mais 1 ano, pelo mesmo valor, e tudo volta a funcionar.</p>'
+        + faixaAnual() + '<a class="btn az" href="' + SITE + '#aplicativos">Renovar a licença (R$ 9,90 por 1 ano)</a><button class="btn cl" id="outra">Entrar com outra conta</button><button class="btn cl" id="demo">Testar a demonstração grátis</button></div>');
+      $('#outra').onclick = async () => { LICENCA = null; await A.signOut(auth); inicio(); }; $('#demo').onclick = () => abrirPainel('demo'); return;
+    }
+    tela('<div class="card"><h2>Este e-mail ainda não tem o Jogos Educativos</h2><p class="mut">Você entrou como <b>' + esc(u.email) + '</b>. O acesso é liberado automaticamente depois do pagamento, para o mesmo e-mail da compra.</p>'
+      + faixaAnual() + '<a class="btn az" href="' + SITE + '#aplicativos">Comprar a licença de 1 ano (R$ 9,90)</a><button class="btn cl" id="outra">Entrar com outra conta</button><button class="btn cl" id="demo">Testar a demonstração grátis</button></div>');
+    $('#outra').onclick = async () => { LICENCA = null; await A.signOut(auth); inicio(); }; $('#demo').onclick = () => abrirPainel('demo');
+  } catch (e) {
+    tela('<div class="card"><h2>Não consegui verificar agora</h2><p class="mut">Tente de novo em instantes. Se continuar, fale com a gente pelo WhatsApp.</p><button class="btn az" id="tent">Tentar de novo</button></div>');
+    $('#tent').onclick = () => verificar(u);
+  }
+}
+async function entrar() {
+  $('#err').textContent = '';
+  try { await garantirAuth(); await A.signInWithPopup(auth, new A.GoogleAuthProvider()); }
+  catch (e) { $('#err').textContent = e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') ? 'Login cancelado.' : 'Não foi possível entrar. Tente de novo.'; }
+}
+
+/* =====================================================================
+   TELAS INICIAIS
+   ===================================================================== */
+const SITE_TXT = 'concursosepssbrasil-gov.web.app';
+const siteRenovar = () => '<p class="site-renova">Para comprar ou renovar, acesse <a href="https://' + SITE_TXT + '/#aplicativos" target="_blank" rel="noopener"><b>' + SITE_TXT + '</b></a> e abra a aba “📱 Aplicativos”.</p>';
+function faixaAnual() { return '<div class="anual" id="anual"><b>🗓️ Licença de 1 ano por R$ 9,90</b><span>Passado 1 ano, o app pausa e você renova por mais 1 ano, pelo mesmo valor. Só o professor paga: os alunos jogam de graça pelo link.</span>' + siteRenovar() + '</div>'; }
+function inicio() {
+  tela('<div class="logo"><img src="jogos-img/coruja.webp" alt="Coruja professora, mascote dos Jogos Educativos" width="84" height="110"><div><h1>Jogos Educativos</h1><span class="mut">Caça-palavras, quebra-cabeça, adivinhe a palavra, jogo da memória e o jogo bíblico Espada para o ar, com 3 níveis.</span></div></div>' + faixaAnual()
+    + '<div class="card"><h2>👩‍🏫 Sou professor(a)</h2><p class="mut" style="margin:0 0 4px">Entre com o Gmail da compra para criar os jogos e o link da turma.</p><button class="btn az" id="entrar">Entrar com Google</button><p class="erro" id="err" role="alert"></p></div>'
+    + '<div class="card"><h2>🎮 Sou aluno(a)</h2><p class="mut" style="margin:0 0 8px">Abra o link que o seu professor enviou. Em breve você também poderá entrar com o código da sala.</p><input type="text" id="cod" inputmode="numeric" maxlength="6" placeholder="Código da sala (6 números)" aria-label="Código da sala"><button class="btn cl" id="cod-ok">Entrar na sala</button><p class="pq" id="cod-msg"></p></div>'
+    + (jaInstalado ? '' : '<div class="card mostra-instalar"' + (ehIOS ? '' : ' hidden') + '><h2>📲 App no celular</h2><p class="mut" style="margin:0 0 4px">Instale na tela inicial e abra os jogos com um toque.</p><button class="btn cl btn-instalar">Instalar o app</button></div>')
+    + '<div class="card"><h2>🧪 Quer conhecer antes de comprar?</h2><button class="btn ou" id="demo">Testar a demonstração grátis</button><a class="btn cl" href="' + SITE + '#aplicativos">Ver preço e comprar</a></div>'
+    + '<p class="foot">Loja do Professor · <a href="' + SITE + '">Concursos e PSS Brasil</a></p>');
+  $('#entrar').onclick = entrar; $('#demo').onclick = () => abrirPainel('demo');
+  $('#cod-ok').onclick = () => { $('#cod-msg').textContent = 'As salas por código chegam na próxima etapa. Por enquanto, use o link que o seu professor enviou.'; };
+  ligarInstalar(); garantirAuth().catch(() => {});
+}
+
+const q = new URLSearchParams(location.search);
+if (q.get('j')) {
+  const cfg = lerConfig(q.get('j'));
+  if (cfg && cfg.x && Date.now() > cfg.x) telaLinkExpirado();
+  else if (cfg) { jogar(cfg, { voltar: null }); if (cfg.x) vigiaLicenca(cfg.x, telaLinkExpirado); }
+  else tela('<div class="card"><h2>Link inválido</h2><p class="mut">Peça ao seu professor para enviar o link de novo.</p></div>');
+} else if (q.get('demo')) abrirPainel('demo');
+else inicio();
+</script>
+</body>
+</html>
