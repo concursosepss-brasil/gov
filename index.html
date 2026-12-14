@@ -915,6 +915,26 @@ document.getElementById('themeBtn').addEventListener('click', function(){
         </div>
       </div>
     </div>
+    <div class="app-card">
+      <img src="img/primefit-card.webp" alt="PrimeFit, academia online: treinos A, AB, ABC e ABCD, cardápio e os assistentes virtuais Edu e Bia" width="720" height="540" loading="lazy">
+      <div class="bd">
+        <span class="app-tag">NOVO</span>
+        <h3>PrimeFit · Eleve seu nível</h3>
+        <div class="app-lic"><b>🗓️ Licença anual de R$ 49,90 (1 ano) · Teste grátis por 1 dia</b></div>
+        <p class="app-ds">Sua academia no celular: treino montado para o seu objetivo, nível e lugar (academia ou casa), cardápio de referência e dois assistentes virtuais, o Edu (personal) e a Bia (nutrição), para tirar dúvidas e te acompanhar. Quando precisar, você deixa uma mensagem para o educador físico ou para a nutricionista.</p>
+        <ul class="app-lista">
+          <li>🏋️ Treinos A, AB, ABC ou ABCD, com mais de 120 exercícios explicados passo a passo</li><li>🥗 Cardápio da semana, trocas e lista de compras</li><li>📈 Evolução, cargas, cardio e progressão em 8 semanas</li><li>💬 Edu e Bia são assistentes virtuais; a caixa de mensagens leva sua dúvida aos profissionais</li>
+        </ul>
+        <div class="kitprice">R$ <b>49,90</b> <small style="font-weight:500">por 1 ano de licença · sem cobrança automática</small></div>
+        <div class="buybox" style="margin-top:8px">
+          <a class="coach-free" href="https://primefit-academia.web.app/" target="_blank" rel="noopener">Começar o teste grátis (1 dia, sem cartão)</a>
+          <button class="order buy-now loja-on" onclick="lojaComprar('primefit')">Comprar a licença anual — Pix ou cartão</button>
+          <small class="loja-on loja-nota">Pagamento seguro pelo PagBank • Liberação automática após confirmação</small>
+          <button class="order so-wpp" onclick="pedirApp('PrimeFit (licença anual)','49,90')">Pedir pelo WhatsApp</button>
+          <a class="access-btn" href="https://primefit-academia.web.app/" target="_blank" rel="noopener">Já comprei — abrir o app</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="tab-concursos" class="hidden">
@@ -1396,8 +1416,8 @@ function pedirLoja(k,i){
   document.getElementById('orderItemLabel').textContent = currentItem.title;
   document.getElementById('orderOverlay').classList.add('show');
 }
-function pedirApp(){
-  currentItem = {title:'Jogos Educativos (aplicativo)', price:'9,90'};
+function pedirApp(nome,preco){
+  currentItem = {title:nome||'Jogos Educativos (aplicativo)', price:preco||'9,90'};
   document.getElementById('orderItemLabel').textContent = currentItem.title;
   document.getElementById('orderOverlay').classList.add('show');
 }
@@ -3121,15 +3141,15 @@ function mostrarTutorial(produtoId){
 }
 window.lojaComprar = async (produtoId, tutorialVisto) => {
   if (!tutorialVisto && window.rastro) window.rastro('comprar', produtoId);
-  if (!tutorialVisto && produtoId !== 'coach' && ['painel','painel3d','rotina','jogos'].indexOf(produtoId) < 0) { mostrarTutorial(produtoId); return; }
+  if (!tutorialVisto && produtoId !== 'coach' && ['painel','painel3d','rotina','jogos','primefit'].indexOf(produtoId) < 0) { mostrarTutorial(produtoId); return; }
   await esperarPronto();
   if (!usuario) { aoEntrar = () => lojaComprar(produtoId, true); telaLogin('Para receber a apostila na hora, entre com sua conta Google.'); return; }
   abrir('<h3>Preparando seu pagamento…</h3><div class="loja-spin"></div><p class="small" style="text-align:center">Você vai para a página segura do PagBank.</p>');
   try {
     const r = await api('/pedido', { produtoId, retorno: location.origin + location.pathname });
     if (r.jaTem) {
-      const ehApp = ['painel','painel3d','rotina','jogos'].indexOf(produtoId) >= 0, ehCoach = produtoId === 'coach', ehPdf = r.tipo === 'pdf';
-      abrir('<h3>' + (produtoId === 'jogos' ? 'Sua licença está ativa 🎉' : ehApp ? 'Você já tem o plano Pro 🎉' : ehCoach ? 'Você já tem o Coach Virtual 🎉' : ehPdf ? 'Você já tem este material 🎉' : 'Você já tem esta apostila 🎉') + '</h3><p class="small">' + (produtoId === 'jogos' ? 'A licença dos Jogos Educativos está ativa' : ehApp || ehCoach ? 'Ele está liberado' : ehPdf ? 'Os PDFs estão liberados' : 'Ela está liberada') + ' na conta <b>' + esc(usuario.email) + '</b>.</p>'
+      const ehApp = ['painel','painel3d','rotina','jogos','primefit'].indexOf(produtoId) >= 0, ehCoach = produtoId === 'coach', ehPdf = r.tipo === 'pdf';
+      abrir('<h3>' + (produtoId === 'primefit' ? 'Sua licença do PrimeFit está ativa 🎉' : produtoId === 'jogos' ? 'Sua licença está ativa 🎉' : ehApp ? 'Você já tem o plano Pro 🎉' : ehCoach ? 'Você já tem o Coach Virtual 🎉' : ehPdf ? 'Você já tem este material 🎉' : 'Você já tem esta apostila 🎉') + '</h3><p class="small">' + (produtoId === 'primefit' ? 'A licença anual do PrimeFit está ativa' : produtoId === 'jogos' ? 'A licença dos Jogos Educativos está ativa' : ehApp || ehCoach ? 'Ele está liberado' : ehPdf ? 'Os PDFs estão liberados' : 'Ela está liberada') + ' na conta <b>' + esc(usuario.email) + '</b>.</p>'
         + '<a class="abrir" href="' + esc(r.link) + '" target="_blank" rel="noopener">' + (ehApp ? 'Abrir o app' : ehCoach ? 'Abrir o Coach' : ehPdf ? 'Abrir meus PDFs' : 'Abrir apostila') + '</a>'
         + blocoZap('📲 Receba o link no seu WhatsApp', ehPdf)
         + '<div class="actions"><button class="btn-cancel" onclick="lojaFechar()">Fechar</button></div>');
@@ -3225,8 +3245,8 @@ async function telaMinhas(pedidoVolta){
   }
   if (espera) { clearInterval(espera); espera = null; }
   if (volta && volta.acessoLiberado) {
-    if (['painel','painel3d','rotina','jogos'].indexOf(volta.produtoId) >= 0) {
-      abrir('<h3>Pagamento confirmado! 🎉</h3><p class="small">' + (volta.produtoId === 'jogos' ? 'A licença de 1 ano dos <b>Jogos Educativos</b> já está liberada no e-mail <b>' + esc(m.email) + '</b>. Abra o app e entre com este mesmo Gmail. Quando o ano acabar, é só renovar por mais 1 ano.' : 'O plano Pro <b>' + esc(volta.produtoNome) + '</b> já está liberado no e-mail <b>' + esc(m.email) + '</b>. Abra o app e entre com este mesmo Gmail: sem limite e sem marca nas folhas.') + '</p>'
+    if (['painel','painel3d','rotina','jogos','primefit'].indexOf(volta.produtoId) >= 0) {
+      abrir('<h3>Pagamento confirmado! 🎉</h3><p class="small">' + (volta.produtoId === 'primefit' ? 'A licença anual (1 ano) do <b>PrimeFit</b> já está liberada no e-mail <b>' + esc(m.email) + '</b>. Abra o app e entre com este mesmo Gmail (em Perfil › Licença › Já comprei). Quando o ano acabar, é só renovar.' : volta.produtoId === 'jogos' ? 'A licença de 1 ano dos <b>Jogos Educativos</b> já está liberada no e-mail <b>' + esc(m.email) + '</b>. Abra o app e entre com este mesmo Gmail. Quando o ano acabar, é só renovar por mais 1 ano.' : 'O plano Pro <b>' + esc(volta.produtoNome) + '</b> já está liberado no e-mail <b>' + esc(m.email) + '</b>. Abra o app e entre com este mesmo Gmail: sem limite e sem marca nas folhas.') + '</p>'
         + '<a class="abrir" href="' + esc(volta.link) + '" target="_blank" rel="noopener">Abrir o app agora</a>' + FECHAR);
       return;
     }
