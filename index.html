@@ -3125,11 +3125,9 @@ function mostrarTutorial(produtoId){
   const sobe = document.body.style.overflow; document.body.style.overflow = 'hidden';
   const fecha = () => { t.remove(); document.body.style.overflow = sobe; document.removeEventListener('keydown', esc); };
   const esc = e => { if (e.key === 'Escape') fecha(); };
-  const ehPdf = /^(kit|pdf)-/.test(produtoId), tit = ehPdf ? 'Como comprar seu PDF' : 'Como comprar sua apostila';
+  const tit = 'Como comprar seu produto';
   t.innerHTML = '<div class="tt-topo"><b>' + tit + '</b><button type="button" class="tt-x" aria-label="Fechar">✕</button></div>'
-    + '<div class="tt-meio">' + (ehPdf
-      ? '<img loading="lazy" decoding="async" src="tutorial-compra-pdf.jpg" alt="Tutorial de compra do PDF: 1) clique em Comprar agora, 2) entre com a conta Google, 3) escolha Pix ou cartão, 4) aguarde cerca de 1 minuto e receba o link no e-mail e no WhatsApp">'
-      : '<img loading="lazy" decoding="async" src="tutorial-compra.jpg" alt="Tutorial de compra: 1) acesse o link, 2) confira e clique em Comprar, 3) escolha Pix ou cartão, 4) aguarde a liberação e receba o link no WhatsApp e no e-mail">') + '</div>'
+    + '<div class="tt-meio"><img loading="lazy" decoding="async" src="tutorial-compra-produto.jpg" alt="Tutorial de compra de qualquer produto do site: 1) acesse o link do produto, 2) confira e clique em Comprar, 3) escolha Pix ou cartão, 4) aguarde cerca de 1 minuto para a liberação e receba o link de acesso na tela e no e-mail"></div>'
     + '<div class="tt-pe"><p>Tudo certo? Podemos seguir para o pagamento?</p><div class="tt-bt"><button type="button" class="tt-nao">Agora não</button><button type="button" class="tt-ok">Sim, ir para o pagamento</button></div></div>';
   document.body.appendChild(t); document.addEventListener('keydown', esc);
   const img = t.querySelector('.tt-meio img'), dica = () => { const m = t.querySelector('.tt-meio'); if (m && m.scrollHeight > m.clientHeight + 2) t.querySelector('.tt-topo b').innerHTML = tit + '<br><small style="font-weight:600;opacity:.8">Role para baixo e veja os 4 passos ↓</small>'; };
@@ -3139,7 +3137,7 @@ function mostrarTutorial(produtoId){
 }
 window.lojaComprar = async (produtoId, tutorialVisto) => {
   if (!tutorialVisto && window.rastro) window.rastro('comprar', produtoId);
-  if (!tutorialVisto && produtoId !== 'coach' && ['painel','painel3d','rotina','jogos','primefit'].indexOf(produtoId) < 0) { mostrarTutorial(produtoId); return; }
+  if (!tutorialVisto) { mostrarTutorial(produtoId); return; }   // TODOS os produtos mostram o tutorial de compra (regra do professor)
   await esperarPronto();
   if (!usuario) { aoEntrar = () => lojaComprar(produtoId, true); telaLogin('Para receber a apostila na hora, entre com sua conta Google.'); return; }
   abrir('<h3>Preparando seu pagamento…</h3><div class="loja-spin"></div><p class="small" style="text-align:center">Você vai para a página segura do PagBank.</p>');
